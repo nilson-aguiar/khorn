@@ -16,36 +16,28 @@ A Terminal User Interface (TUI) application built in Kotlin for managing Longhor
 - `kubectl` configured with access to your cluster (the app uses your kubeconfig)
 - VolumeSnapshot CRDs installed (usually comes with Longhorn)
 
-## Setup
-
-If you don't have the Gradle wrapper jar file, you can generate it by running:
-```bash
-gradle wrapper
-```
-Or download it manually from the Gradle distribution and place it in `gradle/wrapper/gradle-wrapper.jar`.
-
 ## Building
 
 ```bash
-./gradlew build
+mvn package
 ```
 
 ## Running
 
 ```bash
-./gradlew run
+mvn compile exec:java
 ```
 
-Or build a standalone JAR:
+Or run the standalone JAR:
 
 ```bash
-./gradlew shadowJar
-java -jar build/libs/longhorn-tui-1.0.0.jar
+mvn package
+java -jar target/longhorn-tui-1.0.0-shaded.jar
 ```
 
 ## Usage
 
-1. **Start the application**: Run `./gradlew run`
+1. **Start the application**: Run `mvn compile exec:java`
 2. **Select Namespace**: Choose the namespace containing your PVCs
 3. **Select PVC**: Choose the PersistentVolumeClaim you want to manage
 4. **View Snapshots/Backups**: Browse the list of available snapshots and backups

@@ -1,7 +1,13 @@
-# Gradle
-.gradle/
-build/
-!gradle-wrapper.jar
+# Maven
+target/
+pom.xml.tag
+pom.releaseBackup
+pom.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
 
 # IDE
 .idea/
@@ -20,6 +26,4 @@ Thumbs.db
 
 # Compiled
 *.class
-*.jar
-!gradle-wrapper.jar
 
