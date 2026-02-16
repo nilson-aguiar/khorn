@@ -1,20 +1,25 @@
 package io.nilsonaguiar.longhorn
 
+import com.googlecode.lanterna.TerminalPosition
 import com.googlecode.lanterna.TerminalSize
 import com.googlecode.lanterna.gui2.*
 import com.googlecode.lanterna.gui2.dialogs.MessageDialogBuilder
+import com.googlecode.lanterna.gui2.dialogs.MessageDialogButton
 import com.googlecode.lanterna.gui2.dialogs.TextInputDialogBuilder
 import com.googlecode.lanterna.gui2.table.Table
+import com.googlecode.lanterna.input.KeyStroke
 import com.googlecode.lanterna.input.KeyType
 import org.slf4j.LoggerFactory
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.concurrent.atomic.AtomicBoolean
 
 class LonghornTUI(
     private val textGUI: MultiWindowTextGUI,
     private val longhornService: LonghornService
 ) {
     private val logger = LoggerFactory.getLogger(LonghornTUI::class.java)
-    private val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+    private val dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(ZoneId.systemDefault())
     
     fun run() {
         try {
@@ -30,7 +35,7 @@ class LonghornTUI(
         window.setHints(listOf(Window.Hint.CENTERED))
         
         val panel = Panel()
-        panel.layoutManager = LinearLayout(LayoutDirection.VERTICAL)
+        panel.layoutManager = LinearLayout(Direction.VERTICAL)
         
         val title = Label("Longhorn Snapshot & Backup Manager")
         title.setLayoutData(LinearLayout.createLayoutData(LinearLayout.Alignment.Center))
@@ -39,7 +44,7 @@ class LonghornTUI(
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
         
         val buttonPanel = Panel()
-        buttonPanel.layoutManager = LinearLayout(LayoutDirection.VERTICAL)
+        buttonPanel.layoutManager = LinearLayout(Direction.VERTICAL)
         
         val selectPVCButton = Button("Select PVC", {
             window.close()
@@ -49,7 +54,6 @@ class LonghornTUI(
         
         val exitButton = Button("Exit", {
             window.close()
-            textGUI.close()
         })
         buttonPanel.addComponent(exitButton)
         
@@ -71,29 +75,25 @@ class LonghornTUI(
         window.setHints(listOf(Window.Hint.CENTERED))
         
         val panel = Panel()
-        panel.layoutManager = LinearLayout(LayoutDirection.VERTICAL)
+        panel.layoutManager = LinearLayout(Direction.VERTICAL)
         
-        panel.addComponent(Label("Select a namespace:"))
+        panel.addComponent(Label("Select a namespace (Enter to choose):"))
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
         
-        val listBox = ListBox<String>()
-        namespaces.forEach { listBox.addItem(it) }
+        val listBox = ActionListBox()
+        namespaces.forEach { ns ->
+            listBox.addItem(ns) {
+                window.close()
+                selectPVC(ns)
+            }
+        }
         listBox.setLayoutData(LinearLayout.createLayoutData(LinearLayout.Alignment.Fill))
         panel.addComponent(listBox)
         
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
         
         val buttonPanel = Panel()
-        buttonPanel.layoutManager = LinearLayout(LayoutDirection.HORIZONTAL)
-        
-        val selectButton = Button("Select", {
-            val selected = listBox.selectedItem
-            if (selected != null) {
-                window.close()
-                selectPVC(selected)
-            }
-        })
-        buttonPanel.addComponent(selectButton)
+        buttonPanel.layoutManager = LinearLayout(Direction.HORIZONTAL)
         
         val backButton = Button("Back", {
             window.close()
@@ -119,7 +119,7 @@ class LonghornTUI(
         window.setHints(listOf(Window.Hint.CENTERED))
         
         val panel = Panel()
-        panel.layoutManager = LinearLayout(LayoutDirection.VERTICAL)
+        panel.layoutManager = LinearLayout(Direction.VERTICAL)
         
         panel.addComponent(Label("Select a PVC:"))
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
@@ -139,11 +139,11 @@ class LonghornTUI(
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
         
         val buttonPanel = Panel()
-        buttonPanel.layoutManager = LinearLayout(LayoutDirection.HORIZONTAL)
+        buttonPanel.layoutManager = LinearLayout(Direction.HORIZONTAL)
         
         val selectButton = Button("Select", {
-            val selectedIndex = table.selectedRow
-            if (selectedIndex >= 0 && selectedIndex < pvcs.size) {
+            val selectedIndex = if (table.selectedRow in 0 until pvcs.size) table.selectedRow else 0
+            if (pvcs.isNotEmpty()) {
                 val selectedPVC = pvcs[selectedIndex]
                 window.close()
                 showSnapshotsAndBackups(namespace, selectedPVC.name)
@@ -160,18 +160,46 @@ class LonghornTUI(
         panel.addComponent(buttonPanel)
         window.component = panel
         
+        var postCloseAction: (() -> Unit)? = null
+        window.addWindowListener(object : WindowListener {
+            override fun onInput(basePane: Window, keyStroke: KeyStroke, deliverEvent: AtomicBoolean) {
+                when (keyStroke.keyType) {
+                    KeyType.Escape -> {
+                        deliverEvent.set(false)
+                        postCloseAction = { selectNamespace() }
+                        window.close()
+                    }
+                    KeyType.Enter -> {
+                        deliverEvent.set(false)
+                        val selectedIndex = if (table.selectedRow in 0 until pvcs.size) table.selectedRow else 0
+                        if (pvcs.isNotEmpty()) {
+                            val selectedPVC = pvcs[selectedIndex]
+                            postCloseAction = { showSnapshotsAndBackups(namespace, selectedPVC.name) }
+                        }
+                        window.close()
+                    }
+                    else -> {}
+                }
+            }
+            override fun onUnhandledInput(basePane: Window, keyStroke: KeyStroke, hasBeenHandled: AtomicBoolean) {}
+            override fun onResized(window: Window, oldSize: TerminalSize?, newSize: TerminalSize?) {}
+            override fun onMoved(window: Window, oldPosition: TerminalPosition?, newPosition: TerminalPosition?) {}
+        })
+        
         textGUI.addWindowAndWait(window)
+        postCloseAction?.invoke()
     }
     
     private fun showSnapshotsAndBackups(namespace: String, pvcName: String) {
-        val snapshots = longhornService.listSnapshotsForPVC(pvcName, namespace)
-        val backups = longhornService.listBackupsForPVC(pvcName, namespace)
+        try {
+            val snapshots = longhornService.listSnapshotsForPVC(pvcName, namespace)
+            val backups = longhornService.listBackupsForPVC(pvcName, namespace)
         
         val window = BasicWindow("Snapshots & Backups - $pvcName")
         window.setHints(listOf(Window.Hint.CENTERED))
         
         val panel = Panel()
-        panel.layoutManager = LinearLayout(LayoutDirection.VERTICAL)
+        panel.layoutManager = LinearLayout(Direction.VERTICAL)
         
         panel.addComponent(Label("PVC: $pvcName (namespace: $namespace)"))
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
@@ -217,7 +245,7 @@ class LonghornTUI(
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
         
         val buttonPanel = Panel()
-        buttonPanel.layoutManager = LinearLayout(LayoutDirection.HORIZONTAL)
+        buttonPanel.layoutManager = LinearLayout(Direction.HORIZONTAL)
         
         val restoreSnapshotButton = Button("Restore Snapshot", {
             val selectedIndex = snapshotTable.selectedRow
@@ -259,6 +287,11 @@ class LonghornTUI(
         window.component = panel
         
         textGUI.addWindowAndWait(window)
+        } catch (e: Exception) {
+            logger.error("Error showing snapshots and backups for PVC $pvcName", e)
+            showError("Failed to load snapshots and backups: ${e.message}")
+            selectPVC(namespace)
+        }
     }
     
     private fun restoreSnapshot(namespace: String, originalPVCName: String, snapshotName: String) {
@@ -266,7 +299,7 @@ class LonghornTUI(
         window.setHints(listOf(Window.Hint.CENTERED))
         
         val panel = Panel()
-        panel.layoutManager = LinearLayout(LayoutDirection.VERTICAL)
+        panel.layoutManager = LinearLayout(Direction.VERTICAL)
         
         panel.addComponent(Label("Restore snapshot: $snapshotName"))
         panel.addComponent(Label("Original PVC: $originalPVCName"))
@@ -288,7 +321,7 @@ class LonghornTUI(
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
         
         val buttonPanel = Panel()
-        buttonPanel.layoutManager = LinearLayout(LayoutDirection.HORIZONTAL)
+        buttonPanel.layoutManager = LinearLayout(Direction.HORIZONTAL)
         
         val restoreButton = Button("Restore", {
             val newPVCName = nameInput.text.trim()
@@ -334,7 +367,7 @@ class LonghornTUI(
         MessageDialogBuilder()
             .setTitle("Error")
             .setText(message)
-            .addButton(Button("OK"))
+            .addButton(MessageDialogButton.OK)
             .build()
             .showDialog(textGUI)
     }
@@ -343,7 +376,7 @@ class LonghornTUI(
         MessageDialogBuilder()
             .setTitle("Information")
             .setText(message)
-            .addButton(Button("OK"))
+            .addButton(MessageDialogButton.OK)
             .build()
             .showDialog(textGUI)
     }

@@ -8,7 +8,7 @@ import io.fabric8.kubernetes.client.KubernetesClientBuilder
 import org.slf4j.LoggerFactory
 
 fun main() {
-    val logger = LoggerFactory.getLogger(Main::class.java)
+    val logger = LoggerFactory.getLogger("io.nilsonaguiar.longhorn.Main")
     
     try {
         // Initialize Kubernetes client (uses kubeconfig from default locations)
@@ -26,7 +26,11 @@ fun main() {
         val textGUI = MultiWindowTextGUI(screen)
         val app = LonghornTUI(textGUI, longhornService)
         
-        app.run()
+        try {
+            app.run()
+        } finally {
+            screen.stopScreen()
+        }
         
     } catch (e: Exception) {
         logger.error("Failed to start application", e)

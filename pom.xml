@@ -26,6 +26,13 @@
             <version>6.9.2</version>
         </dependency>
 
+        <!-- BouncyCastle: required for EC key support in kubeconfig (e.g. EKS, many clusters) -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcpkix-jdk18on</artifactId>
+            <version>1.77</version>
+        </dependency>
+
         <!-- TUI library -->
         <dependency>
             <groupId>com.googlecode.lanterna</groupId>
@@ -118,6 +125,8 @@
                                 </transformer>
                             </transformers>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <classifier>shaded</classifier>
                             <filters>
                                 <filter>
                                     <artifact>*:*</artifact>
@@ -128,7 +137,6 @@
                                     </excludes>
                                 </filter>
                             </filters>
-                            <finalName>${project.artifactId}-${project.version}-shaded</finalName>
                         </configuration>
                     </execution>
                 </executions>
