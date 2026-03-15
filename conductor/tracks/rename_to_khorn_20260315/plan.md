@@ -20,7 +20,7 @@
 - [x] Task: Verify all existing tests pass with the new package structure
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Source Code Package Refactoring' (Protocol in workflow.md)
 
-## Phase 3: UI and String Updates (TDD)
+## Phase 3: UI and String Updates (TDD) [checkpoint: 89ea649]
 - [x] Task: Write failing tests in `modules/client` that expect the UI to display 'khorn'
 - [x] Task: Update UI headers, titles, and text strings in `modules/client` to 'khorn'
 - [x] Task: Update any other string constants or about information in the codebase
