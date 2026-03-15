@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [~] **Track: Replace Lanterna with Moderna and Jetpack Compose**
-  *Link: [./tracks/modernize_ui_20260315/](./tracks/modernize_ui_20260315/)*
+- [ ] **Track: Migrate tui from Lanterna to Jetpack Compose**
+*Link: [./tracks/tui_migration_20260315/](./tracks/tui_migration_20260315/)*
