@@ -12,7 +12,7 @@ sealed class Screen {
     object RestoreSnapshot : Screen()
 }
 
-class NavigationController(initialScreen: Screen) {
+class NavigationController(initialScreen: Screen, private val state: GlobalUIState) {
     private val stack = mutableListOf<Screen>(initialScreen)
     var currentScreen by mutableStateOf<Screen>(initialScreen)
         private set
@@ -20,12 +20,14 @@ class NavigationController(initialScreen: Screen) {
     fun navigateTo(screen: Screen) {
         stack.add(screen)
         currentScreen = screen
+        state.resetFocus()
     }
 
     fun goBack() {
         if (stack.size > 1) {
             stack.removeAt(stack.size - 1)
             currentScreen = stack.last()
+            state.resetFocus()
         }
     }
 }

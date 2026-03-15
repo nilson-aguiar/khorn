@@ -6,7 +6,8 @@ import kotlin.test.assertEquals
 class ViewLogicTest {
     @Test
     fun `navigation from main menu to namespace selection`() {
-        val navController = NavigationController(Screen.MainMenu)
+        val state = GlobalUIState()
+        val navController = NavigationController(Screen.MainMenu, state)
         // Simulate click on "Select Namespace"
         navController.navigateTo(Screen.NamespaceSelection)
         assertEquals(Screen.NamespaceSelection, navController.currentScreen)
@@ -15,7 +16,7 @@ class ViewLogicTest {
     @Test
     fun `select namespace and navigate to pvc selection`() {
         val state = GlobalUIState()
-        val navController = NavigationController(Screen.NamespaceSelection)
+        val navController = NavigationController(Screen.NamespaceSelection, state)
         val testNamespace = "longhorn-system"
         
         // Simulate selecting a namespace
@@ -29,7 +30,7 @@ class ViewLogicTest {
     @Test
     fun `select pvc and navigate to snapshot backup view`() {
         val state = GlobalUIState()
-        val navController = NavigationController(Screen.PVCSelection)
+        val navController = NavigationController(Screen.PVCSelection, state)
         val testPvc = "pvc-1"
         
         // Simulate clicking on a PVC
@@ -42,7 +43,8 @@ class ViewLogicTest {
 
     @Test
     fun `navigate to restore snapshot view from snapshot selection`() {
-        val navController = NavigationController(Screen.SnapshotBackup)
+        val state = GlobalUIState()
+        val navController = NavigationController(Screen.SnapshotBackup, state)
         
         // Simulate clicking on a snapshot
         navController.navigateTo(Screen.RestoreSnapshot)
@@ -52,7 +54,8 @@ class ViewLogicTest {
 
     @Test
     fun `restore workflow completes and returns to main menu`() {
-        val navController = NavigationController(Screen.RestoreSnapshot)
+        val state = GlobalUIState()
+        val navController = NavigationController(Screen.RestoreSnapshot, state)
         
         // Simulate clicking "Restore"
         // After restore, we should navigate back to MainMenu

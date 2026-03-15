@@ -13,10 +13,12 @@ import androidx.compose.ui.unit.sp
 private val DarkColorScheme = darkColorScheme(
     primary = Color(0xFF00FF00), // Bright Green
     secondary = Color(0xFF3C8CE6), // Bright Blue
+    tertiary = Color(0xFF004400),   // Dark Green for Focus Highlight
     background = Color(0xFF000000), // Black
     surface = Color(0xFF1E1E1E),   // Dark Gray
     onPrimary = Color.Black,
     onSecondary = Color.White,
+    onTertiary = Color(0xFF00FF00), // Bright Green on Dark Green
     onBackground = Color(0xFF00FF00),
     onSurface = Color(0xFF00FF00),
 )

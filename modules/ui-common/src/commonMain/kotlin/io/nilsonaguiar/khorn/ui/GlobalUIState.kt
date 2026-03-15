@@ -18,12 +18,16 @@ class GlobalUIState {
     var onNumber: ((Int) -> Unit)? by mutableStateOf(null)
 
     fun navigateFocus(forward: Boolean) {
-        if (focusCount == 0) return
+        if (focusCount <= 0) return
         if (forward) {
             focusIndex = (focusIndex + 1) % focusCount
         } else {
             focusIndex = if (focusIndex - 1 < 0) focusCount - 1 else focusIndex - 1
         }
+    }
+
+    fun resetFocus() {
+        focusIndex = 0
     }
 
     fun handleEnter() {

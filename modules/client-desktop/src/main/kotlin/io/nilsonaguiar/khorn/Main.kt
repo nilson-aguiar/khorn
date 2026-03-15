@@ -6,8 +6,8 @@ import androidx.compose.ui.window.application
 import io.nilsonaguiar.khorn.ui.*
 
 fun main() = application {
-    val navController = remember { NavigationController(Screen.MainMenu) }
     val state = remember { GlobalUIState() }
+    val navController = remember { NavigationController(Screen.MainMenu, state) }
 
     Window(onCloseRequest = ::exitApplication, title = "khorn") {
         KhornApp(navController, state, onExitRequest = ::exitApplication)
