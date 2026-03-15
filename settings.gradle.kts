@@ -1,4 +1,4 @@
-rootProject.name = "longhorn-tui"
+rootProject.name = "khorn"
 
 include("modules:client")
 include("modules:server")
