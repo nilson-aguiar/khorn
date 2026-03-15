@@ -1,6 +1,6 @@
 # Implementation Plan: Desktop Client and CMP Migration
 
-## Phase 1: Architectural Refactoring & Project Setup
+## Phase 1: Architectural Refactoring & Project Setup [checkpoint: 2d44af9]
 - [x] Task: Project-wide Configuration
     - [x] Update `settings.gradle.kts` to include `modules/ui-common` and `modules/client-desktop`.
     - [x] Update root `build.gradle.kts` with Compose Multiplatform (CMP) plugins and versioning.
