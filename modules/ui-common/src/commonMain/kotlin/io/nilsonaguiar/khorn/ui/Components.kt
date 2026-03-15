@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+import androidx.compose.foundation.focusable
+
 @Composable
 fun KhornSurface(
     modifier: Modifier = Modifier,
@@ -22,6 +24,7 @@ fun KhornSurface(
             .background(MaterialTheme.colorScheme.background)
             .border(1.dp, MaterialTheme.colorScheme.primary)
             .padding(16.dp)
+            .focusable()
     ) {
         content()
     }

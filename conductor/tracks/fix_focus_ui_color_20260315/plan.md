@@ -6,7 +6,7 @@ Update the project documentation to reflect the removal of Mosaic (TUI) and focu
 - [x] Task: Update `tech-stack.md` and `product.md`.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Update Documentation'
 
-## Phase 2: Fix Focus Infrastructure
+## Phase 2: Fix Focus Infrastructure [checkpoint: c4d8f98]
 The objective of this phase is to fix the underlying focus state logic and theme.
 
 - [x] Task: Define `tertiary` color in `Theme.kt`.
@@ -17,7 +17,7 @@ The objective of this phase is to fix the underlying focus state logic and theme
 ## Phase 3: Implement Keyboard Handling in KhornApp
 Implement standard Compose keyboard handling to replace the Mosaic-specific logic.
 
-- [ ] Task: Add `onKeyEvent` handling to `KhornApp.kt`.
+- [~] Task: Add `onKeyEvent` handling to `KhornApp.kt`.
 - [ ] Task: Map keyboard events to `GlobalUIState` actions.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Implement Keyboard Handling'
 
