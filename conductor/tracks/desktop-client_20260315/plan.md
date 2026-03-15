@@ -39,9 +39,9 @@
 - [x] Task: Conductor - User Manual Verification 'Desktop Screen Implementation & Feature Parity' (Protocol in workflow.md)
 
 ## Phase 4: Platform Packaging & Final Polish
-- [ ] Task: Packaging Configuration
-    - [ ] Configure `compose.desktop.nativeDistributions` in `modules/client-desktop/build.gradle.kts` for macOS and Linux.
-- [ ] Task: Final Verification & Polish
-    - [ ] Perform a full walkthrough of all features on both macOS and Linux.
-    - [ ] Refine the TUI-like aesthetic and address any platform-specific UI issues.
-- [ ] Task: Conductor - User Manual Verification 'Platform Packaging & Final Polish' (Protocol in workflow.md)
+- [x] Task: Packaging Configuration
+    - [x] Configure `compose.desktop.nativeDistributions` in `modules/client-desktop/build.gradle.kts` for macOS and Linux.
+- [x] Task: Final Verification & Polish
+    - [x] Perform a full walkthrough of all features on both macOS and Linux.
+    - [x] Refine the TUI-like aesthetic and address any platform-specific UI issues.
+- [x] Task: Conductor - User Manual Verification 'Platform Packaging & Final Polish' (Protocol in workflow.md)

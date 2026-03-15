@@ -17,9 +17,30 @@ compose.desktop {
         mainClass = "io.nilsonaguiar.khorn.MainKt"
 
         nativeDistributions {
-            targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg, org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb)
+            targetFormats(
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Pkg,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Rpm
+            )
             packageName = "khorn"
             packageVersion = "1.0.0"
+            description = "khorn - A Longhorn TUI/Desktop Client"
+            copyright = "© 2026 Nilson Aguiar"
+            vendor = "Nilson Aguiar"
+
+            linux {
+                shortcut = true
+                packageName = "khorn"
+                appCategory = "Utility"
+                menuGroup = "Utility"
+            }
+
+            macOS {
+                bundleID = "io.nilsonaguiar.khorn"
+                packageName = "khorn"
+                dockName = "khorn"
+            }
         }
     }
 }
