@@ -6,7 +6,7 @@ import io.nilsonaguiar.khorn.ui.*
 
 class Khorn(private val longhornService: LonghornService) {
     private val state = GlobalUIState()
-    private val navController = NavigationController(Screen.MainMenu)
+    val navController = NavigationController(Screen.MainMenu)
 
     @Composable
     fun Content() {

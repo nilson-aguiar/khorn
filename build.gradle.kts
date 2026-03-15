@@ -1,5 +1,9 @@
 plugins {
     kotlin("jvm") version "2.3.10"
+    id("com.gradleup.shadow") version "9.3.2" apply false
+    id("org.beryx.runtime") version "1.13.1" apply false
+    id("org.jetbrains.compose") version "1.7.3" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.3.10" apply false
 }
 
 allprojects {
@@ -8,7 +12,7 @@ allprojects {
 
     repositories {
         mavenCentral()
-        maven { url = uri("https://maven.google.com/") }
+        google()
         maven { url = uri("https://maven.pkg.jetbrains.software/public") }
     }
 }
