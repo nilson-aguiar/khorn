@@ -1,14 +1,13 @@
 package io.nilsonaguiar.longhorn
 
-import com.googlecode.lanterna.gui2.MultiWindowTextGUI
-import com.googlecode.lanterna.screen.Screen
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory
+import com.jakewharton.mosaic.runMosaic
 import io.fabric8.kubernetes.client.KubernetesClient
 import io.fabric8.kubernetes.client.KubernetesClientBuilder
 import io.nilsonaguiar.longhorn.core.LonghornService
 import org.slf4j.LoggerFactory
+import kotlinx.coroutines.runBlocking
 
-fun main() {
+fun main() = runBlocking {
     val logger = LoggerFactory.getLogger("io.nilsonaguiar.longhorn.Main")
     
     try {
@@ -19,18 +18,10 @@ fun main() {
         // Initialize Longhorn service
         val longhornService = LonghornService(k8sClient)
         
-        // Initialize TUI
-        val terminalFactory = DefaultTerminalFactory()
-        val screen: Screen = terminalFactory.createScreen()
-        screen.startScreen()
-        
-        val textGUI = MultiWindowTextGUI(screen)
-        val app = LonghornTUI(textGUI, longhornService)
-        
-        try {
-            app.run()
-        } finally {
-            screen.stopScreen()
+        // Launch Mosaic TUI
+        runMosaic {
+            val app = LonghornTUI(longhornService)
+            app.Content()
         }
         
     } catch (e: Exception) {
@@ -40,4 +31,3 @@ fun main() {
         System.exit(1)
     }
 }
-
