@@ -4,8 +4,8 @@ import com.jakewharton.mosaic.runMosaic
 import io.fabric8.kubernetes.client.KubernetesClient
 import io.fabric8.kubernetes.client.KubernetesClientBuilder
 import io.nilsonaguiar.khorn.core.LonghornService
-import io.nilsonaguiar.khorn.ui.runFallbackWindow
 import org.slf4j.LoggerFactory
+import kotlin.system.exitProcess
 
 suspend fun main(args: Array<String>) {
     val logger = LoggerFactory.getLogger("io.nilsonaguiar.khorn.Main")
@@ -14,9 +14,12 @@ suspend fun main(args: Array<String>) {
     val isInteractive = terminalDetector.isTerminalAvailable() || args.contains("--force-tty")
     
     if (!isInteractive) {
-        logger.info("No terminal detected. Launching fallback window.")
-        runFallbackWindow()
-        return
+        System.err.println("\n[!] No interactive terminal (TTY) detected.")
+        System.err.println("Gradle's 'run' task often fails to provide a TTY.")
+        System.err.println("\nTo run khorn effectively, please use the standalone executable:")
+        System.err.println("  1. Build: ./gradlew :modules:client:shadowJar")
+        System.err.println("  2. Run:   java --enable-native-access=ALL-UNNAMED -jar modules/client/build/libs/khorn-1.0.0.jar\n")
+        exitProcess(1)
     }
 
     try {
