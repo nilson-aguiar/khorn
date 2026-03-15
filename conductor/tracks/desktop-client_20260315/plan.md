@@ -13,7 +13,7 @@
     - [x] Refactor `Khorn.kt` to use the migrated UI state and navigation from `modules/ui-common`.
 - [x] Task: Conductor - User Manual Verification 'Architectural Refactoring & Project Setup' (Protocol in workflow.md)
 
-## Phase 2: Desktop Client Foundation
+## Phase 2: Desktop Client Foundation [checkpoint: 0b825f6]
 - [x] Task: Create `modules/client-desktop` Module
     - [x] Initialize `modules/client-desktop/build.gradle.kts` with Compose for Desktop configuration.
     - [x] Implement a basic "Hello World" Desktop application to verify the setup.
