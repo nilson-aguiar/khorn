@@ -9,15 +9,15 @@ Set up the core navigation and state management systems for the new TUI.
 - [x] Task: Create a base `ComposeView` interface or abstract class for Mosaic screens
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Foundation' (Protocol in workflow.md)
 
-## Phase 2: View Migration (Incremental)
+## Phase 2: View Migration (Incremental) [checkpoint: 39cf6ca]
 Migrate each existing view one by one, ensuring functionality is preserved.
 
-- [ ] Task: Migrate `MainMenuView` to Jetpack Compose/Mosaic
-- [ ] Task: Migrate `NamespaceSelectionView` to Jetpack Compose/Mosaic
-- [ ] Task: Migrate `PVCSelectionView` to Jetpack Compose/Mosaic
-- [ ] Task: Migrate `SnapshotBackupView` to Jetpack Compose/Mosaic
-- [ ] Task: Migrate `RestoreSnapshotView` to Jetpack Compose/Mosaic
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: View Migration (Incremental)' (Protocol in workflow.md)
+- [x] Task: Migrate `MainMenuView` to Jetpack Compose/Mosaic
+- [x] Task: Migrate `NamespaceSelectionView` to Jetpack Compose/Mosaic
+- [x] Task: Migrate `PVCSelectionView` to Jetpack Compose/Mosaic
+- [x] Task: Migrate `SnapshotBackupView` to Jetpack Compose/Mosaic
+- [x] Task: Migrate `RestoreSnapshotView` to Jetpack Compose/Mosaic
+- [x] Task: Conductor - User Manual Verification 'Phase 2: View Migration (Incremental)' (Protocol in workflow.md)
 
 ## Phase 3: Integration & Entry Point
 Connect the new UI components to the application's entry point and remove legacy code.
