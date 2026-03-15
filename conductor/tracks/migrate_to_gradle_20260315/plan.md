@@ -9,10 +9,10 @@
 
 ## Phase 2: Build Implementation (Kotlin DSL)
 
-- [ ] Task: Create a basic `build.gradle.kts` with project metadata and Kotlin 2.0.20/Java 25 settings.
-- [ ] Task: Migrate dependencies from `pom.xml` to `build.gradle.kts` (implementation, testImplementation, etc.).
-- [ ] Task: Configure the `application` plugin to run the main class (`io.nilsonaguiar.longhorn.MainKt`).
-- [ ] Task: Ensure resource filtering/management for any non-code assets.
+- [x] Task: Create a basic `build.gradle.kts` with project metadata and Kotlin 2.0.20/Java 25 settings.
+- [x] Task: Migrate dependencies from `pom.xml` to `build.gradle.kts` (implementation, testImplementation, etc.).
+- [x] Task: Configure the `application` plugin to run the main class (`io.nilsonaguiar.longhorn.MainKt`).
+- [x] Task: Ensure resource filtering/management for any non-code assets.
 - [ ] Task: Conductor - User Manual Verification 'Build Implementation' (Protocol in workflow.md)
 
 ## Phase 3: Validation and Verification
