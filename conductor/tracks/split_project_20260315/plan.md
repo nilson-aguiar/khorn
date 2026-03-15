@@ -28,7 +28,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Client Module Migration' (Protocol in workflow.md)
 
 ## Phase 5: Integration and Final Verification
-- [ ] Task: Remove old `src/` directory from the root
-- [ ] Task: Verify the entire project build and run all tests
-- [ ] Task: Manually verify the TUI application launches and functions correctly
+- [x] Task: Remove old `src/` directory from the root
+- [x] Task: Verify the entire project build and run all tests
+- [~] Task: Manually verify the TUI application launches and functions correctly
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Integration and Final Verification' (Protocol in workflow.md)
