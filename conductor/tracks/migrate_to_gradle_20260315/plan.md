@@ -1,0 +1,30 @@
+# Implementation Plan: Migrate to Gradle with Java 25
+
+## Phase 1: Preparation and Environment Setup
+
+- [ ] Task: Read current `pom.xml` to list all dependencies and build configurations.
+- [ ] Task: Initialize Gradle wrapper (`./gradlew wrapper --gradle-version 9.1 --distribution-type all`).
+- [ ] Task: Update `tech-stack.md` to reflect the move to Gradle 9.1 and Java 25.
+- [ ] Task: Conductor - User Manual Verification 'Preparation and Environment Setup' (Protocol in workflow.md)
+
+## Phase 2: Build Implementation (Kotlin DSL)
+
+- [ ] Task: Create a basic `build.gradle.kts` with project metadata and Kotlin 2.0.20/Java 25 settings.
+- [ ] Task: Migrate dependencies from `pom.xml` to `build.gradle.kts` (implementation, testImplementation, etc.).
+- [ ] Task: Configure the `application` plugin to run the main class (`io.nilsonaguiar.longhorn.MainKt`).
+- [ ] Task: Ensure resource filtering/management for any non-code assets.
+- [ ] Task: Conductor - User Manual Verification 'Build Implementation' (Protocol in workflow.md)
+
+## Phase 3: Validation and Verification
+
+- [ ] Task: Compile the project using Gradle (`./gradlew assemble`).
+- [ ] Task: Run all existing unit tests via Gradle (`./gradlew test`).
+- [ ] Task: Verify the application runs correctly using Gradle (`./gradlew run`).
+- [ ] Task: Conductor - User Manual Verification 'Validation and Verification' (Protocol in workflow.md)
+
+## Phase 4: Cleanup and Finalization
+
+- [ ] Task: Remove `pom.xml`, `mvnw`, `mvnw.cmd`, and `.mvn/` directory.
+- [ ] Task: Update `README.md` with Gradle-based setup and run instructions.
+- [ ] Task: Update project-wide scripts or CI if applicable.
+- [ ] Task: Conductor - User Manual Verification 'Cleanup and Finalization' (Protocol in workflow.md)

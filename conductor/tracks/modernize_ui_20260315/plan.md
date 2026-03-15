@@ -1,7 +1,7 @@
 # Implementation Plan: Modernize UI with Moderna and Jetpack Compose
 
 ## Phase 1: Research and Setup
-- [ ] Task: Update Tech Stack and Setup Environment
+- [~] Task: Update Tech Stack and Setup Environment
     - [ ] Update `conductor/tech-stack.md` with Moderna and Jetpack Compose.
     - [ ] Add necessary dependencies for Moderna and Jetpack Compose to `pom.xml`.
     - [ ] Create a basic "Hello World" with the new UI stack to verify setup.
