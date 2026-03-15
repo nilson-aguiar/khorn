@@ -1,4 +1,4 @@
-# Longhorn TUI
+# khorn (Longhorn Manager)
 
 A Terminal User Interface (TUI) application built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters.
 
@@ -32,7 +32,7 @@ Or run the standalone JAR:
 
 ```bash
 ./gradlew jar
-java -jar build/libs/longhorn-tui-1.0.0.jar
+java -jar modules/client/build/libs/khorn-1.0.0.jar
 ```
 
 ## Usage
@@ -92,16 +92,16 @@ No additional configuration is needed if `kubectl` already works in your environ
 ### Project Structure
 
 ```
-src/main/kotlin/io/nilsonaguiar/longhorn/
+modules/client/src/main/kotlin/io/nilsonaguiar/khorn/
 ├── Main.kt              # Application entry point
 ├── core/
-│   └── LonghornService.kt # Kubernetes API interactions
+│   └── LonghornService.kt # Kubernetes API interactions (in server module)
 ├── ui/
 │   ├── MainMenuView.kt    # Main menu UI
 │   ├── ...                # Other UI views
 │   └── UIContext.kt       # UI state management
-├── LonghornTUI.kt       # TUI orchestrator
-└── Models.kt            # Data classes
+├── Khorn.kt             # TUI orchestrator
+└── Models.kt            # Data classes (in common module)
 ```
 
 ### Dependencies

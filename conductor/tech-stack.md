@@ -1,4 +1,4 @@
-# Tech Stack: Longhorn TUI
+# Tech Stack: khorn
 
 ## Language & Runtime
 - **Kotlin 2.3.10:** Modern, expressive language with robust support for JVM 25+.

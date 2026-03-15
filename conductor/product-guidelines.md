@@ -1,4 +1,4 @@
-# Product Guidelines: Longhorn TUI
+# Product Guidelines: khorn
 
 ## Prose Style
 - **Concise & Technical:** All UI text, tooltips, and documentation should be direct, short, and use technical terminology appropriate for Kubernetes administrators.

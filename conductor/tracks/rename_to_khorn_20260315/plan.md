@@ -28,7 +28,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: UI and String Updates' (Protocol in workflow.md)
 
 ## Phase 4: Documentation and Final Cleanup
-- [ ] Task: Update `README.md` with the new project name and any necessary links/instructions
-- [ ] Task: Update all Conductor project documentation in `conductor/` to reflect the name 'khorn'
-- [ ] Task: Final project-wide search for 'longhorn-tui' and 'Longhorn TUI' to ensure complete removal
+- [x] Task: Update `README.md` with the new project name and any necessary links/instructions
+- [x] Task: Update all Conductor project documentation in `conductor/` to reflect the name 'khorn'
+- [x] Task: Final project-wide search for 'longhorn-tui' and 'Longhorn TUI' to ensure complete removal
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Documentation and Final Cleanup' (Protocol in workflow.md)
