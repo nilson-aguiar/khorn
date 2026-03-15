@@ -24,17 +24,18 @@
 - [x] Task: Desktop Application Entry Point
     - [x] Implement `Main.kt` in `modules/client-desktop` that initializes the Desktop window and the shared UI.
 - [x] Task: Conductor - User Manual Verification 'Desktop Client Foundation' (Protocol in workflow.md)
+# Implementation Plan: Desktop Client and CMP Migration
 
 ## Phase 3: Desktop Screen Implementation & Feature Parity
-- [ ] Task: Main Menu & Namespace Selection (Desktop)
-    - [ ] Write unit tests for `MainMenuView` and `NamespaceSelectionView` logic.
-    - [ ] Implement these views in `modules/client-desktop` using shared components.
-- [ ] Task: PVC Selection & Snapshot/Backup Management (Desktop)
-    - [ ] Write unit tests for `PVCSelectionView` and `SnapshotBackupView` logic.
-    - [ ] Implement these views in `modules/client-desktop`.
-- [ ] Task: Guided Restore Workflow (Desktop)
-    - [ ] Write unit tests/integration tests for the full restore flow in `RestoreSnapshotView`.
-    - [ ] Implement the `RestoreSnapshotView` in `modules/client-desktop`.
+- [x] Task: Main Menu & Namespace Selection (Desktop)
+    - [x] Write unit tests for `MainMenuView` and `NamespaceSelectionView` logic.
+    - [x] Implement these views in `modules/client-desktop` using shared components. (Implemented in `ui-common` for sharing).
+- [x] Task: PVC Selection & Snapshot/Backup Management (Desktop)
+    - [x] Write unit tests for `PVCSelectionView` and `SnapshotBackupView` logic.
+    - [x] Implement these views in `modules/client-desktop`.
+- [x] Task: Guided Restore Workflow (Desktop)
+    - [x] Write unit tests/integration tests for the full restore flow in `RestoreSnapshotView`.
+    - [x] Implement the `RestoreSnapshotView` in `modules/client-desktop`.
 - [ ] Task: Conductor - User Manual Verification 'Desktop Screen Implementation & Feature Parity' (Protocol in workflow.md)
 
 ## Phase 4: Platform Packaging & Final Polish
