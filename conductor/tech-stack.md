@@ -10,6 +10,7 @@
 ## Core Libraries
 - **Fabric8 Kubernetes Client (6.9.2):** High-performance, type-safe Java client for interacting with Kubernetes clusters.
 - **Mosaic (0.18.0):** A framework for building terminal user interfaces using Jetpack Compose.
+- **Compose Multiplatform (1.7.3):** Framework for building cross-platform UIs.
 - **Jackson (2.15.2):** Used for JSON serialization and deserialization of Kubernetes resources.
 - **Kotlin Coroutines (1.9.0):** Handles asynchronous operations (e.g., API calls, UI updates) efficiently and non-blockingly.
 

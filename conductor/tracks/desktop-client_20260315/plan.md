@@ -1,17 +1,17 @@
 # Implementation Plan: Desktop Client and CMP Migration
 
 ## Phase 1: Architectural Refactoring & Project Setup
-- [ ] Task: Project-wide Configuration
-    - [ ] Update `settings.gradle.kts` to include `modules/ui-common` and `modules/client-desktop`.
-    - [ ] Update root `build.gradle.kts` with Compose Multiplatform (CMP) plugins and versioning.
-- [ ] Task: Create `modules/ui-common` Module
-    - [ ] Initialize `modules/ui-common/build.gradle.kts` with CMP configuration.
-    - [ ] Migrate `GlobalUIState.kt`, `Screen.kt`, and `Navigation.kt` (if applicable) from `modules/client` to `modules/ui-common`.
-    - [ ] Implement unit tests for the shared navigation logic in `modules/ui-common`.
-- [ ] Task: Refactor `modules/client` (TUI) to use `ui-common`
-    - [ ] Update `modules/client/build.gradle.kts` to depend on `modules/ui-common`.
-    - [ ] Refactor `Khorn.kt` to use the migrated UI state and navigation from `modules/ui-common`.
-- [ ] Task: Conductor - User Manual Verification 'Architectural Refactoring & Project Setup' (Protocol in workflow.md)
+- [x] Task: Project-wide Configuration
+    - [x] Update `settings.gradle.kts` to include `modules/ui-common` and `modules/client-desktop`.
+    - [x] Update root `build.gradle.kts` with Compose Multiplatform (CMP) plugins and versioning.
+- [x] Task: Create `modules/ui-common` Module
+    - [x] Initialize `modules/ui-common/build.gradle.kts` with CMP configuration.
+    - [x] Migrate `GlobalUIState.kt`, `Screen.kt`, and `Navigation.kt` (if applicable) from `modules/client` to `modules/ui-common`.
+    - [x] Implement unit tests for the shared navigation logic in `modules/ui-common`.
+- [x] Task: Refactor `modules/client` (TUI) to use `ui-common`
+    - [x] Update `modules/client/build.gradle.kts` to depend on `modules/ui-common`.
+    - [x] Refactor `Khorn.kt` to use the migrated UI state and navigation from `modules/ui-common`.
+- [x] Task: Conductor - User Manual Verification 'Architectural Refactoring & Project Setup' (Protocol in workflow.md)
 
 ## Phase 2: Desktop Client Foundation
 - [ ] Task: Create `modules/client-desktop` Module
