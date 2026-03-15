@@ -4,9 +4,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import io.nilsonaguiar.khorn.ui.GlobalUIState
-import io.nilsonaguiar.khorn.ui.KhornApp
 import io.nilsonaguiar.khorn.ui.NavigationController
 import io.nilsonaguiar.khorn.ui.Screen
+import io.nilsonaguiar.khorn.ui.khornApp
 
 fun main() =
     application {
@@ -14,6 +14,6 @@ fun main() =
         val navController = remember { NavigationController(Screen.MainMenu, state) }
 
         Window(onCloseRequest = ::exitApplication, title = "khorn") {
-            KhornApp(navController, state, onExitRequest = ::exitApplication)
+            khornApp(navController, state, onExitRequest = ::exitApplication)
         }
     }

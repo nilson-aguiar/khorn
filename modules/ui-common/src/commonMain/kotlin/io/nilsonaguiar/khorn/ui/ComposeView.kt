@@ -4,5 +4,5 @@ import androidx.compose.runtime.Composable
 
 fun interface ComposeView {
     @Composable
-    fun Content()
+    fun content()
 }

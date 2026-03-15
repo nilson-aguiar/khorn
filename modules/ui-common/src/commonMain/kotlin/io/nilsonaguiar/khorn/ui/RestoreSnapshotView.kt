@@ -1,7 +1,12 @@
 package io.nilsonaguiar.khorn.ui
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -10,7 +15,7 @@ class RestoreSnapshotView(
     private val state: GlobalUIState,
 ) : ComposeView {
     @Composable
-    override fun Content() {
+    override fun content() {
         LaunchedEffect(Unit) {
             state.focusCount = 2
         }
@@ -34,26 +39,26 @@ class RestoreSnapshotView(
         }
 
         Column {
-            KhornText("Restore Snapshot", style = MonospaceTypography.titleLarge)
+            khornText("Restore Snapshot", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
 
-            KhornText("Source PVC: ${state.selectedPVC ?: "Unknown"}")
-            KhornText("Snapshot: ${state.snapshots.firstOrNull() ?: "None selected"}")
+            khornText("Source PVC: ${state.selectedPVC ?: "Unknown"}")
+            khornText("Snapshot: ${state.snapshots.firstOrNull() ?: "None selected"}")
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            KhornText("The snapshot will be restored to a new PVC.")
+            khornText("The snapshot will be restored to a new PVC.")
 
             Spacer(modifier = Modifier.height(16.dp))
 
             Row {
-                KhornButton(
+                khornButton(
                     "Restore",
                     onClick = { navController.navigateTo(Screen.MainMenu) },
                     isFocused = state.focusIndex == 0,
                 )
                 Spacer(modifier = Modifier.width(16.dp))
-                KhornButton(
+                khornButton(
                     "Cancel",
                     onClick = { navController.goBack() },
                     isFocused = state.focusIndex == 1,

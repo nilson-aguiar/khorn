@@ -14,7 +14,7 @@ class MainMenuView(
     private val onExitRequest: () -> Unit,
 ) : ComposeView {
     @Composable
-    override fun Content() {
+    override fun content() {
         LaunchedEffect(Unit) {
             state.focusCount = 2
         }
@@ -44,22 +44,22 @@ class MainMenuView(
         }
 
         Column {
-            KhornText("Main Menu", style = MonospaceTypography.titleLarge)
+            khornText("Main Menu", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
-            KhornListItem(
+            khornListItem(
                 text = "1. Select Namespace",
                 isSelected = false,
                 isFocused = state.focusIndex == 0,
                 onClick = { navController.navigateTo(Screen.NamespaceSelection) },
             )
-            KhornListItem(
+            khornListItem(
                 text = "2. Exit",
                 isSelected = false,
                 isFocused = state.focusIndex == 1,
                 onClick = { onExitRequest() },
             )
             Spacer(modifier = Modifier.height(16.dp))
-            KhornText("Use Tab to navigate, Enter to select.", style = MonospaceTypography.labelSmall)
+            khornText("Use Tab to navigate, Enter to select.", style = MonospaceTypography.labelSmall)
         }
     }
 }

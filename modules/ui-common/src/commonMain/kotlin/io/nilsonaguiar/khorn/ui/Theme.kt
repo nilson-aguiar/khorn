@@ -53,7 +53,7 @@ val MonospaceTypography =
     )
 
 @Composable
-fun KhornTheme(content: @Composable () -> Unit) {
+fun khornTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = DarkColorScheme,
         typography = MonospaceTypography,

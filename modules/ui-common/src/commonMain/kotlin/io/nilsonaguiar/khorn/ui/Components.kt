@@ -4,7 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun KhornSurface(
+fun khornSurface(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -31,7 +35,7 @@ fun KhornSurface(
 }
 
 @Composable
-fun KhornText(
+fun khornText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onBackground,
@@ -46,7 +50,7 @@ fun KhornText(
 }
 
 @Composable
-fun KhornButton(
+fun khornButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -75,7 +79,7 @@ fun KhornButton(
 }
 
 @Composable
-fun KhornListItem(
+fun khornListItem(
     text: String,
     isSelected: Boolean,
     onClick: () -> Unit,
@@ -103,7 +107,7 @@ fun KhornListItem(
                 isSelected -> "* "
                 else -> "  "
             }
-        KhornText(
+        khornText(
             text = "$prefix $text",
             color =
                 when {

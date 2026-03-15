@@ -13,7 +13,7 @@ class PVCSelectionView(
     private val state: GlobalUIState,
 ) : ComposeView {
     @Composable
-    override fun Content() {
+    override fun content() {
         val focusCount = state.pvcs.size + 1
         LaunchedEffect(state.pvcs) {
             state.focusCount = focusCount
@@ -48,13 +48,13 @@ class PVCSelectionView(
         }
 
         Column {
-            KhornText("Select PVC - Namespace: ${state.selectedNamespace ?: "Unknown"}", style = MonospaceTypography.titleLarge)
+            khornText("Select PVC - Namespace: ${state.selectedNamespace ?: "Unknown"}", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
             if (state.pvcs.isEmpty()) {
-                KhornText("Loading PVCs...")
+                khornText("Loading PVCs...")
             } else {
                 state.pvcs.forEachIndexed { index, pvc ->
-                    KhornListItem(
+                    khornListItem(
                         text = "${index + 1}. $pvc",
                         isSelected = state.selectedPVC == pvc,
                         isFocused = state.focusIndex == index,
@@ -66,13 +66,13 @@ class PVCSelectionView(
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
-            KhornButton(
+            khornButton(
                 "Back",
                 onClick = { navController.goBack() },
                 isFocused = state.focusIndex == state.pvcs.size,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            KhornText("Tab: Navigate, Enter/Numbers: Select, Esc: Back", style = MonospaceTypography.labelSmall)
+            khornText("Tab: Navigate, Enter/Numbers: Select, Esc: Back", style = MonospaceTypography.labelSmall)
         }
     }
 }
