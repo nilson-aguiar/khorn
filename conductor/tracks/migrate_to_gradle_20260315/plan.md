@@ -1,11 +1,11 @@
 # Implementation Plan: Migrate to Gradle with Java 25
 
-## Phase 1: Preparation and Environment Setup
+## Phase 1: Preparation and Environment Setup [checkpoint: 4c6958b]
 
 - [x] Task: Read current `pom.xml` to list all dependencies and build configurations.
 - [x] Task: Initialize Gradle wrapper (`./gradlew wrapper --gradle-version 9.1 --distribution-type all`).
 - [x] Task: Update `tech-stack.md` to reflect the move to Gradle 9.1 and Java 25.
-- [ ] Task: Conductor - User Manual Verification 'Preparation and Environment Setup' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Preparation and Environment Setup' (Protocol in workflow.md)
 
 ## Phase 2: Build Implementation (Kotlin DSL)
 
