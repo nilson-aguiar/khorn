@@ -20,9 +20,11 @@
 - **SLF4J:** Standard logging facade used for application logging.
 
 ## Project Architecture
-The project follows a **Clean Architecture** approach with three Gradle submodules:
-- **modules/common:** Contains shared data models, constants, and utility functions used by both the client and server.
-- **modules/server:** Contains the core business logic and infrastructure for interacting with Longhorn (https://longhorn.io/) and Kubernetes APIs.
-- **modules/client:** Contains the TUI presentation layer and application entry point.
+The project follows a **Clean Architecture** approach with a shared UI layer enabled by Compose Multiplatform:
+- **modules/common:** Shared data models, constants, and utility functions.
+- **modules/server:** Core business logic and infrastructure for interacting with Longhorn and Kubernetes APIs.
+- **modules/ui-common:** Shared UI state, navigation logic, and platform-agnostic Compose components.
+- **modules/client:** TUI presentation layer using Mosaic.
+- **modules/client-desktop:** Desktop presentation layer using Compose for Desktop.
 
 This separation enables better testability and prepares the codebase for a potential distributed architecture.
