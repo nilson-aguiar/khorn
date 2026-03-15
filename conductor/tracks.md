@@ -4,6 +4,6 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: enable keyboard shortcuts on the compose ui**
+- [x] **Track: enable keyboard shortcuts on the compose ui**
 *Link: [./tracks/enable_keyboard_shortcuts_20260315/](./tracks/enable_keyboard_shortcuts_20260315/)*
 
