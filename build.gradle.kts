@@ -44,6 +44,7 @@ project(":modules:server") {
         "implementation"("io.fabric8:kubernetes-client:6.9.2")
         "implementation"("org.bouncycastle:bcpkix-jdk18on:1.77")
         "implementation"("org.slf4j:slf4j-simple:2.0.9")
+        "implementation"("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.2")
     }
 }
 

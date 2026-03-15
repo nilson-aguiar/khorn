@@ -14,10 +14,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Common Module Migration' (Protocol in workflow.md)
 
 ## Phase 3: Server Module Migration (Domain & Infrastructure Layers)
-- [ ] Task: Move Longhorn service logic to `modules/server/src/main/kotlin`
-- [ ] Task: Apply DDD patterns to organize `server` code (e.g., domain, infrastructure, application layers)
-- [ ] Task: Update dependencies to include `common` module
-- [ ] Task: Migrate relevant tests to `modules/server/src/test/kotlin`
+- [x] Task: Move Longhorn service logic to `modules/server/src/main/kotlin`
+- [x] Task: Apply DDD patterns to organize `server` code (e.g., domain, infrastructure, application layers)
+- [x] Task: Update dependencies to include `common` module
+- [x] Task: Migrate relevant tests to `modules/server/src/test/kotlin`
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Server Module Migration' (Protocol in workflow.md)
 
 ## Phase 4: Client Module Migration (Presentation Layer)
