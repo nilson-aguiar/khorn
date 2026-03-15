@@ -1,0 +1,8 @@
+{
+  "track_id": "desktop-client_20260315",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-03-15T10:00:00Z",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "description": "convert this application in a full compose application, my goal in the future is to create a new module providing the tui option but for now I want it with a client-desktop module"
+}

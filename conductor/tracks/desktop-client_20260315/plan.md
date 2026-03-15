@@ -1,0 +1,46 @@
+# Implementation Plan: Desktop Client and CMP Migration
+
+## Phase 1: Architectural Refactoring & Project Setup
+- [ ] Task: Project-wide Configuration
+    - [ ] Update `settings.gradle.kts` to include `modules/ui-common` and `modules/client-desktop`.
+    - [ ] Update root `build.gradle.kts` with Compose Multiplatform (CMP) plugins and versioning.
+- [ ] Task: Create `modules/ui-common` Module
+    - [ ] Initialize `modules/ui-common/build.gradle.kts` with CMP configuration.
+    - [ ] Migrate `GlobalUIState.kt`, `Screen.kt`, and `Navigation.kt` (if applicable) from `modules/client` to `modules/ui-common`.
+    - [ ] Implement unit tests for the shared navigation logic in `modules/ui-common`.
+- [ ] Task: Refactor `modules/client` (TUI) to use `ui-common`
+    - [ ] Update `modules/client/build.gradle.kts` to depend on `modules/ui-common`.
+    - [ ] Refactor `Khorn.kt` to use the migrated UI state and navigation from `modules/ui-common`.
+- [ ] Task: Conductor - User Manual Verification 'Architectural Refactoring & Project Setup' (Protocol in workflow.md)
+
+## Phase 2: Desktop Client Foundation
+- [ ] Task: Create `modules/client-desktop` Module
+    - [ ] Initialize `modules/client-desktop/build.gradle.kts` with Compose for Desktop configuration.
+    - [ ] Implement a basic "Hello World" Desktop application to verify the setup.
+- [ ] Task: Implement TUI-like Theme & Shared Components
+    - [ ] Define a custom `KhornTheme` in `modules/ui-common` with terminal-inspired colors and typography.
+    - [ ] Create base UI components (e.g., `KhornText`, `KhornButton`, `KhornSurface`) in `modules/ui-common` that mimic the TUI aesthetic.
+    - [ ] Write unit tests to verify the theme's color palette and component styling.
+- [ ] Task: Desktop Application Entry Point
+    - [ ] Implement `Main.kt` in `modules/client-desktop` that initializes the Desktop window and the shared UI.
+- [ ] Task: Conductor - User Manual Verification 'Desktop Client Foundation' (Protocol in workflow.md)
+
+## Phase 3: Desktop Screen Implementation & Feature Parity
+- [ ] Task: Main Menu & Namespace Selection (Desktop)
+    - [ ] Write unit tests for `MainMenuView` and `NamespaceSelectionView` logic.
+    - [ ] Implement these views in `modules/client-desktop` using shared components.
+- [ ] Task: PVC Selection & Snapshot/Backup Management (Desktop)
+    - [ ] Write unit tests for `PVCSelectionView` and `SnapshotBackupView` logic.
+    - [ ] Implement these views in `modules/client-desktop`.
+- [ ] Task: Guided Restore Workflow (Desktop)
+    - [ ] Write unit tests/integration tests for the full restore flow in `RestoreSnapshotView`.
+    - [ ] Implement the `RestoreSnapshotView` in `modules/client-desktop`.
+- [ ] Task: Conductor - User Manual Verification 'Desktop Screen Implementation & Feature Parity' (Protocol in workflow.md)
+
+## Phase 4: Platform Packaging & Final Polish
+- [ ] Task: Packaging Configuration
+    - [ ] Configure `compose.desktop.nativeDistributions` in `modules/client-desktop/build.gradle.kts` for macOS and Linux.
+- [ ] Task: Final Verification & Polish
+    - [ ] Perform a full walkthrough of all features on both macOS and Linux.
+    - [ ] Refine the TUI-like aesthetic and address any platform-specific UI issues.
+- [ ] Task: Conductor - User Manual Verification 'Platform Packaging & Final Polish' (Protocol in workflow.md)

@@ -1,8 +1,0 @@
-{
-  "track_id": "app_start_options_20260315",
-  "type": "feature",
-  "status": "new",
-  "created_at": "2026-03-15T00:00:00Z",
-  "updated_at": "2026-03-15T00:00:00Z",
-  "description": "help me fix the application start, option 1 create a native binary, option 2 create a compose window to start app if terminal is not available"
-}
