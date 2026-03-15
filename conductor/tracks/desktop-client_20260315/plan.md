@@ -26,7 +26,7 @@
 - [x] Task: Conductor - User Manual Verification 'Desktop Client Foundation' (Protocol in workflow.md)
 # Implementation Plan: Desktop Client and CMP Migration
 
-## Phase 3: Desktop Screen Implementation & Feature Parity
+## Phase 3: Desktop Screen Implementation & Feature Parity [checkpoint: 9a99b85]
 - [x] Task: Main Menu & Namespace Selection (Desktop)
     - [x] Write unit tests for `MainMenuView` and `NamespaceSelectionView` logic.
     - [x] Implement these views in `modules/client-desktop` using shared components. (Implemented in `ui-common` for sharing).
@@ -36,7 +36,7 @@
 - [x] Task: Guided Restore Workflow (Desktop)
     - [x] Write unit tests/integration tests for the full restore flow in `RestoreSnapshotView`.
     - [x] Implement the `RestoreSnapshotView` in `modules/client-desktop`.
-- [ ] Task: Conductor - User Manual Verification 'Desktop Screen Implementation & Feature Parity' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Desktop Screen Implementation & Feature Parity' (Protocol in workflow.md)
 
 ## Phase 4: Platform Packaging & Final Polish
 - [ ] Task: Packaging Configuration
