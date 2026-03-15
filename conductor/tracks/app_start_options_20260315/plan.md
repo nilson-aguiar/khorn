@@ -1,19 +1,19 @@
 # Implementation Plan: Application Start Options
 
 ## Phase 1: Terminal Detection and Fallback Preparation
-- [ ] Task: Implement terminal detection logic
-    - [ ] Create `TerminalDetector` in `modules/client` to check for active TTY.
-    - [ ] Write unit tests for `TerminalDetector`.
-- [ ] Task: Integrate basic Compose Window dependency
-    - [ ] Update `modules/client/build.gradle.kts` to include Compose Desktop dependencies.
-    - [ ] Verify Gradle sync succeeds.
-- [ ] Task: Create minimal Compose Fallback window
-    - [ ] Implement `FallbackWindow.kt` in `modules/client/src/main/kotlin/io/nilsonaguiar/khorn/ui/`.
-    - [ ] Add basic UI elements to indicate fallback mode.
-    - [ ] Write basic UI tests for the fallback window.
-- [ ] Task: Update Main entry point
-    - [ ] Modify `Main.kt` to use `TerminalDetector`.
-    - [ ] Launch `FallbackWindow` if no terminal is detected, else launch the TUI.
+- [x] Task: Implement terminal detection logic
+    - [x] Create `TerminalDetector` in `modules/client` to check for active TTY.
+    - [x] Write unit tests for `TerminalDetector`.
+- [x] Task: Integrate basic Compose Window dependency
+    - [x] Update `modules/client/build.gradle.kts` to include Compose Desktop dependencies.
+    - [x] Verify Gradle sync succeeds.
+- [x] Task: Create minimal Compose Fallback window
+    - [x] Implement `FallbackWindow.kt` in `modules/client/src/main/kotlin/io/nilsonaguiar/khorn/ui/`.
+    - [x] Add basic UI elements to indicate fallback mode.
+    - [x] Write basic UI tests for the fallback window.
+- [x] Task: Update Main entry point
+    - [x] Modify `Main.kt` to use `TerminalDetector`.
+    - [x] Launch `FallbackWindow` if no terminal is detected, else launch the TUI.
 - [ ] Task: Conductor - User Manual Verification 'Terminal Detection and Fallback Preparation' (Protocol in workflow.md)
 
 ## Phase 2: Embedded Terminal Emulator Integration

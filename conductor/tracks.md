@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Application Start Options**
+- [~] **Track: Application Start Options**
 *Link: [./tracks/app_start_options_20260315/](./tracks/app_start_options_20260315/)*
