@@ -1,11 +1,11 @@
 # Tech Stack: Longhorn TUI
 
 ## Language & Runtime
-- **Kotlin 2.0.20:** Modern, expressive language with robust support for JVM 17+.
-- **JVM 17:** Target runtime for cross-platform compatibility and stability.
+- **Kotlin 2.0.20:** Modern, expressive language with robust support for JVM 25+.
+- **JVM 25:** Target runtime for performance and modern features.
 
 ## Build System
-- **Maven:** Standard dependency management and build automation for Java/Kotlin projects.
+- **Gradle 9.1:** Modern dependency management and build automation with Kotlin DSL.
 
 ## Core Libraries
 - **Fabric8 Kubernetes Client (6.9.2):** High-performance, type-safe Java client for interacting with Kubernetes clusters.

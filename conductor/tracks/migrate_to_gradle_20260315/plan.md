@@ -2,9 +2,9 @@
 
 ## Phase 1: Preparation and Environment Setup
 
-- [ ] Task: Read current `pom.xml` to list all dependencies and build configurations.
-- [ ] Task: Initialize Gradle wrapper (`./gradlew wrapper --gradle-version 9.1 --distribution-type all`).
-- [ ] Task: Update `tech-stack.md` to reflect the move to Gradle 9.1 and Java 25.
+- [x] Task: Read current `pom.xml` to list all dependencies and build configurations.
+- [x] Task: Initialize Gradle wrapper (`./gradlew wrapper --gradle-version 9.1 --distribution-type all`).
+- [x] Task: Update `tech-stack.md` to reflect the move to Gradle 9.1 and Java 25.
 - [ ] Task: Conductor - User Manual Verification 'Preparation and Environment Setup' (Protocol in workflow.md)
 
 ## Phase 2: Build Implementation (Kotlin DSL)

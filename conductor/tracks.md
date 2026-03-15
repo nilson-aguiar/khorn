@@ -9,5 +9,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Migrate to gradle with java 25**
+- [~] **Track: Migrate to gradle with java 25**
 *Link: [./tracks/migrate_to_gradle_20260315/](./tracks/migrate_to_gradle_20260315/)*
