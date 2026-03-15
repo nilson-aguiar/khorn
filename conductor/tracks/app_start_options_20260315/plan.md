@@ -16,13 +16,13 @@
     - [x] Launch `FallbackWindow` if no terminal is detected, else launch the TUI.
 - [x] Task: Conductor - User Manual Verification 'Terminal Detection and Fallback Preparation' (Protocol in workflow.md)
 
-## Phase 2: Refactor to Fail-Fast on No TTY
+## Phase 2: Refactor to Fail-Fast on No TTY [checkpoint: 57e1415]
 - [x] Task: Remove GUI Fallback components
     - [x] Delete `FallbackWindow.kt` and `FallbackWindowTest.kt`.
     - [x] Remove Compose Desktop and BossTerm dependencies from `modules/client/build.gradle.kts`.
 - [x] Task: Implement Fail-Fast in Main
     - [x] Modify `Main.kt` to exit with an error message and code `1` if `!isInteractive`.
-- [ ] Task: Conductor - User Manual Verification 'Refactor to Fail-Fast on No TTY' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Refactor to Fail-Fast on No TTY' (Protocol in workflow.md)
 
 ## Phase 3: Native Binary Build Configuration (GraalVM)
 - [ ] Task: Configure GraalVM Native Image plugin
