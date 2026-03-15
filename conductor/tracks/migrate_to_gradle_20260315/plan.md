@@ -22,9 +22,9 @@
 - [x] Task: Verify the application runs correctly using Gradle (`./gradlew run`).
 - [x] Task: Conductor - User Manual Verification 'Validation and Verification' (Protocol in workflow.md)
 
-## Phase 4: Cleanup and Finalization
+## Phase 4: Cleanup and Finalization [checkpoint: 60551c5]
 
 - [x] Task: Remove `pom.xml`, `mvnw`, `mvnw.cmd`, and `.mvn/` directory.
 - [x] Task: Update `README.md` with Gradle-based setup and run instructions.
-- [~] Task: Update project-wide scripts or CI if applicable.
-- [ ] Task: Conductor - User Manual Verification 'Cleanup and Finalization' (Protocol in workflow.md)
+- [x] Task: Update project-wide scripts or CI if applicable.
+- [x] Task: Conductor - User Manual Verification 'Cleanup and Finalization' (Protocol in workflow.md)
