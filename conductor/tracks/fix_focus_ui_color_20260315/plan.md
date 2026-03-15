@@ -1,6 +1,6 @@
 # Implementation Plan: fix_focus_ui_color_20260315
 
-## Phase 1: Research & Setup
+## Phase 1: Research & Setup [checkpoint: 3c5ac42]
 The objective of this phase is to analyze the existing UI focus implementation and establish a common pattern for the fix.
 
 - [x] Task: Analyze current focus implementation in `MainMenuView.kt` and `GlobalUIState.kt`.
