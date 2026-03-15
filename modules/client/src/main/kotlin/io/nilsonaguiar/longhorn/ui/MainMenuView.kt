@@ -1,42 +1,23 @@
 package io.nilsonaguiar.longhorn.ui
 
-import com.googlecode.lanterna.TerminalSize
-import com.googlecode.lanterna.gui2.*
+import androidx.compose.runtime.Composable
+import com.jakewharton.mosaic.layout.padding
+import com.jakewharton.mosaic.ui.Column
+import com.jakewharton.mosaic.ui.Text
+import com.jakewharton.mosaic.ui.Box
 
-class MainMenuView(private val context: UIContext, private val onNavigate: (View) -> Unit) {
-    enum class View {
-        SELECT_NAMESPACE, EXIT
-    }
+class MainMenuView(private val navController: NavigationController) : ComposeView {
 
-    fun show() {
-        val window = BasicWindow("Longhorn TUI - Main Menu")
-        window.setHints(listOf(Window.Hint.CENTERED))
-
-        val panel = Panel()
-        panel.layoutManager = LinearLayout(Direction.VERTICAL)
-
-        val title = Label("Longhorn Snapshot & Backup Manager")
-        title.setLayoutData(LinearLayout.createLayoutData(LinearLayout.Alignment.Center))
-        panel.addComponent(title)
-
-        panel.addComponent(EmptySpace(TerminalSize(1, 1)))
-
-        val buttonPanel = Panel()
-        buttonPanel.layoutManager = LinearLayout(Direction.VERTICAL)
-
-        buttonPanel.addComponent(Button("Select PVC") {
-            window.close()
-            onNavigate(View.SELECT_NAMESPACE)
-        })
-
-        buttonPanel.addComponent(Button("Exit") {
-            window.close()
-            onNavigate(View.EXIT)
-        })
-
-        panel.addComponent(buttonPanel)
-        window.component = panel
-
-        context.textGUI.addWindowAndWait(window)
+    @Composable
+    override fun Content() {
+        Column(modifier = com.jakewharton.mosaic.modifier.Modifier.padding(1)) {
+            Text("Longhorn Snapshot & Backup Manager")
+            Text("----------------------------------")
+            Text("")
+            Text("1. Select Namespace")
+            Text("2. Exit")
+            Text("")
+            Text("Current Screen: Main Menu")
+        }
     }
 }

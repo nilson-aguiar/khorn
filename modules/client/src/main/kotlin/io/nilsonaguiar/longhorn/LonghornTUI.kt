@@ -27,48 +27,48 @@ class LonghornTUI(
     }
 
     private fun showMainMenu() {
-        MainMenuView(context) { view ->
-            when (view) {
-                MainMenuView.View.SELECT_NAMESPACE -> selectNamespace()
-                MainMenuView.View.EXIT -> return@MainMenuView
-            }
-        }.show()
+        // MainMenuView(context) { view ->
+        //     when (view) {
+        //         MainMenuView.View.SELECT_NAMESPACE -> selectNamespace()
+        //         MainMenuView.View.EXIT -> return@MainMenuView
+        //     }
+        // }.show()
     }
 
     private fun selectNamespace() {
-        NamespaceSelectionView(
-            context,
-            onNamespaceSelected = { namespace -> selectPVC(namespace) },
-            onBack = { showMainMenu() }
-        ).show()
+        // NamespaceSelectionView(
+        //     context,
+        //     onNamespaceSelected = { namespace -> selectPVC(namespace) },
+        //     onBack = { showMainMenu() }
+        // ).show()
     }
 
     private fun selectPVC(namespace: String) {
-        PVCSelectionView(
-            context,
-            namespace,
-            onPVCSelected = { pvcInfo -> showSnapshotsAndBackups(namespace, pvcInfo) },
-            onBack = { selectNamespace() }
-        ).show()
+        // PVCSelectionView(
+        //     context,
+        //     namespace,
+        //     onPVCSelected = { pvcInfo -> showSnapshotsAndBackups(namespace, pvcInfo) },
+        //     onBack = { selectNamespace() }
+        // ).show()
     }
 
     private fun showSnapshotsAndBackups(namespace: String, pvcName: PVCInfo) {
-        SnapshotBackupView(
-            context,
-            namespace,
-            pvcName,
-            onRestore = { pvcInfo, snapshotInfo -> restoreSnapshot(namespace, pvcInfo, snapshotInfo as SnapshotInfo) },
-            onBack = { selectPVC(namespace) }
-        ).show()
+        // SnapshotBackupView(
+        //     context,
+        //     namespace,
+        //     pvcName,
+        //     onRestore = { pvcInfo, snapshotInfo -> restoreSnapshot(namespace, pvcInfo, snapshotInfo as SnapshotInfo) },
+        //     onBack = { selectPVC(namespace) }
+        // ).show()
     }
 
     private fun restoreSnapshot(namespace: String, pvcInfo: PVCInfo, snapshotInfo: SnapshotInfo) {
-        RestoreSnapshotView(
-            context,
-            namespace,
-            pvcInfo,
-            snapshotInfo,
-            onComplete = { showSnapshotsAndBackups(namespace, pvcInfo) }
-        ).show()
+        // RestoreSnapshotView(
+        //     context,
+        //     namespace,
+        //     pvcInfo,
+        //     snapshotInfo,
+        //     onComplete = { showSnapshotsAndBackups(namespace, pvcInfo) }
+        // ).show()
     }
 }
