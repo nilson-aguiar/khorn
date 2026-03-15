@@ -3,7 +3,7 @@ package io.nilsonaguiar.khorn
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
-class UIStackTest {
+class KhornTest {
 
     @Test
     fun testInitialization() {

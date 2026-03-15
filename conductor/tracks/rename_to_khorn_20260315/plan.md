@@ -21,11 +21,11 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Source Code Package Refactoring' (Protocol in workflow.md)
 
 ## Phase 3: UI and String Updates (TDD)
-- [ ] Task: Write failing tests in `modules/client` that expect the UI to display 'khorn'
-- [ ] Task: Update UI headers, titles, and text strings in `modules/client` to 'khorn'
-- [ ] Task: Update any other string constants or about information in the codebase
-- [ ] Task: Verify all UI-related tests pass
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: UI and String Updates' (Protocol in workflow.md)
+- [x] Task: Write failing tests in `modules/client` that expect the UI to display 'khorn'
+- [x] Task: Update UI headers, titles, and text strings in `modules/client` to 'khorn'
+- [x] Task: Update any other string constants or about information in the codebase
+- [x] Task: Verify all UI-related tests pass
+- [x] Task: Conductor - User Manual Verification 'Phase 3: UI and String Updates' (Protocol in workflow.md)
 
 ## Phase 4: Documentation and Final Cleanup
 - [ ] Task: Update `README.md` with the new project name and any necessary links/instructions

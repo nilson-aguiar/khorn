@@ -20,7 +20,7 @@ fun main() = runBlocking {
         
         // Launch Mosaic TUI
         runMosaic {
-            val app = LonghornTUI(longhornService)
+            val app = Khorn(longhornService)
             app.Content()
         }
         

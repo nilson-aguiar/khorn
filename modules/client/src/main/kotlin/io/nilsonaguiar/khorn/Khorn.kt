@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import io.nilsonaguiar.khorn.core.LonghornService
 import io.nilsonaguiar.khorn.ui.*
 
-class LonghornTUI(private val longhornService: LonghornService) {
+class Khorn(private val longhornService: LonghornService) {
     private val state = GlobalUIState()
     private val navController = NavigationController(Screen.MainMenu)
 

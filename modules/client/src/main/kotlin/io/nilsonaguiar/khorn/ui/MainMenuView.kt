@@ -7,12 +7,13 @@ import com.jakewharton.mosaic.ui.Text
 import com.jakewharton.mosaic.ui.Box
 
 class MainMenuView(private val navController: NavigationController) : ComposeView {
+    val title = "khorn (Longhorn Manager)"
 
     @Composable
     override fun Content() {
         Column(modifier = com.jakewharton.mosaic.modifier.Modifier.padding(1)) {
-            Text("Longhorn Snapshot & Backup Manager")
-            Text("----------------------------------")
+            Text(title)
+            Text("-".repeat(title.length))
             Text("")
             Text("1. Select Namespace")
             Text("2. Exit")
