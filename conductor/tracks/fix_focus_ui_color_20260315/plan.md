@@ -14,16 +14,16 @@ The objective of this phase is to fix the underlying focus state logic and theme
 - [x] Task: Update `NavigationController` to reset focus on transitions.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Fix Focus Infrastructure'
 
-## Phase 3: Implement Keyboard Handling in KhornApp
+## Phase 3: Implement Keyboard Handling in KhornApp [checkpoint: e1d9c36]
 Implement standard Compose keyboard handling to replace the Mosaic-specific logic.
 
-- [~] Task: Add `onKeyEvent` handling to `KhornApp.kt`.
-- [ ] Task: Map keyboard events to `GlobalUIState` actions.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Implement Keyboard Handling'
+- [x] Task: Add `onKeyEvent` handling to `KhornApp.kt`.
+- [x] Task: Map keyboard events to `GlobalUIState` actions.
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Implement Keyboard Handling'
 
 ## Phase 4: Final Verification & Cleanup
 Ensure all views are consistent and the implementation is clean.
 
-- [ ] Task: Perform a final run-through of the Desktop application.
-- [ ] Task: Refactor any redundant focus-handling logic.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Verification & Cleanup'
+- [x] Task: Perform a final run-through of the Desktop application.
+- [x] Task: Refactor any redundant focus-handling logic.
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Final Verification & Cleanup'
