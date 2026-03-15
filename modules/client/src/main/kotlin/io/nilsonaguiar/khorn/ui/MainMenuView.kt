@@ -8,7 +8,8 @@ import com.jakewharton.mosaic.ui.Box
 
 class MainMenuView(
     private val navController: NavigationController,
-    private val state: GlobalUIState
+    private val state: GlobalUIState,
+    private val onExitRequest: () -> Unit
 ) : ComposeView {
     val title = "khorn (Longhorn Manager)"
 
@@ -22,7 +23,7 @@ class MainMenuView(
             state.onEnter = {
                 when (state.focusIndex) {
                     0 -> navController.navigateTo(Screen.NamespaceSelection)
-                    1 -> { /* Exit handled at app level */ }
+                    1 -> onExitRequest()
                 }
             }
         }
@@ -31,7 +32,7 @@ class MainMenuView(
             state.onNumber = { num ->
                 when (num) {
                     1 -> navController.navigateTo(Screen.NamespaceSelection)
-                    2 -> { /* Exit handled at app level */ }
+                    2 -> onExitRequest()
                 }
             }
         }

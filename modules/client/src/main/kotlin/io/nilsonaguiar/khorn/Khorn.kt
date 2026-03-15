@@ -8,7 +8,10 @@ import io.nilsonaguiar.khorn.core.LonghornService
 import io.nilsonaguiar.khorn.ui.*
 import kotlinx.coroutines.flow.collectLatest
 
-class Khorn(private val longhornService: LonghornService) {
+class Khorn(
+    private val longhornService: LonghornService,
+    private val onExitRequest: () -> Unit
+) {
     private val state = GlobalUIState()
     val navController = NavigationController(Screen.MainMenu)
 
@@ -24,6 +27,7 @@ class Khorn(private val longhornService: LonghornService) {
                         "Shift-Tab", "ArrowUp", "Up" -> state.navigateFocus(forward = false)
                         "Enter", "Ctrl-Enter" -> state.handleEnter()
                         "Escape" -> state.handleBack()
+                        "q" -> onExitRequest()
                         else -> {
                             val key = event.key
                             if (key != null && key.length == 1 && key[0] in '1'..'9') {
@@ -36,7 +40,7 @@ class Khorn(private val longhornService: LonghornService) {
         }
 
         when (navController.currentScreen) {
-            is Screen.MainMenu -> MainMenuView(navController, state).Content()
+            is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).Content()
             is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state).Content()
             is Screen.PVCSelection -> PVCSelectionView(navController, state).Content()
             is Screen.SnapshotBackup -> SnapshotBackupView(navController, state).Content()

@@ -6,6 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -32,12 +33,15 @@ import com.jakewharton.mosaic.ui.Color
 import com.jakewharton.mosaic.ui.Column
 import com.jakewharton.mosaic.ui.ColumnScope
 import com.jakewharton.mosaic.ui.Filler
+import com.jakewharton.mosaic.ui.KeyEvent
 import com.jakewharton.mosaic.ui.Row
 import com.jakewharton.mosaic.ui.Spacer
 import com.jakewharton.mosaic.ui.Text
 import com.jakewharton.mosaic.ui.TextStyle
 import com.jakewharton.mosaic.ui.UnderlineStyle
-import kotlinx.coroutines.awaitCancellation
+import io.fabric8.kubernetes.client.KubernetesClientBuilder
+import io.nilsonaguiar.khorn.core.LonghornService
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.abs
 
@@ -45,13 +49,49 @@ private val BrightGreen = Color(100, 255, 100)
 private val BrightBlue = Color(60, 140, 230)
 
 fun main() = runMosaicMain {
-    Column {
-        TerminalInfo()
-        Spacer(modifier = Modifier.height(1))
-        GradientsBlock()
+    var shouldExit by remember { mutableStateOf(false) }
+
+    if (shouldExit) {
+        // This will stop the Mosaic composition
+        return@runMosaicMain
     }
-    LaunchedEffect(Unit) {
-        awaitCancellation()
+
+    val terminalState = LocalTerminalState.current
+    val k8sClient = remember {
+        try {
+            KubernetesClientBuilder().build()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    val longhornService = remember(k8sClient) {
+        if (k8sClient != null) LonghornService(k8sClient) else null
+    }
+
+    if (longhornService == null) {
+        Column {
+            Text("Error: Could not connect to Kubernetes cluster.")
+            Text("Please check your kubeconfig and ensure you have access.")
+            Text("")
+            Text("Press 'q' to exit.")
+        }
+        LaunchedEffect(Unit) {
+            terminalState.events.collectLatest { event ->
+                if (event is KeyEvent && event.key == "q") {
+                    shouldExit = true
+                }
+            }
+        }
+    } else {
+        val app = remember { Khorn(longhornService, onExitRequest = { shouldExit = true }) }
+        app.Content()
+    }
+
+    LaunchedEffect(shouldExit) {
+        if (shouldExit) {
+            cancel()
+        }
     }
 }
 
@@ -243,49 +283,3 @@ private fun Gradient(
 fun rememberUpdatedIntState(newValue: Int): IntState = remember {
     mutableIntStateOf(newValue)
 }.apply { value = newValue }
-
-
-//
-//fun test() =
-//    try {
-//        val logger = LoggerFactory.getLogger("io.nilsonaguiar.khorn.Main")
-//
-//        val terminalDetector = TerminalDetector()
-//        val isInteractive = terminalDetector.isTerminalAvailable() || TreeInfo.args.contains("--force-tty")
-//
-////    if (!isInteractive) {
-////        System.err.println("\n[!] No interactive terminal (TTY) detected.")
-////        System.err.println("Gradle's 'run' task often fails to provide a TTY.")
-////        System.err.println("\nTo run khorn effectively, please use the standalone executable:")
-////        System.err.println("  1. Build: ./gradlew :modules:client:shadowJar")
-////        System.err.println("  2. Run:   java --enable-native-access=ALL-UNNAMED -jar modules/client/build/libs/khorn-1.0.0.jar\n")
-////        exitProcess(1)
-////    }
-//
-//        // Initialize Kubernetes client (uses kubeconfig from default locations)
-//        val k8sClient: KubernetesClient = KubernetesClientBuilder().build()
-//        logger.info("Connected to Kubernetes cluster")
-//
-//        // Initialize Longhorn service
-//        val longhornService = LonghornService(k8sClient)
-//
-//        // Launch Mosaic TUI (Requires a real TTY)
-//        runMosaicMain {
-//            var x by remember { mutableIntStateOf(0) }
-//            var y by remember { mutableIntStateOf(0) }
-//            var exit by remember { mutableStateOf(false) }
-//
-//            Text("Use arrow keys to move the face. Press “q” to exit.")
-////            val app = Khorn(longhornService)
-////            app.Content()
-//        }
-//    } catch (e: Exception) {
-//        if (e.message?.contains("non-interactive") == true) {
-//            System.err.println("\nERROR: Mosaic failed to initialize the terminal.")
-//            System.err.println("Please run the JAR directly in a standard terminal application.\n")
-//        } else {
-//            logger.error("Failed to start application", e)
-//        }
-//        System.exit(1)
-//    }
-//

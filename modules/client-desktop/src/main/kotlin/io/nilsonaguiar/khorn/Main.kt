@@ -10,6 +10,6 @@ fun main() = application {
     val state = remember { GlobalUIState() }
 
     Window(onCloseRequest = ::exitApplication, title = "khorn") {
-        KhornApp(navController, state)
+        KhornApp(navController, state, onExitRequest = ::exitApplication)
     }
 }

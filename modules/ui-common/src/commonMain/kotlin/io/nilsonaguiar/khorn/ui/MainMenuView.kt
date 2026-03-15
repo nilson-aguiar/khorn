@@ -4,27 +4,62 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-class MainMenuView(private val navController: NavigationController) : ComposeView {
+class MainMenuView(
+    private val navController: NavigationController,
+    private val state: GlobalUIState,
+    private val onExitRequest: () -> Unit
+) : ComposeView {
     @Composable
     override fun Content() {
+        LaunchedEffect(Unit) {
+            state.focusCount = 2
+        }
+
+        LaunchedEffect(state.focusIndex) {
+            state.onEnter = {
+                when (state.focusIndex) {
+                    0 -> navController.navigateTo(Screen.NamespaceSelection)
+                    1 -> onExitRequest()
+                }
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            state.onBack = {
+                // Already at main menu, maybe exit?
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            state.onNumber = { num ->
+                when (num) {
+                    1 -> navController.navigateTo(Screen.NamespaceSelection)
+                    2 -> onExitRequest()
+                }
+            }
+        }
+
         Column {
             KhornText("Main Menu", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
             KhornListItem(
                 text = "1. Select Namespace",
                 isSelected = false,
+                isFocused = state.focusIndex == 0,
                 onClick = { navController.navigateTo(Screen.NamespaceSelection) }
             )
             KhornListItem(
                 text = "2. Exit",
                 isSelected = false,
-                onClick = { /* handled at app level */ }
+                isFocused = state.focusIndex == 1,
+                onClick = { onExitRequest() }
             )
             Spacer(modifier = Modifier.height(16.dp))
-            KhornText("Use mouse or keyboard (coming soon) to navigate.", style = MonospaceTypography.labelSmall)
+            KhornText("Use Tab to navigate, Enter to select.", style = MonospaceTypography.labelSmall)
         }
     }
 }
