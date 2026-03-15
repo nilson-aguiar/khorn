@@ -1,6 +1,6 @@
 # Initial Concept
 
-A Terminal User Interface (TUI) application called **khorn**, built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters. It provides a user-friendly interface to list PVCs, view snapshots and backups, and restore snapshots/backups to new PVCs, using the Fabric8 Kubernetes Client and Mosaic (Jetpack Compose) libraries, now managed with Gradle.
+A Terminal User Interface (TUI) application called **khorn**, built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters. This application works based on Longhorn (https://longhorn.io/) resources. It provides a user-friendly interface to list PVCs, view snapshots and backups, and restore snapshots/backups to new PVCs, using the Fabric8 Kubernetes Client and Mosaic (Jetpack Compose) libraries, now managed with Gradle.
 The project follows a modular architecture with separate submodules for the TUI (client), core logic (server), and shared models (common).
 
 ---
@@ -8,7 +8,7 @@ The project follows a modular architecture with separate submodules for the TUI 
 # Product Definition: khorn
 
 ## Vision
-A user-friendly Terminal User Interface (TUI) application built in Kotlin that simplifies the management of Longhorn snapshots and backups in Kubernetes clusters. This tool aims to replace complex `kubectl` commands with an efficient, interactive workflow for cluster administrators.
+A user-friendly Terminal User Interface (TUI) application built in Kotlin that simplifies the management of Longhorn (https://longhorn.io/) snapshots and backups in Kubernetes clusters. This tool aims to replace complex `kubectl` commands with an efficient, interactive workflow for cluster administrators.
 
 ## Target Audience
 The primary users are **Cluster Administrators** who manage Kubernetes data protection and disaster recovery workflows. They need a tool that provides quick visibility and simple, guided operations for Longhorn resources.

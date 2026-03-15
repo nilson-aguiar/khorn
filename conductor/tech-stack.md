@@ -21,7 +21,7 @@
 ## Project Architecture
 The project follows a **Clean Architecture** approach with three Gradle submodules:
 - **modules/common:** Contains shared data models, constants, and utility functions used by both the client and server.
-- **modules/server:** Contains the core business logic and infrastructure for interacting with Longhorn and Kubernetes APIs.
+- **modules/server:** Contains the core business logic and infrastructure for interacting with Longhorn (https://longhorn.io/) and Kubernetes APIs.
 - **modules/client:** Contains the TUI presentation layer and application entry point.
 
 This separation enables better testability and prepares the codebase for a potential distributed architecture.
