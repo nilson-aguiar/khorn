@@ -1,21 +1,19 @@
-# Maven
-target/
-pom.xml.tag
-pom.releaseBackup
-pom.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
+# Gradle
+.gradle/
+build/
+bin/
 
-# IDE
+# Kotlin
+.kotlin/
+
+# IntelliJ IDEA
 .idea/
 *.iml
+*.iws
+out/
+
+# VS Code
 .vscode/
-*.swp
-*.swo
-*~
 
 # OS
 .DS_Store
@@ -26,4 +24,3 @@ Thumbs.db
 
 # Compiled
 *.class
-
