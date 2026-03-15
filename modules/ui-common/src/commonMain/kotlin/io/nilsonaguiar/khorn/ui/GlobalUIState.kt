@@ -11,4 +11,30 @@ class GlobalUIState {
     var pvcs by mutableStateOf<List<String>>(emptyList())
     var snapshots by mutableStateOf<List<String>>(emptyList())
     var backups by mutableStateOf<List<String>>(emptyList())
+    var focusIndex by mutableStateOf(0)
+    var focusCount by mutableStateOf(0)
+    var onEnter: (() -> Unit)? by mutableStateOf(null)
+    var onBack: (() -> Unit)? by mutableStateOf(null)
+    var onNumber: ((Int) -> Unit)? by mutableStateOf(null)
+
+    fun navigateFocus(forward: Boolean) {
+        if (focusCount == 0) return
+        if (forward) {
+            focusIndex = (focusIndex + 1) % focusCount
+        } else {
+            focusIndex = if (focusIndex - 1 < 0) focusCount - 1 else focusIndex - 1
+        }
+    }
+
+    fun handleEnter() {
+        onEnter?.invoke()
+    }
+
+    fun handleBack() {
+        onBack?.invoke()
+    }
+
+    fun handleNumber(number: Int) {
+        onNumber?.invoke(number)
+    }
 }

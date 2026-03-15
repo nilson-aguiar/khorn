@@ -1,5 +1,6 @@
 package io.nilsonaguiar.khorn.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.jakewharton.mosaic.layout.padding
 import com.jakewharton.mosaic.ui.Column

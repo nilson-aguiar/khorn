@@ -12,6 +12,28 @@ class RestoreSnapshotView(
 
     @Composable
     override fun Content() {
+        LaunchedEffect(Unit) {
+            state.focusCount = 2
+        }
+
+        LaunchedEffect(state.focusIndex) {
+            state.onEnter = {
+                if (state.focusIndex == 0) {
+                    // Restore
+                    navController.navigateTo(Screen.MainMenu)
+                } else {
+                    // Cancel
+                    navController.goBack()
+                }
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            state.onBack = {
+                navController.goBack()
+            }
+        }
+
         Column {
             KhornText("Restore Snapshot", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
@@ -26,14 +48,17 @@ class RestoreSnapshotView(
             Spacer(modifier = Modifier.height(16.dp))
             
             Row {
-                KhornButton("Restore", onClick = {
-                    // In a real app, trigger restore logic here
-                    navController.navigateTo(Screen.MainMenu)
-                })
+                KhornButton(
+                    "Restore",
+                    onClick = { navController.navigateTo(Screen.MainMenu) },
+                    isFocused = state.focusIndex == 0
+                )
                 Spacer(modifier = Modifier.width(16.dp))
-                KhornButton("Cancel", onClick = {
-                    navController.goBack()
-                })
+                KhornButton(
+                    "Cancel",
+                    onClick = { navController.goBack() },
+                    isFocused = state.focusIndex == 1
+                )
             }
         }
     }

@@ -47,18 +47,24 @@ fun KhornButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    isFocused: Boolean = false
 ) {
+    val backgroundColor = when {
+        !enabled -> Color.Gray
+        isFocused -> MaterialTheme.colorScheme.secondary
+        else -> MaterialTheme.colorScheme.primary
+    }
     Box(
         modifier = modifier
-            .background(if (enabled) MaterialTheme.colorScheme.primary else Color.Gray)
+            .background(backgroundColor)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimary
+            color = if (isFocused) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onPrimary
         )
     }
 }
@@ -68,18 +74,34 @@ fun KhornListItem(
     text: String,
     isSelected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isFocused: Boolean = false
 ) {
+    val backgroundColor = when {
+        isFocused -> MaterialTheme.colorScheme.tertiary
+        isSelected -> MaterialTheme.colorScheme.secondary
+        else -> Color.Transparent
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(if (isSelected) MaterialTheme.colorScheme.secondary else Color.Transparent)
+            .background(backgroundColor)
             .clickable(onClick = onClick)
             .padding(8.dp)
     ) {
+        val prefix = when {
+            isFocused && isSelected -> ">>"
+            isFocused -> "> "
+            isSelected -> "* "
+            else -> "  "
+        }
         KhornText(
-            text = if (isSelected) "> $text" else "  $text",
-            color = if (isSelected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onBackground
+            text = "$prefix $text",
+            color = when {
+                isFocused -> MaterialTheme.colorScheme.onTertiary
+                isSelected -> MaterialTheme.colorScheme.onSecondary
+                else -> MaterialTheme.colorScheme.onBackground
+            }
         )
     }
 }

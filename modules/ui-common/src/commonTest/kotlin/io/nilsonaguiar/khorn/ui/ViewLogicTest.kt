@@ -42,7 +42,6 @@ class ViewLogicTest {
 
     @Test
     fun `navigate to restore snapshot view from snapshot selection`() {
-        val state = GlobalUIState()
         val navController = NavigationController(Screen.SnapshotBackup)
         
         // Simulate clicking on a snapshot
@@ -53,7 +52,6 @@ class ViewLogicTest {
 
     @Test
     fun `restore workflow completes and returns to main menu`() {
-        val state = GlobalUIState()
         val navController = NavigationController(Screen.RestoreSnapshot)
         
         // Simulate clicking "Restore"
