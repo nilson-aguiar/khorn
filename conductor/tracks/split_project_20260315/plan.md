@@ -13,12 +13,12 @@
 - [x] Task: Migrate relevant tests to `modules/common/src/test/kotlin`
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Common Module Migration' (Protocol in workflow.md)
 
-## Phase 3: Server Module Migration (Domain & Infrastructure Layers)
+## Phase 3: Server Module Migration (Domain & Infrastructure Layers) [checkpoint: f7bac7e]
 - [x] Task: Move Longhorn service logic to `modules/server/src/main/kotlin`
 - [x] Task: Apply DDD patterns to organize `server` code (e.g., domain, infrastructure, application layers)
 - [x] Task: Update dependencies to include `common` module
 - [x] Task: Migrate relevant tests to `modules/server/src/test/kotlin`
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Server Module Migration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Server Module Migration' (Protocol in workflow.md)
 
 ## Phase 4: Client Module Migration (Presentation Layer)
 - [ ] Task: Move TUI logic to `modules/client/src/main/kotlin`
