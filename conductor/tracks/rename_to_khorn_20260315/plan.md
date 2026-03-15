@@ -7,17 +7,17 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Build System and Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Source Code Package Refactoring
-- [ ] Task: Refactor `modules/common` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
-    - [ ] Rename directories
-    - [ ] Update package declarations
-- [ ] Task: Refactor `modules/server` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
-    - [ ] Rename directories
-    - [ ] Update package declarations
-- [ ] Task: Refactor `modules/client` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
-    - [ ] Rename directories
-    - [ ] Update package declarations
-- [ ] Task: Update all imports across the project to reflect the new package name `io.nilsonaguiar.khorn`
-- [ ] Task: Verify all existing tests pass with the new package structure
+- [x] Task: Refactor `modules/common` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
+    - [x] Rename directories
+    - [x] Update package declarations
+- [x] Task: Refactor `modules/server` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
+    - [x] Rename directories
+    - [x] Update package declarations
+- [x] Task: Refactor `modules/client` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
+    - [x] Rename directories
+    - [x] Update package declarations
+- [x] Task: Update all imports across the project to reflect the new package name `io.nilsonaguiar.khorn`
+- [x] Task: Verify all existing tests pass with the new package structure
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Source Code Package Refactoring' (Protocol in workflow.md)
 
 ## Phase 3: UI and String Updates (TDD)

@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: rename the application to khorn (name is shorter and more catchy)**
+- [~] **Track: rename the application to khorn (name is shorter and more catchy)**
 *Link: [./tracks/rename_to_khorn_20260315/](./tracks/rename_to_khorn_20260315/)*

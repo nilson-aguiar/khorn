@@ -4,7 +4,7 @@ plugins {
 }
 
 application {
-    mainClass.set("io.nilsonaguiar.longhorn.MainKt")
+    mainClass.set("io.nilsonaguiar.khorn.MainKt")
 }
 
 dependencies {
