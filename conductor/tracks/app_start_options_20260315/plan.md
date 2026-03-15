@@ -1,6 +1,6 @@
 # Implementation Plan: Application Start Options
 
-## Phase 1: Terminal Detection and Fallback Preparation
+## Phase 1: Terminal Detection and Fallback Preparation [checkpoint: 6c483a7]
 - [x] Task: Implement terminal detection logic
     - [x] Create `TerminalDetector` in `modules/client` to check for active TTY.
     - [x] Write unit tests for `TerminalDetector`.
@@ -14,7 +14,7 @@
 - [x] Task: Update Main entry point
     - [x] Modify `Main.kt` to use `TerminalDetector`.
     - [x] Launch `FallbackWindow` if no terminal is detected, else launch the TUI.
-- [ ] Task: Conductor - User Manual Verification 'Terminal Detection and Fallback Preparation' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Terminal Detection and Fallback Preparation' (Protocol in workflow.md)
 
 ## Phase 2: Embedded Terminal Emulator Integration
 - [ ] Task: Research and add embedded terminal library
