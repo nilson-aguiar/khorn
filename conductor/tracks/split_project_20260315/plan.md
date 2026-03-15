@@ -6,12 +6,12 @@
 - [x] Task: Configure root `build.gradle.kts` for multi-project build
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Preparation and Environment Setup' (Protocol in workflow.md)
 
-## Phase 2: Common Module Migration (Shared Kernel & Domain Base)
+## Phase 2: Common Module Migration (Shared Kernel & Domain Base) [checkpoint: fca900c]
 - [x] Task: Identify and move shared models/utilities to `modules/common/src/main/kotlin`
 - [x] Task: Create Domain-Driven Design base classes (e.g., Entity, ValueObject, AggregateRoot) if necessary
 - [x] Task: Update package names and imports as necessary
 - [x] Task: Migrate relevant tests to `modules/common/src/test/kotlin`
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Common Module Migration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Common Module Migration' (Protocol in workflow.md)
 
 ## Phase 3: Server Module Migration (Domain & Infrastructure Layers)
 - [ ] Task: Move Longhorn service logic to `modules/server/src/main/kotlin`
