@@ -1,13 +1,23 @@
 package io.nilsonaguiar.longhorn.ui
 
 import com.googlecode.lanterna.TerminalSize
-import com.googlecode.lanterna.gui2.*
+import com.googlecode.lanterna.gui2.BasicWindow
+import com.googlecode.lanterna.gui2.Button
+import com.googlecode.lanterna.gui2.Direction
+import com.googlecode.lanterna.gui2.EmptySpace
+import com.googlecode.lanterna.gui2.Label
+import com.googlecode.lanterna.gui2.LinearLayout
+import com.googlecode.lanterna.gui2.Panel
+import com.googlecode.lanterna.gui2.TextBox
+import com.googlecode.lanterna.gui2.Window
+import io.nilsonaguiar.longhorn.PVCInfo
+import io.nilsonaguiar.longhorn.SnapshotInfo
 
 class RestoreSnapshotView(
     private val context: UIContext,
     private val namespace: String,
-    private val originalPVCName: String,
-    private val snapshotName: String,
+    private val pvcInfo: PVCInfo,
+    private val snapshotInfo: SnapshotInfo,
     private val onComplete: () -> Unit
 ) {
     fun show() {
@@ -17,14 +27,14 @@ class RestoreSnapshotView(
         val panel = Panel()
         panel.layoutManager = LinearLayout(Direction.VERTICAL)
 
-        panel.addComponent(Label("Restore snapshot: $snapshotName"))
-        panel.addComponent(Label("Original PVC: $originalPVCName"))
+        panel.addComponent(Label("Restore snapshot: $snapshotInfo"))
+        panel.addComponent(Label("Original PVC: $pvcInfo"))
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
 
         panel.addComponent(Label("Enter name for the new PVC:"))
 
         val nameInput = TextBox(TerminalSize(40, 1))
-        nameInput.text = "${originalPVCName}-restored-${System.currentTimeMillis() / 1000}"
+        nameInput.text = "${pvcInfo}-restored-${System.currentTimeMillis() / 1000}"
         panel.addComponent(nameInput)
 
         panel.addComponent(EmptySpace(TerminalSize(1, 1)))
@@ -51,14 +61,14 @@ class RestoreSnapshotView(
             window.close()
 
             val success = context.longhornService.restoreSnapshot(
-                snapshotName,
+                snapshotInfo.name,
                 namespace,
                 newPVCName,
                 size
             )
 
             if (success) {
-                context.showInfo("Successfully created PVC: $newPVCName\nfrom snapshot: $snapshotName")
+                context.showInfo("Successfully created PVC: $newPVCName\nfrom snapshot: $snapshotInfo")
             } else {
                 context.showError("Failed to restore snapshot. Check logs for details.")
             }

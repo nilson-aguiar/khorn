@@ -1,7 +1,13 @@
 package io.nilsonaguiar.longhorn
 
 import com.googlecode.lanterna.gui2.MultiWindowTextGUI
-import io.nilsonaguiar.longhorn.ui.*
+import io.nilsonaguiar.longhorn.core.LonghornService
+import io.nilsonaguiar.longhorn.ui.MainMenuView
+import io.nilsonaguiar.longhorn.ui.NamespaceSelectionView
+import io.nilsonaguiar.longhorn.ui.PVCSelectionView
+import io.nilsonaguiar.longhorn.ui.RestoreSnapshotView
+import io.nilsonaguiar.longhorn.ui.SnapshotBackupView
+import io.nilsonaguiar.longhorn.ui.UIContext
 import org.slf4j.LoggerFactory
 
 class LonghornTUI(
@@ -41,28 +47,28 @@ class LonghornTUI(
         PVCSelectionView(
             context,
             namespace,
-            onPVCSelected = { pvcName -> showSnapshotsAndBackups(namespace, pvcName) },
+            onPVCSelected = { pvcInfo -> showSnapshotsAndBackups(namespace, pvcInfo) },
             onBack = { selectNamespace() }
         ).show()
     }
 
-    private fun showSnapshotsAndBackups(namespace: String, pvcName: String) {
+    private fun showSnapshotsAndBackups(namespace: String, pvcName: PVCInfo) {
         SnapshotBackupView(
             context,
             namespace,
             pvcName,
-            onRestore = { snapshotName -> restoreSnapshot(namespace, pvcName, snapshotName) },
+            onRestore = { pvcInfo, snapshotInfo -> restoreSnapshot(namespace, pvcInfo, snapshotInfo as SnapshotInfo) },
             onBack = { selectPVC(namespace) }
         ).show()
     }
 
-    private fun restoreSnapshot(namespace: String, originalPVCName: String, snapshotName: String) {
+    private fun restoreSnapshot(namespace: String, pvcInfo: PVCInfo, snapshotInfo: SnapshotInfo) {
         RestoreSnapshotView(
             context,
             namespace,
-            originalPVCName,
-            snapshotName,
-            onComplete = { showSnapshotsAndBackups(namespace, originalPVCName) }
+            pvcInfo,
+            snapshotInfo,
+            onComplete = { showSnapshotsAndBackups(namespace, pvcInfo) }
         ).show()
     }
 }

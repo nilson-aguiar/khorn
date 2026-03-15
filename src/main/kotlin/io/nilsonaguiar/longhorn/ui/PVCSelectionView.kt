@@ -2,16 +2,25 @@ package io.nilsonaguiar.longhorn.ui
 
 import com.googlecode.lanterna.TerminalPosition
 import com.googlecode.lanterna.TerminalSize
-import com.googlecode.lanterna.gui2.*
+import com.googlecode.lanterna.gui2.BasicWindow
+import com.googlecode.lanterna.gui2.Button
+import com.googlecode.lanterna.gui2.Direction
+import com.googlecode.lanterna.gui2.EmptySpace
+import com.googlecode.lanterna.gui2.Label
+import com.googlecode.lanterna.gui2.LinearLayout
+import com.googlecode.lanterna.gui2.Panel
+import com.googlecode.lanterna.gui2.Window
+import com.googlecode.lanterna.gui2.WindowListener
 import com.googlecode.lanterna.gui2.table.Table
 import com.googlecode.lanterna.input.KeyStroke
 import com.googlecode.lanterna.input.KeyType
+import io.nilsonaguiar.longhorn.PVCInfo
 import java.util.concurrent.atomic.AtomicBoolean
 
 class PVCSelectionView(
     private val context: UIContext,
     private val namespace: String,
-    private val onPVCSelected: (String) -> Unit,
+    private val onPVCSelected: (PVCInfo) -> Unit,
     private val onBack: () -> Unit
 ) {
     fun show() {
@@ -53,7 +62,7 @@ class PVCSelectionView(
             if (pvcs.isNotEmpty()) {
                 val selectedPVC = pvcs[selectedIndex]
                 window.close()
-                onPVCSelected(selectedPVC.name)
+                onPVCSelected(selectedPVC)
             }
         })
 
@@ -79,7 +88,7 @@ class PVCSelectionView(
                         val selectedIndex = if (table.selectedRow in 0 until pvcs.size) table.selectedRow else 0
                         if (pvcs.isNotEmpty()) {
                             val selectedPVC = pvcs[selectedIndex]
-                            postCloseAction = { onPVCSelected(selectedPVC.name) }
+                            postCloseAction = { onPVCSelected(selectedPVC) }
                         }
                         window.close()
                     }

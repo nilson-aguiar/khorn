@@ -3,7 +3,7 @@ package io.nilsonaguiar.longhorn.ui
 import com.googlecode.lanterna.gui2.MultiWindowTextGUI
 import com.googlecode.lanterna.gui2.dialogs.MessageDialogBuilder
 import com.googlecode.lanterna.gui2.dialogs.MessageDialogButton
-import io.nilsonaguiar.longhorn.LonghornService
+import io.nilsonaguiar.longhorn.core.LonghornService
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 

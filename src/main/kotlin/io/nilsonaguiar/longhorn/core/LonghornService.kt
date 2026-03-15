@@ -1,20 +1,21 @@
-package io.nilsonaguiar.longhorn
+package io.nilsonaguiar.longhorn.core
 
-import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import io.fabric8.kubernetes.api.model.PersistentVolumeClaim
 import io.fabric8.kubernetes.api.model.PersistentVolumeClaimBuilder
 import io.fabric8.kubernetes.api.model.Quantity
 import io.fabric8.kubernetes.client.KubernetesClient
 import io.fabric8.kubernetes.client.dsl.base.CustomResourceDefinitionContext
+import io.nilsonaguiar.longhorn.BackupInfo
+import io.nilsonaguiar.longhorn.PVCInfo
+import io.nilsonaguiar.longhorn.SnapshotInfo
 import org.slf4j.LoggerFactory
 import java.time.Instant
-import java.time.format.DateTimeFormatter
 
 class LonghornService(private val k8sClient: KubernetesClient) {
     private val logger = LoggerFactory.getLogger(LonghornService::class.java)
     private val objectMapper = jacksonObjectMapper()
-    
+
     // VolumeSnapshot CRD context (v1 - try first)
     private val volumeSnapshotContextV1 = CustomResourceDefinitionContext.Builder()
         .withVersion("v1")
@@ -34,7 +35,16 @@ class LonghornService(private val k8sClient: KubernetesClient) {
         .withName("volumesnapshots.snapshot.storage.k8s.io")
         .withKind("VolumeSnapshot")
         .build()
-    
+
+    private val longhornSnapshotContextV1 = CustomResourceDefinitionContext.Builder()
+        .withVersion("longhorn.io/v1beta2")
+        .withScope("Namespaced")
+        .withGroup("longhorn.io")
+        .withPlural("snapshots")
+        .withName("snapshots.longhorn.io")
+        .withKind("Snapshot")
+        .build()
+
     /**
      * List all PVCs in the cluster
      */
@@ -45,11 +55,12 @@ class LonghornService(private val k8sClient: KubernetesClient) {
             } else {
                 k8sClient.persistentVolumeClaims().inAnyNamespace().list().items
             }
-            
+
             pvcs.map { pvc ->
                 PVCInfo(
                     name = pvc.metadata.name,
                     namespace = pvc.metadata.namespace,
+                    volumeName = pvc.spec.volumeName,
                     storageClass = pvc.spec.storageClassName,
                     size = pvc.spec.resources.requests["storage"]?.toString(),
                     status = pvc.status.phase
@@ -60,7 +71,7 @@ class LonghornService(private val k8sClient: KubernetesClient) {
             emptyList()
         }
     }
-    
+
     /**
      * Get a value from a snapshot map - Fabric8 may put spec/metadata/status in additionalProperties
      */
@@ -84,39 +95,52 @@ class LonghornService(private val k8sClient: KubernetesClient) {
     }
 
     /**
+     * List VolumeSnapshot items for a given CRD context (v1 or v1beta1)
+     */
+    private fun listSnapshots(): List<Map<*, *>> {
+        return try {
+            val list = k8sClient.genericKubernetesResources(longhornSnapshotContextV1)
+                .inAnyNamespace()
+                .list()
+            list.items.map { objectMapper.convertValue(it, Map::class.java) }
+        } catch (e: Exception) {
+            logger.debug("Failed to list Snapshots with ${longhornSnapshotContextV1.version}: ${e.message}")
+            emptyList()
+        }
+    }
+
+    /**
      * List all snapshots for a specific PVC
      */
-    fun listSnapshotsForPVC(pvcName: String, namespace: String): List<SnapshotInfo> {
+    fun listSnapshotsForPVC(pvcInfo: PVCInfo, namespace: String): List<SnapshotInfo> {
         return try {
-            val items = listVolumeSnapshotsRaw(volumeSnapshotContextV1, namespace)
-                .ifEmpty { listVolumeSnapshotsRaw(volumeSnapshotContextV1Beta1, namespace) }
+            val items = listSnapshots()
 
             items
                 .filter { snapshot ->
                     val spec = getFromSnapshotMap(snapshot, "spec") as? Map<*, *>
-                    val source = spec?.get("source") as? Map<*, *>
-                    val persistentVolumeClaimName = source?.get("persistentVolumeClaimName") as? String
-                    persistentVolumeClaimName == pvcName
+                    val volume = spec?.get("volume") as? String
+                    volume == pvcInfo.volumeName
                 }
                 .mapNotNull { snapshot ->
                     try {
                         val metadata = getFromSnapshotMap(snapshot, "metadata") as? Map<*, *> ?: return@mapNotNull null
                         val status = getFromSnapshotMap(snapshot, "status") as? Map<*, *>
-                        
+
                         val name = metadata["name"] as? String ?: return@mapNotNull null
                         val ns = metadata["namespace"] as? String ?: namespace
                         val creationTimestamp = (metadata["creationTimestamp"] as? String)?.let {
                             try { Instant.parse(it) } catch (_: Exception) { null }
                         }
-                        
+
                         val readyToUse = (status?.get("readyToUse") as? Boolean) ?: false
                         val restoreSize = status?.get("restoreSize") as? String
                         val volumeSnapshotContentName = status?.get("boundVolumeSnapshotContentName") as? String
-                        
+
                         SnapshotInfo(
                             name = name,
                             namespace = ns,
-                            pvcName = pvcName,
+                            pvcName = pvcInfo.name,
                             creationTimestamp = creationTimestamp,
                             readyToUse = readyToUse,
                             restoreSize = restoreSize,
@@ -128,20 +152,20 @@ class LonghornService(private val k8sClient: KubernetesClient) {
                     }
                 }
         } catch (e: Exception) {
-            logger.error("Failed to list snapshots for PVC $pvcName in namespace $namespace", e)
+            logger.error("Failed to list snapshots for PVC $pvcInfo in namespace $namespace", e)
             emptyList()
         }
     }
-    
+
     /**
      * List all backups (which are also VolumeSnapshots in Longhorn)
      * Note: Longhorn backups are typically stored as VolumeSnapshots with specific labels
      */
-    fun listBackupsForPVC(pvcName: String, namespace: String): List<BackupInfo> {
+    fun listBackupsForPVC(pvcInfo: PVCInfo, namespace: String): List<BackupInfo> {
         // In Longhorn, backups are also VolumeSnapshots but may have different labels
         // For now, we'll treat all snapshots as potential backups
         // You can enhance this by checking Longhorn-specific labels or API
-        return listSnapshotsForPVC(pvcName, namespace).map { snapshot ->
+        return listSnapshotsForPVC(pvcInfo, namespace).map { snapshot ->
             BackupInfo(
                 name = snapshot.name,
                 namespace = snapshot.namespace,
@@ -153,7 +177,7 @@ class LonghornService(private val k8sClient: KubernetesClient) {
             )
         }
     }
-    
+
     /**
      * Restore a snapshot/backup by creating a new PVC from it
      */
@@ -177,24 +201,24 @@ class LonghornService(private val k8sClient: KubernetesClient) {
                     .get()
             }
             val snapshot = objectMapper.convertValue(snapshotResource, Map::class.java)
-            
+
             val spec = getFromSnapshotMap(snapshot, "spec") as? Map<*, *> ?: throw Exception("Missing spec in snapshot")
             val source = spec["source"] as? Map<*, *> ?: throw Exception("Missing source in snapshot spec")
             val originalPVCName = source["persistentVolumeClaimName"] as? String ?: throw Exception("Missing persistentVolumeClaimName in snapshot source")
-            
+
             // Get original PVC to copy its spec
             val originalPVC = k8sClient.persistentVolumeClaims()
                 .inNamespace(namespace)
                 .withName(originalPVCName)
                 .get()
-            
+
             // Determine size - use provided size or restoreSize from snapshot, or original PVC size
             val status = getFromSnapshotMap(snapshot, "status") as? Map<*, *>
             val restoreSizeStr = newPVCSize ?: status?.get("restoreSize") as? String
                 ?: originalPVC.spec.resources.requests["storage"]?.toString()
                 ?: "1Gi"
             val restoreSize = Quantity(restoreSizeStr)
-            
+
             // Create new PVC from snapshot
             val newPVC: PersistentVolumeClaim = PersistentVolumeClaimBuilder()
                 .withNewMetadata()
@@ -214,12 +238,12 @@ class LonghornService(private val k8sClient: KubernetesClient) {
                     .endDataSource()
                 .endSpec()
                 .build()
-            
+
             k8sClient.persistentVolumeClaims()
                 .inNamespace(namespace)
                 .resource(newPVC)
                 .create()
-            
+
             logger.info("Created PVC $newPVCName from snapshot $snapshotName")
             true
         } catch (e: Exception) {
@@ -227,7 +251,7 @@ class LonghornService(private val k8sClient: KubernetesClient) {
             false
         }
     }
-    
+
     /**
      * Get namespaces in the cluster
      */
@@ -240,4 +264,3 @@ class LonghornService(private val k8sClient: KubernetesClient) {
         }
     }
 }
-

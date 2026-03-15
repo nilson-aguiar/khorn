@@ -5,6 +5,7 @@ import com.googlecode.lanterna.screen.Screen
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory
 import io.fabric8.kubernetes.client.KubernetesClient
 import io.fabric8.kubernetes.client.KubernetesClientBuilder
+import io.nilsonaguiar.longhorn.core.LonghornService
 import org.slf4j.LoggerFactory
 
 fun main() {

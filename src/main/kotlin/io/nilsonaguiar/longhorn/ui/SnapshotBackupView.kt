@@ -1,31 +1,40 @@
 package io.nilsonaguiar.longhorn.ui
 
 import com.googlecode.lanterna.TerminalSize
-import com.googlecode.lanterna.gui2.*
+import com.googlecode.lanterna.gui2.BasicWindow
+import com.googlecode.lanterna.gui2.Button
+import com.googlecode.lanterna.gui2.Direction
+import com.googlecode.lanterna.gui2.EmptySpace
+import com.googlecode.lanterna.gui2.Label
+import com.googlecode.lanterna.gui2.LinearLayout
+import com.googlecode.lanterna.gui2.Panel
+import com.googlecode.lanterna.gui2.Window
 import com.googlecode.lanterna.gui2.table.Table
+import io.nilsonaguiar.longhorn.PVCInfo
+import io.nilsonaguiar.longhorn.Restoreable
 import org.slf4j.LoggerFactory
 
 class SnapshotBackupView(
     private val context: UIContext,
     private val namespace: String,
-    private val pvcName: String,
-    private val onRestore: (String) -> Unit,
+    private val pvcInfo: PVCInfo,
+    private val onRestore: (PVCInfo, Restoreable) -> Unit,
     private val onBack: () -> Unit
 ) {
     private val logger = LoggerFactory.getLogger(SnapshotBackupView::class.java)
 
     fun show() {
         try {
-            val snapshots = context.longhornService.listSnapshotsForPVC(pvcName, namespace)
-            val backups = context.longhornService.listBackupsForPVC(pvcName, namespace)
+            val snapshots = context.longhornService.listSnapshotsForPVC(pvcInfo, namespace)
+            val backups = context.longhornService.listBackupsForPVC(pvcInfo, namespace)
 
-            val window = BasicWindow("Snapshots & Backups - $pvcName")
+            val window = BasicWindow("Snapshots & Backups - $pvcInfo.name")
             window.setHints(listOf(Window.Hint.CENTERED))
 
             val panel = Panel()
             panel.layoutManager = LinearLayout(Direction.VERTICAL)
 
-            panel.addComponent(Label("PVC: $pvcName (namespace: $namespace)"))
+            panel.addComponent(Label("PVC: ${pvcInfo.name} (namespace: $namespace)"))
             panel.addComponent(EmptySpace(TerminalSize(1, 1)))
 
             // Snapshots section
@@ -76,7 +85,7 @@ class SnapshotBackupView(
                 if (selectedIndex >= 0 && selectedIndex < snapshots.size) {
                     val selectedSnapshot = snapshots[selectedIndex]
                     window.close()
-                    onRestore(selectedSnapshot.name)
+                    onRestore(pvcInfo, selectedSnapshot)
                 } else {
                     context.showError("Please select a snapshot first")
                 }
@@ -87,7 +96,7 @@ class SnapshotBackupView(
                 if (selectedIndex >= 0 && selectedIndex < backups.size) {
                     val selectedBackup = backups[selectedIndex]
                     window.close()
-                    onRestore(selectedBackup.name)
+                    onRestore(pvcInfo, selectedBackup)
                 } else {
                     context.showError("Please select a backup first")
                 }
@@ -108,7 +117,7 @@ class SnapshotBackupView(
 
             context.textGUI.addWindowAndWait(window)
         } catch (e: Exception) {
-            logger.error("Error showing snapshots and backups for PVC $pvcName", e)
+            logger.error("Error showing snapshots and backups for PVC ${pvcInfo.name}", e)
             context.showError("Failed to load snapshots and backups: ${e.message}")
             onBack()
         }
