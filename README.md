@@ -55,7 +55,7 @@ The application uses the **Fabric8 Kubernetes Client** library to interact with 
 
 1. Queries Kubernetes VolumeSnapshot CRDs to list snapshots
 2. Uses the Kubernetes REST API to create new PVCs from snapshots
-3. Provides a user-friendly TUI interface using Lanterna
+3. Provides a user-friendly TUI interface using Mosaic (Jetpack Compose)
 
 ### Why Kubernetes Client Library?
 
@@ -107,8 +107,7 @@ src/main/kotlin/io/nilsonaguiar/longhorn/
 ### Dependencies
 
 - **Fabric8 Kubernetes Client**: Kubernetes API client
-- **Lanterna**: Terminal UI library (legacy, to be removed)
-- **Mordant**: Modern terminal styling
+- **Mosaic**: Terminal UI library using Jetpack Compose
 - **Jackson**: JSON processing
 - **Kotlin Coroutines**: Async operations support
 - **Gradle**: Build system

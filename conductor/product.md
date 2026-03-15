@@ -1,6 +1,7 @@
 # Initial Concept
 
-A Terminal User Interface (TUI) application built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters. It provides a user-friendly interface to list PVCs, view snapshots and backups, and restore snapshots/backups to new PVCs, using the Fabric8 Kubernetes Client and Lanterna libraries, now managed with Gradle. The project follows a modular architecture with separate submodules for the TUI (client), core logic (server), and shared models (common).
+A Terminal User Interface (TUI) application built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters. It provides a user-friendly interface to list PVCs, view snapshots and backups, and restore snapshots/backups to new PVCs, using the Fabric8 Kubernetes Client and Mosaic (Jetpack Compose) libraries, now managed with Gradle.
+ The project follows a modular architecture with separate submodules for the TUI (client), core logic (server), and shared models (common).
 
 ---
 
@@ -18,7 +19,7 @@ The primary users are **Cluster Administrators** who manage Kubernetes data prot
 - **Ease of Use:** Offer an intuitive TUI that minimizes the risk of command-line errors during critical restore operations.
 
 ## Key Features (MVP)
-- **Interactive TUI:** A full-screen terminal interface powered by Lanterna, designed for keyboard-driven navigation.
+- **Interactive TUI:** A modern, declarative terminal interface powered by Mosaic (Jetpack Compose), designed for efficient, keyboard-driven navigation.
 - **Resource Browsing:** Effortless listing and filtering of PersistentVolumeClaims (PVCs), snapshots, and backups across different namespaces.
 - **Guided Restore:** A simple, step-by-step process to restore a PVC from an existing snapshot or backup, ensuring data integrity and consistency.
 
