@@ -21,7 +21,7 @@ Implement standard Compose keyboard handling to replace the Mosaic-specific logi
 - [x] Task: Map keyboard events to `GlobalUIState` actions.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Implement Keyboard Handling'
 
-## Phase 4: Final Verification & Cleanup
+## Phase 4: Final Verification & Cleanup [checkpoint: aea8e5a]
 Ensure all views are consistent and the implementation is clean.
 
 - [x] Task: Perform a final run-through of the Desktop application.
