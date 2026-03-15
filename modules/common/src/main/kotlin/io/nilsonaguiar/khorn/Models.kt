@@ -11,8 +11,8 @@ data class SnapshotInfo(
     val creationTimestamp: Instant?,
     val readyToUse: Boolean,
     val restoreSize: String?,
-    val volumeSnapshotContentName: String?
-): Restoreable
+    val volumeSnapshotContentName: String?,
+) : Restoreable
 
 data class BackupInfo(
     val name: String,
@@ -21,8 +21,8 @@ data class BackupInfo(
     val creationTimestamp: Instant?,
     val readyToUse: Boolean,
     val size: String?,
-    val volumeSnapshotContentName: String?
-): Restoreable
+    val volumeSnapshotContentName: String?,
+) : Restoreable
 
 data class PVCInfo(
     val name: String,
@@ -30,6 +30,5 @@ data class PVCInfo(
     val volumeName: String,
     val storageClass: String?,
     val size: String?,
-    val status: String?
+    val status: String?,
 )
-

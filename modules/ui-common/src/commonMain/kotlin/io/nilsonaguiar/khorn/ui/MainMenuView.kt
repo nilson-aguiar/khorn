@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 class MainMenuView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
-    private val onExitRequest: () -> Unit
+    private val onExitRequest: () -> Unit,
 ) : ComposeView {
     @Composable
     override fun Content() {
@@ -50,13 +50,13 @@ class MainMenuView(
                 text = "1. Select Namespace",
                 isSelected = false,
                 isFocused = state.focusIndex == 0,
-                onClick = { navController.navigateTo(Screen.NamespaceSelection) }
+                onClick = { navController.navigateTo(Screen.NamespaceSelection) },
             )
             KhornListItem(
                 text = "2. Exit",
                 isSelected = false,
                 isFocused = state.focusIndex == 1,
-                onClick = { onExitRequest() }
+                onClick = { onExitRequest() },
             )
             Spacer(modifier = Modifier.height(16.dp))
             KhornText("Use Tab to navigate, Enter to select.", style = MonospaceTypography.labelSmall)

@@ -1,10 +1,9 @@
 package io.nilsonaguiar.khorn.ui
 
-import kotlin.test.assertEquals
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class NavigationControllerTest {
-
     @Test
     fun `should start with the initial screen`() {
         val state = GlobalUIState()

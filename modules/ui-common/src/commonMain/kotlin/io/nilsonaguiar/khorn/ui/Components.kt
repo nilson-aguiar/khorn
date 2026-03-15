@@ -3,6 +3,7 @@ package io.nilsonaguiar.khorn.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -11,20 +12,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-import androidx.compose.foundation.focusable
-
 @Composable
 fun KhornSurface(
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .border(1.dp, MaterialTheme.colorScheme.primary)
-            .padding(16.dp)
-            .focusable()
+        modifier =
+            modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .border(1.dp, MaterialTheme.colorScheme.primary)
+                .padding(16.dp)
+                .focusable(),
     ) {
         content()
     }
@@ -35,13 +35,13 @@ fun KhornText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onBackground,
-    style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge
+    style: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.bodyLarge,
 ) {
     Text(
         text = text,
         style = style,
         color = color,
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -51,23 +51,25 @@ fun KhornButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    isFocused: Boolean = false
+    isFocused: Boolean = false,
 ) {
-    val backgroundColor = when {
-        !enabled -> Color.Gray
-        isFocused -> MaterialTheme.colorScheme.secondary
-        else -> MaterialTheme.colorScheme.primary
-    }
+    val backgroundColor =
+        when {
+            !enabled -> Color.Gray
+            isFocused -> MaterialTheme.colorScheme.secondary
+            else -> MaterialTheme.colorScheme.primary
+        }
     Box(
-        modifier = modifier
-            .background(backgroundColor)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+        modifier =
+            modifier
+                .background(backgroundColor)
+                .clickable(enabled = enabled, onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall,
-            color = if (isFocused) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onPrimary
+            color = if (isFocused) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onPrimary,
         )
     }
 }
@@ -78,33 +80,37 @@ fun KhornListItem(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    isFocused: Boolean = false
+    isFocused: Boolean = false,
 ) {
-    val backgroundColor = when {
-        isFocused -> MaterialTheme.colorScheme.tertiary
-        isSelected -> MaterialTheme.colorScheme.secondary
-        else -> Color.Transparent
-    }
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(backgroundColor)
-            .clickable(onClick = onClick)
-            .padding(8.dp)
-    ) {
-        val prefix = when {
-            isFocused && isSelected -> ">>"
-            isFocused -> "> "
-            isSelected -> "* "
-            else -> "  "
+    val backgroundColor =
+        when {
+            isFocused -> MaterialTheme.colorScheme.tertiary
+            isSelected -> MaterialTheme.colorScheme.secondary
+            else -> Color.Transparent
         }
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .background(backgroundColor)
+                .clickable(onClick = onClick)
+                .padding(8.dp),
+    ) {
+        val prefix =
+            when {
+                isFocused && isSelected -> ">>"
+                isFocused -> "> "
+                isSelected -> "* "
+                else -> "  "
+            }
         KhornText(
             text = "$prefix $text",
-            color = when {
-                isFocused -> MaterialTheme.colorScheme.onTertiary
-                isSelected -> MaterialTheme.colorScheme.onSecondary
-                else -> MaterialTheme.colorScheme.onBackground
-            }
+            color =
+                when {
+                    isFocused -> MaterialTheme.colorScheme.onTertiary
+                    isSelected -> MaterialTheme.colorScheme.onSecondary
+                    else -> MaterialTheme.colorScheme.onBackground
+                },
         )
     }
 }

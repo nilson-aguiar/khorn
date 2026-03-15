@@ -10,9 +10,8 @@ import androidx.compose.ui.unit.dp
 
 class SnapshotBackupView(
     private val navController: NavigationController,
-    private val state: GlobalUIState
+    private val state: GlobalUIState,
 ) : ComposeView {
-
     @Composable
     override fun Content() {
         val focusCount = state.snapshots.size + state.backups.size + 1
@@ -24,7 +23,7 @@ class SnapshotBackupView(
             state.onEnter = {
                 val snapshotSize = state.snapshots.size
                 val backupSize = state.backups.size
-                
+
                 if (state.focusIndex < snapshotSize) {
                     // Selected a snapshot
                     navController.navigateTo(Screen.RestoreSnapshot)
@@ -56,7 +55,7 @@ class SnapshotBackupView(
         Column {
             KhornText("Snapshots & Backups - PVC: ${state.selectedPVC ?: "Unknown"}", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
-            
+
             KhornText("Snapshots:", style = MonospaceTypography.bodyLarge)
             if (state.snapshots.isEmpty()) {
                 KhornText("  No snapshots found")
@@ -68,13 +67,13 @@ class SnapshotBackupView(
                         isFocused = state.focusIndex == index,
                         onClick = {
                             navController.navigateTo(Screen.RestoreSnapshot)
-                        }
+                        },
                     )
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
-            
+
             KhornText("Backups:", style = MonospaceTypography.bodyLarge)
             if (state.backups.isEmpty()) {
                 KhornText("  No backups found")
@@ -87,16 +86,16 @@ class SnapshotBackupView(
                         isFocused = state.focusIndex == snapshotSize + index,
                         onClick = {
                             navController.navigateTo(Screen.RestoreSnapshot)
-                        }
+                        },
                     )
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
             KhornButton(
                 "Back",
                 onClick = { navController.goBack() },
-                isFocused = state.focusIndex == state.snapshots.size + state.backups.size
+                isFocused = state.focusIndex == state.snapshots.size + state.backups.size,
             )
             Spacer(modifier = Modifier.height(8.dp))
             KhornText("Tab: Navigate, Enter: Select, Esc: Back", style = MonospaceTypography.labelSmall)

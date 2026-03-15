@@ -10,9 +10,8 @@ import androidx.compose.ui.unit.dp
 
 class NamespaceSelectionView(
     private val navController: NavigationController,
-    private val state: GlobalUIState
+    private val state: GlobalUIState,
 ) : ComposeView {
-
     @Composable
     override fun Content() {
         val focusCount = state.namespaces.size + 1
@@ -62,7 +61,7 @@ class NamespaceSelectionView(
                         onClick = {
                             state.selectedNamespace = ns
                             navController.navigateTo(Screen.PVCSelection)
-                        }
+                        },
                     )
                 }
             }
@@ -70,7 +69,7 @@ class NamespaceSelectionView(
             KhornButton(
                 "Back",
                 onClick = { navController.goBack() },
-                isFocused = state.focusIndex == state.namespaces.size
+                isFocused = state.focusIndex == state.namespaces.size,
             )
         }
     }

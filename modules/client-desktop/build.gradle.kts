@@ -21,7 +21,7 @@ compose.desktop {
                 org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg,
                 org.jetbrains.compose.desktop.application.dsl.TargetFormat.Pkg,
                 org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb,
-                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Rpm
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Rpm,
             )
             packageName = "khorn"
             packageVersion = "1.0.0"

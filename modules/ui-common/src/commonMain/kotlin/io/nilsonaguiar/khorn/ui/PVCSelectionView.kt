@@ -10,9 +10,8 @@ import androidx.compose.ui.unit.dp
 
 class PVCSelectionView(
     private val navController: NavigationController,
-    private val state: GlobalUIState
+    private val state: GlobalUIState,
 ) : ComposeView {
-
     @Composable
     override fun Content() {
         val focusCount = state.pvcs.size + 1
@@ -62,7 +61,7 @@ class PVCSelectionView(
                         onClick = {
                             state.selectedPVC = pvc
                             navController.navigateTo(Screen.SnapshotBackup)
-                        }
+                        },
                     )
                 }
             }
@@ -70,7 +69,7 @@ class PVCSelectionView(
             KhornButton(
                 "Back",
                 onClick = { navController.goBack() },
-                isFocused = state.focusIndex == state.pvcs.size
+                isFocused = state.focusIndex == state.pvcs.size,
             )
             Spacer(modifier = Modifier.height(8.dp))
             KhornText("Tab: Navigate, Enter/Numbers: Select, Esc: Back", style = MonospaceTypography.labelSmall)

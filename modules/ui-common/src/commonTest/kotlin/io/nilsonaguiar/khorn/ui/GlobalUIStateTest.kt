@@ -1,12 +1,11 @@
 package io.nilsonaguiar.khorn.ui
 
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlin.test.Test
 import kotlin.test.assertTrue
 
 class GlobalUIStateTest {
-
     @Test
     fun `should start with default values`() {
         val state = GlobalUIState()

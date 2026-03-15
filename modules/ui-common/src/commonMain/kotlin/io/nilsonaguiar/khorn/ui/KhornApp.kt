@@ -12,51 +12,56 @@ import androidx.compose.ui.input.key.*
 fun KhornApp(
     navController: NavigationController,
     state: GlobalUIState,
-    onExitRequest: () -> Unit
+    onExitRequest: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
 
     KhornTheme {
         KhornSurface(
-            modifier = Modifier
-                .onKeyEvent { event ->
-                    if (event.type == KeyEventType.KeyDown) {
-                        when (event.key) {
-                            Key.Tab -> {
-                                state.navigateFocus(forward = !event.isShiftPressed)
-                                true
-                            }
-                            Key.DirectionDown -> {
-                                state.navigateFocus(forward = true)
-                                true
-                            }
-                            Key.DirectionUp -> {
-                                state.navigateFocus(forward = false)
-                                true
-                            }
-                            Key.Enter -> {
-                                state.handleEnter()
-                                true
-                            }
-                            Key.Escape -> {
-                                state.handleBack()
-                                true
-                            }
-                            else -> {
-                                val char = event.utf16CodePoint.toChar()
-                                if (char in '1'..'9') {
-                                    state.handleNumber(char.toString().toInt())
+            modifier =
+                Modifier
+                    .onKeyEvent { event ->
+                        if (event.type == KeyEventType.KeyDown) {
+                            when (event.key) {
+                                Key.Tab -> {
+                                    state.navigateFocus(forward = !event.isShiftPressed)
                                     true
-                                } else {
-                                    false
+                                }
+
+                                Key.DirectionDown -> {
+                                    state.navigateFocus(forward = true)
+                                    true
+                                }
+
+                                Key.DirectionUp -> {
+                                    state.navigateFocus(forward = false)
+                                    true
+                                }
+
+                                Key.Enter -> {
+                                    state.handleEnter()
+                                    true
+                                }
+
+                                Key.Escape -> {
+                                    state.handleBack()
+                                    true
+                                }
+
+                                else -> {
+                                    val char = event.utf16CodePoint.toChar()
+                                    if (char in '1'..'9') {
+                                        state.handleNumber(char.toString().toInt())
+                                        true
+                                    } else {
+                                        false
+                                    }
                                 }
                             }
+                        } else {
+                            false
                         }
-                    } else {
-                        false
-                    }
-                }
-                .focusRequester(focusRequester)
+                    }.focusRequester(focusRequester),
         ) {
             when (navController.currentScreen) {
                 is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).Content()

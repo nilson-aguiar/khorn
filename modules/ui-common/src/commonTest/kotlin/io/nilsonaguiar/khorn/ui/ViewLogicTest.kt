@@ -18,11 +18,11 @@ class ViewLogicTest {
         val state = GlobalUIState()
         val navController = NavigationController(Screen.NamespaceSelection, state)
         val testNamespace = "longhorn-system"
-        
+
         // Simulate selecting a namespace
         state.selectedNamespace = testNamespace
         navController.navigateTo(Screen.PVCSelection)
-        
+
         assertEquals(testNamespace, state.selectedNamespace)
         assertEquals(Screen.PVCSelection, navController.currentScreen)
     }
@@ -32,11 +32,11 @@ class ViewLogicTest {
         val state = GlobalUIState()
         val navController = NavigationController(Screen.PVCSelection, state)
         val testPvc = "pvc-1"
-        
+
         // Simulate clicking on a PVC
         state.selectedPVC = testPvc
         navController.navigateTo(Screen.SnapshotBackup)
-        
+
         assertEquals(testPvc, state.selectedPVC)
         assertEquals(Screen.SnapshotBackup, navController.currentScreen)
     }
@@ -45,10 +45,10 @@ class ViewLogicTest {
     fun `navigate to restore snapshot view from snapshot selection`() {
         val state = GlobalUIState()
         val navController = NavigationController(Screen.SnapshotBackup, state)
-        
+
         // Simulate clicking on a snapshot
         navController.navigateTo(Screen.RestoreSnapshot)
-        
+
         assertEquals(Screen.RestoreSnapshot, navController.currentScreen)
     }
 
@@ -56,11 +56,11 @@ class ViewLogicTest {
     fun `restore workflow completes and returns to main menu`() {
         val state = GlobalUIState()
         val navController = NavigationController(Screen.RestoreSnapshot, state)
-        
+
         // Simulate clicking "Restore"
         // After restore, we should navigate back to MainMenu
         navController.navigateTo(Screen.MainMenu)
-        
+
         assertEquals(Screen.MainMenu, navController.currentScreen)
     }
 }
