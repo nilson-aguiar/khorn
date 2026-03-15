@@ -21,10 +21,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Server Module Migration' (Protocol in workflow.md)
 
 ## Phase 4: Client Module Migration (Presentation Layer)
-- [ ] Task: Move TUI logic to `modules/client/src/main/kotlin`
-- [ ] Task: Apply Clean Architecture principles to the TUI (e.g., UI, Use Case layers)
-- [ ] Task: Update dependencies to include `common` and `server` modules
-- [ ] Task: Migrate relevant tests to `modules/client/src/test/kotlin`
+- [x] Task: Move TUI logic to `modules/client/src/main/kotlin`
+- [x] Task: Apply Clean Architecture principles to the TUI (e.g., UI, Use Case layers)
+- [x] Task: Update dependencies to include `common` and `server` modules
+- [x] Task: Migrate relevant tests to `modules/client/src/test/kotlin`
 - [ ] Task: Conductor - User Manual Verification 'Phase 4: Client Module Migration' (Protocol in workflow.md)
 
 ## Phase 5: Integration and Final Verification
