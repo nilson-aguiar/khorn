@@ -1,14 +1,5 @@
 # Implementation Plan: split_project_20260315 (DDD & Clean Architecture)
 
-## Phase 1: Preparation and Environment Setup
-- [x] Task: Create module directory structure (`modules/client`, `modules/server`, `modules/common`)
-- [x] Task: Update `settings.gradle.kts` to include new modules
-- [~] Task: Configure root `build.gradle.kts` for multi-project build
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Preparation and Environment Setup' (Protocol in workflow.md)
-
-## Phase 2: Common Module Migration (Shared Kernel & Domain Base)
-... User modified the `new_string` content to be: # Implementation Plan: split_project_20260315 (DDD & Clean Architecture)
-
 ## Phase 1: Preparation and Environment Setup [checkpoint: cfac702]
 - [x] Task: Create module directory structure (`modules/client`, `modules/server`, `modules/common`)
 - [x] Task: Update `settings.gradle.kts` to include new modules
@@ -16,10 +7,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Preparation and Environment Setup' (Protocol in workflow.md)
 
 ## Phase 2: Common Module Migration (Shared Kernel & Domain Base)
-- [ ] Task: Identify and move shared models/utilities to `modules/common/src/main/kotlin`
-- [ ] Task: Create Domain-Driven Design base classes (e.g., Entity, ValueObject, AggregateRoot) if necessary
-- [ ] Task: Update package names and imports as necessary
-- [ ] Task: Migrate relevant tests to `modules/common/src/test/kotlin`
+- [x] Task: Identify and move shared models/utilities to `modules/common/src/main/kotlin`
+- [x] Task: Create Domain-Driven Design base classes (e.g., Entity, ValueObject, AggregateRoot) if necessary
+- [x] Task: Update package names and imports as necessary
+- [x] Task: Migrate relevant tests to `modules/common/src/test/kotlin`
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Common Module Migration' (Protocol in workflow.md)
 
 ## Phase 3: Server Module Migration (Domain & Infrastructure Layers)
@@ -41,4 +32,3 @@
 - [ ] Task: Verify the entire project build and run all tests
 - [ ] Task: Manually verify the TUI application launches and functions correctly
 - [ ] Task: Conductor - User Manual Verification 'Phase 5: Integration and Final Verification' (Protocol in workflow.md)
-.
