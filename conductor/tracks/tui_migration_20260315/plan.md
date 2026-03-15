@@ -1,13 +1,13 @@
 # Implementation Plan: TUI Migration to Jetpack Compose (Mosaic)
 
-## Phase 1: Infrastructure & Foundation
+## Phase 1: Infrastructure & Foundation [checkpoint: aab4cd2]
 Set up the core navigation and state management systems for the new TUI.
 
-- [ ] Task: Initialize Mosaic dependency in `modules/client/build.gradle.kts`
-- [ ] Task: Implement `NavigationController` and `Screen` sealed class for view management
-- [ ] Task: Define `GlobalUIState` object to manage shared application state
-- [ ] Task: Create a base `ComposeView` interface or abstract class for Mosaic screens
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Foundation' (Protocol in workflow.md)
+- [x] Task: Initialize Mosaic dependency in `modules/client/build.gradle.kts`
+- [x] Task: Implement `NavigationController` and `Screen` sealed class for view management
+- [x] Task: Define `GlobalUIState` object to manage shared application state
+- [x] Task: Create a base `ComposeView` interface or abstract class for Mosaic screens
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Infrastructure & Foundation' (Protocol in workflow.md)
 
 ## Phase 2: View Migration (Incremental)
 Migrate each existing view one by one, ensuring functionality is preserved.
