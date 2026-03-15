@@ -11,7 +11,7 @@ A Terminal User Interface (TUI) application built in Kotlin for managing Longhor
 
 ## Prerequisites
 
-- Java 17 or higher
+- Java 25 or higher
 - Kubernetes cluster with Longhorn installed
 - `kubectl` configured with access to your cluster (the app uses your kubeconfig)
 - VolumeSnapshot CRDs installed (usually comes with Longhorn)
@@ -19,25 +19,25 @@ A Terminal User Interface (TUI) application built in Kotlin for managing Longhor
 ## Building
 
 ```bash
-mvn package
+./gradlew assemble
 ```
 
 ## Running
 
 ```bash
-mvn compile exec:java
+./gradlew run
 ```
 
 Or run the standalone JAR:
 
 ```bash
-mvn package
-java -jar target/longhorn-tui-1.0.0-shaded.jar
+./gradlew jar
+java -jar build/libs/longhorn-tui-1.0.0.jar
 ```
 
 ## Usage
 
-1. **Start the application**: Run `mvn compile exec:java`
+1. **Start the application**: Run `./gradlew run`
 2. **Select Namespace**: Choose the namespace containing your PVCs
 3. **Select PVC**: Choose the PersistentVolumeClaim you want to manage
 4. **View Snapshots/Backups**: Browse the list of available snapshots and backups
@@ -94,19 +94,25 @@ No additional configuration is needed if `kubectl` already works in your environ
 ```
 src/main/kotlin/io/nilsonaguiar/longhorn/
 ├── Main.kt              # Application entry point
-├── LonghornService.kt   # Kubernetes API interactions
-├── LonghornTUI.kt       # TUI interface
+├── core/
+│   └── LonghornService.kt # Kubernetes API interactions
+├── ui/
+│   ├── MainMenuView.kt    # Main menu UI
+│   ├── ...                # Other UI views
+│   └── UIContext.kt       # UI state management
+├── LonghornTUI.kt       # TUI orchestrator
 └── Models.kt            # Data classes
 ```
 
 ### Dependencies
 
 - **Fabric8 Kubernetes Client**: Kubernetes API client
-- **Lanterna**: Terminal UI library
+- **Lanterna**: Terminal UI library (legacy, to be removed)
+- **Mordant**: Modern terminal styling
 - **Jackson**: JSON processing
 - **Kotlin Coroutines**: Async operations support
+- **Gradle**: Build system
 
 ## License
 
 MIT
-

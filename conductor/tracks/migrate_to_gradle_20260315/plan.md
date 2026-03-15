@@ -15,16 +15,16 @@
 - [x] Task: Ensure resource filtering/management for any non-code assets.
 - [x] Task: Conductor - User Manual Verification 'Build Implementation' (Protocol in workflow.md)
 
-## Phase 3: Validation and Verification
+## Phase 3: Validation and Verification [checkpoint: c36ca36]
 
 - [x] Task: Compile the project using Gradle (`./gradlew assemble`).
 - [x] Task: Run all existing unit tests via Gradle (`./gradlew test`).
 - [x] Task: Verify the application runs correctly using Gradle (`./gradlew run`).
-- [ ] Task: Conductor - User Manual Verification 'Validation and Verification' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Validation and Verification' (Protocol in workflow.md)
 
 ## Phase 4: Cleanup and Finalization
 
-- [ ] Task: Remove `pom.xml`, `mvnw`, `mvnw.cmd`, and `.mvn/` directory.
-- [ ] Task: Update `README.md` with Gradle-based setup and run instructions.
-- [ ] Task: Update project-wide scripts or CI if applicable.
+- [x] Task: Remove `pom.xml`, `mvnw`, `mvnw.cmd`, and `.mvn/` directory.
+- [x] Task: Update `README.md` with Gradle-based setup and run instructions.
+- [~] Task: Update project-wide scripts or CI if applicable.
 - [ ] Task: Conductor - User Manual Verification 'Cleanup and Finalization' (Protocol in workflow.md)
