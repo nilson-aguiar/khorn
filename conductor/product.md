@@ -1,6 +1,6 @@
 # Initial Concept
 
-A Terminal User Interface (TUI) application built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters. It provides a user-friendly interface to list PVCs, view snapshots and backups, and restore snapshots/backups to new PVCs, using the Fabric8 Kubernetes Client and Lanterna libraries.
+A Terminal User Interface (TUI) application built in Kotlin for managing Longhorn snapshots and backups in Kubernetes clusters. It provides a user-friendly interface to list PVCs, view snapshots and backups, and restore snapshots/backups to new PVCs, using the Fabric8 Kubernetes Client and Lanterna libraries, now managed with Gradle.
 
 ---
 
