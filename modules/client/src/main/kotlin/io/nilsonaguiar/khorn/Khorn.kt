@@ -18,12 +18,18 @@ class Khorn(private val longhornService: LonghornService) {
         LaunchedEffect(Unit) {
             terminalState.events.collectLatest { event ->
                 if (event is KeyEvent) {
+                    // println("DEBUG: Key event: ${event.key}, codepoint: ${event.codepoint}")
                     when (event.key) {
-                        "Tab" -> state.navigateFocus(forward = true)
-                        "Shift-Tab" -> state.navigateFocus(forward = false)
+                        "Tab", "ArrowDown", "Down" -> state.navigateFocus(forward = true)
+                        "Shift-Tab", "ArrowUp", "Up" -> state.navigateFocus(forward = false)
                         "Enter", "Ctrl-Enter" -> state.handleEnter()
                         "Escape" -> state.handleBack()
-                        in "1".."9" -> state.handleNumber(event.key.toInt())
+                        else -> {
+                            val key = event.key
+                            if (key != null && key.length == 1 && key[0] in '1'..'9') {
+                                state.handleNumber(key.toInt())
+                            }
+                        }
                     }
                 }
             }
