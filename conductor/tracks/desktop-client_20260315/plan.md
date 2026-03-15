@@ -14,16 +14,16 @@
 - [x] Task: Conductor - User Manual Verification 'Architectural Refactoring & Project Setup' (Protocol in workflow.md)
 
 ## Phase 2: Desktop Client Foundation
-- [ ] Task: Create `modules/client-desktop` Module
-    - [ ] Initialize `modules/client-desktop/build.gradle.kts` with Compose for Desktop configuration.
-    - [ ] Implement a basic "Hello World" Desktop application to verify the setup.
-- [ ] Task: Implement TUI-like Theme & Shared Components
-    - [ ] Define a custom `KhornTheme` in `modules/ui-common` with terminal-inspired colors and typography.
-    - [ ] Create base UI components (e.g., `KhornText`, `KhornButton`, `KhornSurface`) in `modules/ui-common` that mimic the TUI aesthetic.
-    - [ ] Write unit tests to verify the theme's color palette and component styling.
-- [ ] Task: Desktop Application Entry Point
-    - [ ] Implement `Main.kt` in `modules/client-desktop` that initializes the Desktop window and the shared UI.
-- [ ] Task: Conductor - User Manual Verification 'Desktop Client Foundation' (Protocol in workflow.md)
+- [x] Task: Create `modules/client-desktop` Module
+    - [x] Initialize `modules/client-desktop/build.gradle.kts` with Compose for Desktop configuration.
+    - [x] Implement a basic "Hello World" Desktop application to verify the setup.
+- [x] Task: Implement TUI-like Theme & Shared Components
+    - [x] Define a custom `KhornTheme` in `modules/ui-common` with terminal-inspired colors and typography.
+    - [x] Create base UI components (e.g., `KhornText`, `KhornButton`, `KhornSurface`) in `modules/ui-common` that mimic the TUI aesthetic.
+    - [x] Write unit tests to verify the theme's color palette and component styling.
+- [x] Task: Desktop Application Entry Point
+    - [x] Implement `Main.kt` in `modules/client-desktop` that initializes the Desktop window and the shared UI.
+- [x] Task: Conductor - User Manual Verification 'Desktop Client Foundation' (Protocol in workflow.md)
 
 ## Phase 3: Desktop Screen Implementation & Feature Parity
 - [ ] Task: Main Menu & Namespace Selection (Desktop)

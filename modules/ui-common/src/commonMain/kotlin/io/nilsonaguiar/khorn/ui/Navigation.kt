@@ -1,6 +1,8 @@
 package io.nilsonaguiar.khorn.ui
 
-import java.util.Stack
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
 sealed class Screen {
     object MainMenu : Screen()
@@ -11,22 +13,19 @@ sealed class Screen {
 }
 
 class NavigationController(initialScreen: Screen) {
-    private val stack = Stack<Screen>()
-
-    init {
-        stack.push(initialScreen)
-    }
-
-    val currentScreen: Screen
-        get() = stack.peek()
+    private val stack = mutableListOf<Screen>(initialScreen)
+    var currentScreen by mutableStateOf<Screen>(initialScreen)
+        private set
 
     fun navigateTo(screen: Screen) {
-        stack.push(screen)
+        stack.add(screen)
+        currentScreen = screen
     }
 
     fun goBack() {
         if (stack.size > 1) {
-            stack.pop()
+            stack.removeAt(stack.size - 1)
+            currentScreen = stack.last()
         }
     }
 }
