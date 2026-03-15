@@ -3,12 +3,12 @@
 ## Phase 1: Research & Setup
 The objective of this phase is to analyze the existing UI focus implementation and establish a common pattern for the fix.
 
-- [ ] Task: Analyze current focus implementation in `MainMenuView.kt` and `GlobalUIState.kt`.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Research & Setup' (Protocol in workflow.md)
+- [x] Task: Analyze current focus implementation in `MainMenuView.kt` and `GlobalUIState.kt`.
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Research & Setup' (Protocol in workflow.md)
 
 ## Phase 2: Fix Focus Logic in MainMenuView
 Implement the fix for the Main Menu as a reference implementation.
-
+...
 - [ ] Task: Write failing tests for `MainMenuView` to verify that the focus color updates on simulated key presses.
 - [ ] Task: Implement the focus color logic in `MainMenuView.kt`.
 - [ ] Task: Verify that `MainMenuView` passes all tests and meets the acceptance criteria.
