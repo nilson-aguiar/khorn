@@ -1,10 +1,10 @@
 # Implementation Plan: Project Rename to 'khorn'
 
-## Phase 1: Build System and Configuration
-- [ ] Task: Update project name in `settings.gradle.kts` to 'khorn'
-- [ ] Task: Update any occurrences of 'longhorn-tui' in `build.gradle.kts` files across all modules
-- [ ] Task: Update Gradle wrapper or other build-related files containing 'longhorn-tui'
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Build System and Configuration' (Protocol in workflow.md)
+## Phase 1: Build System and Configuration [checkpoint: 9063337]
+- [x] Task: Update project name in `settings.gradle.kts` to 'khorn'
+- [x] Task: Update any occurrences of 'longhorn-tui' in `build.gradle.kts` files across all modules
+- [x] Task: Update Gradle wrapper or other build-related files containing 'longhorn-tui'
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Build System and Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Source Code Package Refactoring
 - [ ] Task: Refactor `modules/common` package structure from `io.nilsonaguiar.longhorn` to `io.nilsonaguiar.khorn`
