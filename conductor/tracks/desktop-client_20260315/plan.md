@@ -38,7 +38,7 @@
     - [x] Implement the `RestoreSnapshotView` in `modules/client-desktop`.
 - [x] Task: Conductor - User Manual Verification 'Desktop Screen Implementation & Feature Parity' (Protocol in workflow.md)
 
-## Phase 4: Platform Packaging & Final Polish
+## Phase 4: Platform Packaging & Final Polish [checkpoint: 67a1511]
 - [x] Task: Packaging Configuration
     - [x] Configure `compose.desktop.nativeDistributions` in `modules/client-desktop/build.gradle.kts` for macOS and Linux.
 - [x] Task: Final Verification & Polish
