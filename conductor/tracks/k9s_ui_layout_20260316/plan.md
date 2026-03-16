@@ -21,7 +21,7 @@
     - [x] Write unit tests for `ScrollableMainArea` in `ScrollableMainAreaTest.kt`.
 - [ ] Task: Conductor - User Manual Verification 'Footer & Main Area' (Protocol in workflow.md)
 
-## Phase 3: Global Integration
+## Phase 3: Global Integration [checkpoint: aa2482d]
 - [x] Task: Update `KhornApp` to use `MainShell` as the root container
     - [x] Wrap the main navigation content in `MainShell`.
     - [x] Ensure all views are correctly displayed in the content slot.

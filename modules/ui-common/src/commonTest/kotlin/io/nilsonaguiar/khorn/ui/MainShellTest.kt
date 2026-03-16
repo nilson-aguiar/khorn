@@ -15,5 +15,6 @@ class MainShellTest {
         
         assertThat(shell).isNotNull
         assertThat(shell.header).isEqualTo(header)
+        assertThat(shell.mainContent).isEqualTo(content)
     }
 }

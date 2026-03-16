@@ -83,7 +83,7 @@ fun khornApp(
                         breadcrumbs = breadcrumbs
                     ).content()
                 },
-                content = {
+                mainContent = {
                     ScrollableMainArea {
                         when (navController.currentScreen) {
                             is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()

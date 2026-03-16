@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 
 class MainShell(
     val header: @Composable () -> Unit,
-    val content: @Composable () -> Unit,
+    val mainContent: @Composable () -> Unit,
     val footer: @Composable () -> Unit,
 ) : ComposeView {
 
@@ -20,7 +20,7 @@ class MainShell(
                 header()
             }
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                content()
+                mainContent()
             }
             Box(modifier = Modifier.fillMaxWidth()) {
                 footer()
