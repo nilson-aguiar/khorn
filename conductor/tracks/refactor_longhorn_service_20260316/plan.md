@@ -42,6 +42,6 @@ Update the UI and Main application to use the new UseCases instead of the monoli
 - [x] Task: Conductor - User Manual Verification 'Call-Site Refactoring & Integration' (Protocol in workflow.md)
 
 ## Phase 4: Cleanup & Final Verification
-- [ ] Task: Remove legacy `LonghornService.kt` and `LonghornServiceTest.kt`.
-- [ ] Task: Run full suite of unit and integration tests.
+- [x] Task: Remove legacy `LonghornService.kt` and `LonghornServiceTest.kt`.
+- [~] Task: Run full suite of unit and integration tests.
 - [ ] Task: Conductor - User Manual Verification 'Cleanup & Final Verification' (Protocol in workflow.md)
