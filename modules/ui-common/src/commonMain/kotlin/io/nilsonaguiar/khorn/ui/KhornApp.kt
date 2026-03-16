@@ -84,7 +84,7 @@ fun khornApp(
                     ).content()
                 },
                 mainContent = {
-                    ScrollableMainArea {
+                    ScrollableMainArea(state) {
                         when (navController.currentScreen) {
                             is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()
                             is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, longhornService).content()
