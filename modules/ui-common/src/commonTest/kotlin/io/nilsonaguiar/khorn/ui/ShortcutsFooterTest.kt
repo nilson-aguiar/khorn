@@ -8,7 +8,7 @@ class ShortcutsFooterTest {
     fun `ShortcutsFooter holds correct shortcuts`() {
         val shortcuts = listOf("? Help", "/ Search", "Esc Back")
         val footer = ShortcutsFooter(shortcuts)
-        
+
         assertThat(footer.shortcuts).containsExactly("? Help", "/ Search", "Esc Back")
     }
 }

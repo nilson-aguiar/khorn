@@ -12,7 +12,6 @@ import java.time.Instant
 
 @SpringBootTest
 class ListBackupsUseCaseTest {
-
     @Autowired
     lateinit var listBackupsUseCase: ListBackupsUseCase
 
@@ -22,25 +21,27 @@ class ListBackupsUseCaseTest {
     @Test
     fun `should list backups for a PVC`() {
         // Given
-        val pvcInfo = PVCInfo(
-            name = "pvc-1",
-            namespace = "ns-1",
-            volumeName = "vol-1",
-            storageClass = "longhorn",
-            size = "1Gi",
-            status = "Bound"
-        )
-        
-        val snapshot = SnapshotInfo(
-            name = "snap-1",
-            namespace = "ns-1",
-            pvcName = "pvc-1",
-            creationTimestamp = Instant.now(),
-            readyToUse = true,
-            restoreSize = "1Gi",
-            volumeSnapshotContentName = "content-1"
-        )
-        
+        val pvcInfo =
+            PVCInfo(
+                name = "pvc-1",
+                namespace = "ns-1",
+                volumeName = "vol-1",
+                storageClass = "longhorn",
+                size = "1Gi",
+                status = "Bound",
+            )
+
+        val snapshot =
+            SnapshotInfo(
+                name = "snap-1",
+                namespace = "ns-1",
+                pvcName = "pvc-1",
+                creationTimestamp = Instant.now(),
+                readyToUse = true,
+                restoreSize = "1Gi",
+                volumeSnapshotContentName = "content-1",
+            )
+
         every { listSnapshotsUseCase.execute(pvcInfo, "ns-1") } returns listOf(snapshot)
 
         // When

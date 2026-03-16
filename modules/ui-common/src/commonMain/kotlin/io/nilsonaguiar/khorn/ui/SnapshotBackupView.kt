@@ -7,11 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.nilsonaguiar.khorn.core.ListSnapshotsUseCase
-import io.nilsonaguiar.khorn.core.ListBackupsUseCase
-import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
-import io.nilsonaguiar.khorn.core.ListPVCsUseCase
 import io.nilsonaguiar.khorn.PVCInfo
+import io.nilsonaguiar.khorn.core.ListBackupsUseCase
+import io.nilsonaguiar.khorn.core.ListPVCsUseCase
+import io.nilsonaguiar.khorn.core.ListSnapshotsUseCase
+import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
 
 class SnapshotBackupView(
     private val navController: NavigationController,
@@ -115,7 +115,6 @@ class SnapshotBackupView(
                         },
                     )
                 }
-
             }
 
             Spacer(modifier = Modifier.height(16.dp))

@@ -25,26 +25,28 @@ class PVCSelectionView(
         }
 
         LaunchedEffect(state.pvcsInfo, state.searchQuery) {
-            val filtered = if (state.searchQuery.isEmpty()) {
-                state.pvcsInfo
-            } else {
-                state.pvcsInfo.filter { 
-                    it.name.contains(state.searchQuery, ignoreCase = true) || 
-                    it.namespace.contains(state.searchQuery, ignoreCase = true) 
+            val filtered =
+                if (state.searchQuery.isEmpty()) {
+                    state.pvcsInfo
+                } else {
+                    state.pvcsInfo.filter {
+                        it.name.contains(state.searchQuery, ignoreCase = true) ||
+                            it.namespace.contains(state.searchQuery, ignoreCase = true)
+                    }
                 }
-            }
             state.focusCount = filtered.size
         }
 
         LaunchedEffect(state.focusIndex, state.pvcsInfo, state.searchQuery) {
-            val filtered = if (state.searchQuery.isEmpty()) {
-                state.pvcsInfo
-            } else {
-                state.pvcsInfo.filter { 
-                    it.name.contains(state.searchQuery, ignoreCase = true) || 
-                    it.namespace.contains(state.searchQuery, ignoreCase = true) 
+            val filtered =
+                if (state.searchQuery.isEmpty()) {
+                    state.pvcsInfo
+                } else {
+                    state.pvcsInfo.filter {
+                        it.name.contains(state.searchQuery, ignoreCase = true) ||
+                            it.namespace.contains(state.searchQuery, ignoreCase = true)
+                    }
                 }
-            }
             state.onEnter = {
                 if (state.focusIndex in filtered.indices) {
                     val pvc = filtered[state.focusIndex]
@@ -74,25 +76,27 @@ class PVCSelectionView(
             }
         }
 
-        val columns = remember {
-            listOf(
-                TableColumn<PVCInfo>("Namespace", 0.2f) { it.namespace },
-                TableColumn<PVCInfo>("Name", 0.3f) { it.name },
-                TableColumn<PVCInfo>("Status", 0.15f) { it.status ?: "Unknown" },
-                TableColumn<PVCInfo>("Size", 0.15f) { it.size ?: "N/A" },
-                TableColumn<PVCInfo>("Snap", 0.1f) { it.snapshots.toString() },
-                TableColumn<PVCInfo>("Age", 0.15f) { formatAge(it.creationTimestamp) }
-            )
-        }
-
-        val filteredItems = if (state.searchQuery.isEmpty()) {
-            state.pvcsInfo
-        } else {
-            state.pvcsInfo.filter { 
-                it.name.contains(state.searchQuery, ignoreCase = true) || 
-                it.namespace.contains(state.searchQuery, ignoreCase = true) 
+        val columns =
+            remember {
+                listOf(
+                    TableColumn<PVCInfo>("Namespace", 0.2f) { it.namespace },
+                    TableColumn<PVCInfo>("Name", 0.3f) { it.name },
+                    TableColumn<PVCInfo>("Status", 0.15f) { it.status ?: "Unknown" },
+                    TableColumn<PVCInfo>("Size", 0.15f) { it.size ?: "N/A" },
+                    TableColumn<PVCInfo>("Snap", 0.1f) { it.snapshots.toString() },
+                    TableColumn<PVCInfo>("Age", 0.15f) { formatAge(it.creationTimestamp) },
+                )
             }
-        }
+
+        val filteredItems =
+            if (state.searchQuery.isEmpty()) {
+                state.pvcsInfo
+            } else {
+                state.pvcsInfo.filter {
+                    it.name.contains(state.searchQuery, ignoreCase = true) ||
+                        it.namespace.contains(state.searchQuery, ignoreCase = true)
+                }
+            }
 
         Column {
             if (filteredItems.isEmpty()) {
@@ -110,7 +114,7 @@ class PVCSelectionView(
                     onItemSelected = { index, pvc ->
                         state.selectedPVC = pvc.name
                         navController.navigateTo(Screen.SnapshotBackup)
-                    }
+                    },
                 )
             }
         }

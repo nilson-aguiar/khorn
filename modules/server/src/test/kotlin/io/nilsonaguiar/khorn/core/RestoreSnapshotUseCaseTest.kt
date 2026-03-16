@@ -16,7 +16,6 @@ import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
 class RestoreSnapshotUseCaseTest {
-
     @Autowired
     lateinit var restoreSnapshotUseCase: RestoreSnapshotUseCase
 
@@ -31,41 +30,75 @@ class RestoreSnapshotUseCaseTest {
         val snapshotName = "snap-1"
         val namespace = "ns-1"
         val newPVCName = "pvc-restored"
-        
+
         val snapshotResource = GenericKubernetesResource()
-        snapshotResource.setAdditionalProperties(mapOf(
-            "spec" to mapOf(
-                "source" to mapOf(
-                    "persistentVolumeClaimName" to "pvc-original"
-                )
+        snapshotResource.setAdditionalProperties(
+            mapOf(
+                "spec" to
+                    mapOf(
+                        "source" to
+                            mapOf(
+                                "persistentVolumeClaimName" to "pvc-original",
+                            ),
+                    ),
+                "status" to
+                    mapOf(
+                        "restoreSize" to "1Gi",
+                    ),
             ),
-            "status" to mapOf(
-                "restoreSize" to "1Gi"
-            )
-        ))
-        
-        val originalPVC = PersistentVolumeClaimBuilder()
-            .withNewMetadata().withName("pvc-original").withNamespace(namespace).endMetadata()
-            .withNewSpec()
+        )
+
+        val originalPVC =
+            PersistentVolumeClaimBuilder()
+                .withNewMetadata()
+                .withName("pvc-original")
+                .withNamespace(namespace)
+                .endMetadata()
+                .withNewSpec()
                 .withAccessModes("ReadWriteOnce")
                 .withStorageClassName("longhorn")
                 .withNewResources()
-                    .addToRequests("storage", Quantity("1Gi"))
+                .addToRequests("storage", Quantity("1Gi"))
                 .endResources()
-            .endSpec()
-            .build()
+                .endSpec()
+                .build()
 
-        every { k8sClient.genericKubernetesResources(any()).inNamespace(namespace).withName(snapshotName).get() } returns snapshotResource
-        every { k8sClient.persistentVolumeClaims().inNamespace(namespace).withName("pvc-original").get() } returns originalPVC
-        every { k8sClient.persistentVolumeClaims().inNamespace(namespace).resource(any()).create() } returns originalPVC
+        every {
+            k8sClient
+                .genericKubernetesResources(any())
+                .inNamespace(namespace)
+                .withName(snapshotName)
+                .get()
+        } returns snapshotResource
+        every {
+            k8sClient
+                .persistentVolumeClaims()
+                .inNamespace(namespace)
+                .withName("pvc-original")
+                .get()
+        } returns originalPVC
+        every {
+            k8sClient
+                .persistentVolumeClaims()
+                .inNamespace(namespace)
+                .resource(any())
+                .create()
+        } returns originalPVC
 
         // When
         val result = restoreSnapshotUseCase.execute(snapshotName, namespace, newPVCName)
 
         // Then
         assertThat(result).isTrue()
-        verify { k8sClient.persistentVolumeClaims().inNamespace(namespace).resource(match { 
-            it.metadata.name == newPVCName && it.spec.dataSource.name == snapshotName
-        }).create() }
+        verify {
+            k8sClient
+                .persistentVolumeClaims()
+                .inNamespace(namespace)
+                .resource(
+                    match {
+                        it.metadata.name == newPVCName && it.spec.dataSource.name == snapshotName
+                    },
+                ).create()
+        }
     }
 }

@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service
 
 @Service
 class LonghornInfrastructureService {
-
     // VolumeSnapshot CRD context (v1 - try first)
     val volumeSnapshotContextV1 =
         CustomResourceDefinitionContext

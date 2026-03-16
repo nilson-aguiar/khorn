@@ -12,7 +12,6 @@ import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
 class LonghornResourceRepositoryTest {
-
     @Autowired
     lateinit var longhornResourceRepository: LonghornResourceRepository
 
@@ -21,11 +20,14 @@ class LonghornResourceRepositoryTest {
 
     @Test
     fun `should list namespaces`() {
-        val namespaceList = NamespaceListBuilder()
-            .addNewItem()
-                .withNewMetadata().withName("default").endMetadata()
-            .endItem()
-            .build()
+        val namespaceList =
+            NamespaceListBuilder()
+                .addNewItem()
+                .withNewMetadata()
+                .withName("default")
+                .endMetadata()
+                .endItem()
+                .build()
 
         every { k8sClient.namespaces().list() } returns namespaceList
 
@@ -36,11 +38,14 @@ class LonghornResourceRepositoryTest {
 
     @Test
     fun `should list PVCs in namespace`() {
-        val pvcList = PersistentVolumeClaimListBuilder()
-            .addNewItem()
-                .withNewMetadata().withName("pvc-1").endMetadata()
-            .endItem()
-            .build()
+        val pvcList =
+            PersistentVolumeClaimListBuilder()
+                .addNewItem()
+                .withNewMetadata()
+                .withName("pvc-1")
+                .endMetadata()
+                .endItem()
+                .build()
 
         every { k8sClient.persistentVolumeClaims().inNamespace("default").list() } returns pvcList
 
@@ -51,11 +56,14 @@ class LonghornResourceRepositoryTest {
 
     @Test
     fun `should list PVCs in all namespaces`() {
-        val pvcList = PersistentVolumeClaimListBuilder()
-            .addNewItem()
-                .withNewMetadata().withName("pvc-1").endMetadata()
-            .endItem()
-            .build()
+        val pvcList =
+            PersistentVolumeClaimListBuilder()
+                .addNewItem()
+                .withNewMetadata()
+                .withName("pvc-1")
+                .endMetadata()
+                .endItem()
+                .build()
 
         every { k8sClient.persistentVolumeClaims().inAnyNamespace().list() } returns pvcList
 

@@ -30,7 +30,6 @@ class ScrollableMainArea(
     private val state: GlobalUIState,
     val mainContent: @Composable () -> Unit,
 ) : ComposeView {
-
     @Composable
     override fun content() {
         var viewportHeight by remember { mutableStateOf(0) }
@@ -43,10 +42,11 @@ class ScrollableMainArea(
             Column(modifier = Modifier.fillMaxSize()) {
                 state.stickyHeaderColumns?.let { columns ->
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surface)
-                            .padding(vertical = 4.dp, horizontal = 8.dp)
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .background(MaterialTheme.colorScheme.surface)
+                                .padding(vertical = 4.dp, horizontal = 8.dp),
                     ) {
                         columns.forEach { col ->
                             Text(
@@ -54,7 +54,7 @@ class ScrollableMainArea(
                                 modifier = Modifier.weight(col.widthWeight),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurface,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
                             )
                         }
                     }
@@ -68,16 +68,15 @@ class ScrollableMainArea(
                             .onGloballyPositioned {
                                 viewportHeight = it.size.height
                                 state.viewportYInRoot = it.positionInRoot().y
-                            }
-                            .verticalScroll(state.scrollState),
+                            }.verticalScroll(state.scrollState),
                 ) {
                     mainContent()
                 }
             }
-            
+
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(state.scrollState)
+                adapter = rememberScrollbarAdapter(state.scrollState),
             )
         }
     }

@@ -50,7 +50,7 @@ class ClusterSelectionView(
         Column {
             khornText("Select Cluster", style = MonospaceTypography.titleLarge)
             Spacer(modifier = Modifier.height(16.dp))
-            
+
             if (clusters.isEmpty()) {
                 khornText("No clusters found in kubeconfig.", style = MonospaceTypography.bodyMedium)
             } else {
@@ -68,7 +68,7 @@ class ClusterSelectionView(
                     )
                 }
             }
-            
+
             Spacer(modifier = Modifier.height(16.dp))
             khornText("Use Tab/Arrows to navigate, Enter to select.", style = MonospaceTypography.labelSmall)
         }

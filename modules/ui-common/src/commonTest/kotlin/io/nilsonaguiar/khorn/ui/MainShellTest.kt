@@ -10,9 +10,9 @@ class MainShellTest {
         val header: @Composable () -> Unit = @Composable { }
         val content: @Composable () -> Unit = @Composable { }
         val footer: @Composable () -> Unit = @Composable { }
-        
+
         val shell = MainShell(header, content, footer)
-        
+
         assertThat(shell).isNotNull
         assertThat(shell.header).isEqualTo(header)
         assertThat(shell.mainContent).isEqualTo(content)

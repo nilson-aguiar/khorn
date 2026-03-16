@@ -12,14 +12,17 @@ class ListPVCsUseCase(
 ) {
     private val logger = LoggerFactory.getLogger(ListPVCsUseCase::class.java)
 
-    fun execute(namespace: String? = null): List<PVCInfo> {
-        return try {
+    fun execute(namespace: String? = null): List<PVCInfo> =
+        try {
             val pvcs = longhornResourceRepository.listPVCs(namespace)
 
-            val snapshotsByVolume = listSnapshotsUseCase.listAllSnapshotsRaw().groupBy { snapshot ->
-                val spec = getFromSnapshotMap(snapshot, "spec") as? Map<*, *>
-                spec?.get("volume") as? String
-            }.mapValues { it.value.size }
+            val snapshotsByVolume =
+                listSnapshotsUseCase
+                    .listAllSnapshotsRaw()
+                    .groupBy { snapshot ->
+                        val spec = getFromSnapshotMap(snapshot, "spec") as? Map<*, *>
+                        spec?.get("volume") as? String
+                    }.mapValues { it.value.size }
 
             pvcs.map { pvc ->
                 PVCInfo(
@@ -27,19 +30,25 @@ class ListPVCsUseCase(
                     namespace = pvc.metadata.namespace,
                     volumeName = pvc.spec.volumeName,
                     storageClass = pvc.spec.storageClassName,
-                    size = pvc.spec.resources.requests["storage"]?.toString(),
+                    size =
+                        pvc.spec.resources.requests["storage"]
+                            ?.toString(),
                     status = pvc.status.phase,
-                    creationTimestamp = (pvc.metadata.creationTimestamp)?.let { 
-                        try { Instant.parse(it) } catch (_: Exception) { null }
-                    },
-                    snapshots = snapshotsByVolume[pvc.spec.volumeName] ?: 0
+                    creationTimestamp =
+                        (pvc.metadata.creationTimestamp)?.let {
+                            try {
+                                Instant.parse(it)
+                            } catch (_: Exception) {
+                                null
+                            }
+                        },
+                    snapshots = snapshotsByVolume[pvc.spec.volumeName] ?: 0,
                 )
             }
         } catch (e: Exception) {
             logger.error("Failed to execute ListPVCsUseCase", e)
             emptyList()
         }
-    }
 
     private fun getFromSnapshotMap(
         snapshot: Map<*, *>,

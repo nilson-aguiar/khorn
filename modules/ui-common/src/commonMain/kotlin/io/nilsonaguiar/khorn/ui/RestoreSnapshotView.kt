@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
 import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
 
 class RestoreSnapshotView(
@@ -31,7 +30,7 @@ class RestoreSnapshotView(
                     val pvc = state.selectedPVC
                     val ns = state.selectedNamespace
                     if (snap != null && ns != null && pvc != null) {
-                        val newName = "${pvc}-restored-${snap.take(5)}"
+                        val newName = "$pvc-restored-${snap.take(5)}"
                         restoreSnapshotUseCase.execute(snap, ns, newName)
                     }
                     navController.navigateTo(Screen.MainMenu)

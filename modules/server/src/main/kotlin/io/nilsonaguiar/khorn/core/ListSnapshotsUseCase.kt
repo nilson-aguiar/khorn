@@ -19,9 +19,12 @@ class ListSnapshotsUseCase(
     /**
      * List all snapshots for a specific PVC
      */
-    fun execute(pvcInfo: PVCInfo, namespace: String): List<SnapshotInfo> {
+    fun execute(
+        pvcInfo: PVCInfo,
+        namespace: String,
+    ): List<SnapshotInfo> {
         val allSnapshots = listAllSnapshotsRaw()
-        
+
         return allSnapshots
             .filter { snapshot ->
                 val spec = getFromSnapshotMap(snapshot, "spec") as? Map<*, *>

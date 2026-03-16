@@ -21,15 +21,13 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.unit.dp
 import io.nilsonaguiar.khorn.core.KubernetesContextService
+import io.nilsonaguiar.khorn.core.ListBackupsUseCase
 import io.nilsonaguiar.khorn.core.ListNamespacesUseCase
 import io.nilsonaguiar.khorn.core.ListPVCsUseCase
 import io.nilsonaguiar.khorn.core.ListSnapshotsUseCase
-import io.nilsonaguiar.khorn.core.ListBackupsUseCase
 import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
 
-private fun Char.isPrintable(): Boolean {
-    return !this.isISOControl() && this != '\uFFFF'
-}
+private fun Char.isPrintable(): Boolean = !this.isISOControl() && this != '\uFFFF'
 
 @Composable
 fun khornApp(
@@ -72,6 +70,7 @@ fun khornApp(
                                         state.isSearchMode -> {
                                             state.isSearchMode = false
                                         }
+
                                         state.isCommandMode -> {
                                             if (state.commandQuery == "c") {
                                                 navController.navigateTo(Screen.ClusterSelection)
@@ -79,6 +78,7 @@ fun khornApp(
                                             state.isCommandMode = false
                                             state.commandQuery = ""
                                         }
+
                                         else -> {
                                             state.handleEnter()
                                         }
@@ -92,10 +92,12 @@ fun khornApp(
                                             state.isSearchMode = false
                                             state.searchQuery = ""
                                         }
+
                                         state.isCommandMode -> {
                                             state.isCommandMode = false
                                             state.commandQuery = ""
                                         }
+
                                         else -> {
                                             state.handleBack()
                                         }
@@ -109,11 +111,15 @@ fun khornApp(
                                             state.searchQuery = state.searchQuery.dropLast(1)
                                             true
                                         }
+
                                         state.isCommandMode && state.commandQuery.isNotEmpty() -> {
                                             state.commandQuery = state.commandQuery.dropLast(1)
                                             true
                                         }
-                                        else -> false
+
+                                        else -> {
+                                            false
+                                        }
                                     }
                                 }
 
@@ -124,45 +130,60 @@ fun khornApp(
                                             if (char.isPrintable()) {
                                                 state.searchQuery += char
                                                 true
-                                            } else false
+                                            } else {
+                                                false
+                                            }
                                         }
+
                                         state.isCommandMode -> {
                                             if (char.isPrintable()) {
                                                 state.commandQuery += char
                                                 true
-                                            } else false
+                                            } else {
+                                                false
+                                            }
                                         }
+
                                         else -> {
                                             when {
                                                 char == '/' -> {
                                                     state.isSearchMode = true
                                                     true
                                                 }
+
                                                 char == ':' -> {
                                                     state.isCommandMode = true
                                                     true
                                                 }
+
                                                 char == '0' -> {
                                                     state.handleNumber(0)
                                                     true
                                                 }
+
                                                 char == 'd' || char == 'D' -> {
                                                     // Placeholder for Describe
                                                     true
                                                 }
+
                                                 char == 'y' || char == 'Y' -> {
                                                     // Placeholder for YAML
                                                     true
                                                 }
+
                                                 char in '1'..'9' -> {
                                                     state.handleNumber(char.toString().toInt())
                                                     true
                                                 }
+
                                                 char == 'q' || char == 'Q' -> {
                                                     onExitRequest()
                                                     true
                                                 }
-                                                else -> false
+
+                                                else -> {
+                                                    false
+                                                }
                                             }
                                         }
                                     }
@@ -176,16 +197,16 @@ fun khornApp(
             val breadcrumbs = navController.getBreadcrumbs()
             val commonShortcuts = listOf("? Help", "/ Search", ": Command", "Esc Back", "Q Quit")
             val allShortcuts = state.viewShortcuts + commonShortcuts
-            
+
             MainShell(
                 header = {
                     Column {
                         NavigationHeader(
                             context = state.selectedCluster ?: "unknown",
                             namespace = state.selectedNamespace ?: "all",
-                            breadcrumbs = breadcrumbs
+                            breadcrumbs = breadcrumbs,
                         ).content()
-                        
+
                         if (state.isSearchMode || state.searchQuery.isNotEmpty()) {
                             Row(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondary).padding(4.dp)) {
                                 khornText("/", color = MaterialTheme.colorScheme.onSecondary)
@@ -210,18 +231,42 @@ fun khornApp(
                 mainContent = {
                     ScrollableMainArea(state) {
                         when (navController.currentScreen) {
-                            is Screen.ClusterSelection -> ClusterSelectionView(navController, state, contextService).content()
-                            is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()
-                            is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, listNamespacesUseCase).content()
-                            is Screen.PVCSelection -> PVCSelectionView(navController, state, listPVCsUseCase).content()
-                            is Screen.SnapshotBackup -> SnapshotBackupView(navController, state, listSnapshotsUseCase, listBackupsUseCase, restoreSnapshotUseCase, listPVCsUseCase).content()
-                            is Screen.RestoreSnapshot -> RestoreSnapshotView(navController, state, restoreSnapshotUseCase).content()
+                            is Screen.ClusterSelection -> {
+                                ClusterSelectionView(navController, state, contextService).content()
+                            }
+
+                            is Screen.MainMenu -> {
+                                MainMenuView(navController, state, onExitRequest).content()
+                            }
+
+                            is Screen.NamespaceSelection -> {
+                                NamespaceSelectionView(navController, state, listNamespacesUseCase).content()
+                            }
+
+                            is Screen.PVCSelection -> {
+                                PVCSelectionView(navController, state, listPVCsUseCase).content()
+                            }
+
+                            is Screen.SnapshotBackup -> {
+                                SnapshotBackupView(
+                                    navController,
+                                    state,
+                                    listSnapshotsUseCase,
+                                    listBackupsUseCase,
+                                    restoreSnapshotUseCase,
+                                    listPVCsUseCase,
+                                ).content()
+                            }
+
+                            is Screen.RestoreSnapshot -> {
+                                RestoreSnapshotView(navController, state, restoreSnapshotUseCase).content()
+                            }
                         }
                     }.content()
                 },
                 footer = {
                     ShortcutsFooter(allShortcuts.distinct()).content()
-                }
+                },
             ).content()
         }
     }

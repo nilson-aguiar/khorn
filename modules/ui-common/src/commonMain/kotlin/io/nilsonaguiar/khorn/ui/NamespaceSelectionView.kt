@@ -20,26 +20,28 @@ class NamespaceSelectionView(
             state.namespacesInfo = info
             state.namespaces = info.map { it.name }
         }
-        
+
         LaunchedEffect(state.namespacesInfo, state.searchQuery) {
-            val filtered = if (state.searchQuery.isEmpty()) {
-                state.namespacesInfo
-            } else {
-                state.namespacesInfo.filter { 
-                    it.name.contains(state.searchQuery, ignoreCase = true)
+            val filtered =
+                if (state.searchQuery.isEmpty()) {
+                    state.namespacesInfo
+                } else {
+                    state.namespacesInfo.filter {
+                        it.name.contains(state.searchQuery, ignoreCase = true)
+                    }
                 }
-            }
             state.focusCount = filtered.size
         }
 
         LaunchedEffect(state.focusIndex, state.namespacesInfo, state.searchQuery) {
-            val filtered = if (state.searchQuery.isEmpty()) {
-                state.namespacesInfo
-            } else {
-                state.namespacesInfo.filter { 
-                    it.name.contains(state.searchQuery, ignoreCase = true)
+            val filtered =
+                if (state.searchQuery.isEmpty()) {
+                    state.namespacesInfo
+                } else {
+                    state.namespacesInfo.filter {
+                        it.name.contains(state.searchQuery, ignoreCase = true)
+                    }
                 }
-            }
             state.onEnter = {
                 if (state.focusIndex in filtered.indices) {
                     val ns = filtered[state.focusIndex]
@@ -60,20 +62,22 @@ class NamespaceSelectionView(
             }
         }
 
-        val columns = remember {
-            listOf(
-                TableColumn<NamespaceInfo>("Namespace", 0.7f) { it.name },
-                TableColumn<NamespaceInfo>("PVCs", 0.3f) { it.pvcCount.toString() }
-            )
-        }
-
-        val filteredItems = if (state.searchQuery.isEmpty()) {
-            state.namespacesInfo
-        } else {
-            state.namespacesInfo.filter { 
-                it.name.contains(state.searchQuery, ignoreCase = true)
+        val columns =
+            remember {
+                listOf(
+                    TableColumn<NamespaceInfo>("Namespace", 0.7f) { it.name },
+                    TableColumn<NamespaceInfo>("PVCs", 0.3f) { it.pvcCount.toString() },
+                )
             }
-        }
+
+        val filteredItems =
+            if (state.searchQuery.isEmpty()) {
+                state.namespacesInfo
+            } else {
+                state.namespacesInfo.filter {
+                    it.name.contains(state.searchQuery, ignoreCase = true)
+                }
+            }
 
         Column {
             if (filteredItems.isEmpty()) {
@@ -91,7 +95,7 @@ class NamespaceSelectionView(
                     onItemSelected = { index, ns ->
                         state.selectedNamespace = ns.name
                         navController.navigateTo(Screen.PVCSelection)
-                    }
+                    },
                 )
             }
         }

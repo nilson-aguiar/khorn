@@ -12,7 +12,6 @@ class MainShell(
     val mainContent: @Composable () -> Unit,
     val footer: @Composable () -> Unit,
 ) : ComposeView {
-
     @Composable
     override fun content() {
         Column(modifier = Modifier.fillMaxSize()) {

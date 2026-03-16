@@ -12,7 +12,6 @@ import androidx.compose.ui.unit.dp
 class ShortcutsFooter(
     val shortcuts: List<String>,
 ) : ComposeView {
-
     @Composable
     override fun content() {
         Row(

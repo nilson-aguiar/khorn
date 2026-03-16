@@ -15,7 +15,6 @@ class NavigationHeader(
     val namespace: String,
     val breadcrumbs: List<String>,
 ) : ComposeView {
-
     @Composable
     override fun content() {
         Column(

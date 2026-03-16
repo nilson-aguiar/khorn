@@ -11,7 +11,6 @@ import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
 class ListPVCsUseCaseTest {
-
     @Autowired
     lateinit var listPVCsUseCase: ListPVCsUseCase
 
@@ -24,34 +23,39 @@ class ListPVCsUseCaseTest {
     @Test
     fun `should list PVCs with snapshot counts`() {
         // Given
-        val pvc1 = PersistentVolumeClaimBuilder()
-            .withNewMetadata().withName("pvc-1").withNamespace("ns-1").endMetadata()
-            .withNewSpec()
+        val pvc1 =
+            PersistentVolumeClaimBuilder()
+                .withNewMetadata()
+                .withName("pvc-1")
+                .withNamespace("ns-1")
+                .endMetadata()
+                .withNewSpec()
                 .withVolumeName("vol-1")
                 .withStorageClassName("longhorn")
                 .withNewResources()
-                    .addToRequests("storage", Quantity("1Gi"))
+                .addToRequests("storage", Quantity("1Gi"))
                 .endResources()
-            .endSpec()
-            .withNewStatus()
+                .endSpec()
+                .withNewStatus()
                 .withPhase("Bound")
-            .endStatus()
-            .build()
+                .endStatus()
+                .build()
 
         every { longhornResourceRepository.listPVCs("ns-1") } returns listOf(pvc1)
-        
+
         // Mocking listAllSnapshotsRaw
-        every { listSnapshotsUseCase.listAllSnapshotsRaw() } returns listOf(
-            mapOf(
-                "spec" to mapOf("volume" to "vol-1")
-            ),
-            mapOf(
-                "spec" to mapOf("volume" to "vol-1")
-            ),
-            mapOf(
-                "spec" to mapOf("volume" to "vol-other")
+        every { listSnapshotsUseCase.listAllSnapshotsRaw() } returns
+            listOf(
+                mapOf(
+                    "spec" to mapOf("volume" to "vol-1"),
+                ),
+                mapOf(
+                    "spec" to mapOf("volume" to "vol-1"),
+                ),
+                mapOf(
+                    "spec" to mapOf("volume" to "vol-other"),
+                ),
             )
-        )
 
         // When
         val result = listPVCsUseCase.execute("ns-1")

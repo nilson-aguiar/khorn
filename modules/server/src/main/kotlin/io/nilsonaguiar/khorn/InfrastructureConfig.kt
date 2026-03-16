@@ -9,14 +9,12 @@ import java.lang.reflect.Proxy
 
 @Configuration
 class InfrastructureConfig {
-
     @Bean
-    fun kubernetesClient(provider: KubernetesClientProvider): KubernetesClient {
-        return Proxy.newProxyInstance(
+    fun kubernetesClient(provider: KubernetesClientProvider): KubernetesClient =
+        Proxy.newProxyInstance(
             KubernetesClient::class.java.classLoader,
-            arrayOf(KubernetesClient::class.java)
+            arrayOf(KubernetesClient::class.java),
         ) { _, method, args ->
             method.invoke(provider.currentClient, *(args ?: emptyArray()))
         } as KubernetesClient
-    }
 }

@@ -15,7 +15,6 @@ import org.springframework.boot.test.context.SpringBootTest
 
 @SpringBootTest
 class ListSnapshotsUseCaseTest {
-
     @Autowired
     lateinit var listSnapshotsUseCase: ListSnapshotsUseCase
 
@@ -27,37 +26,43 @@ class ListSnapshotsUseCaseTest {
     @Test
     fun `should list snapshots for a PVC`() {
         // Given
-        val pvcInfo = PVCInfo(
-            name = "pvc-1",
-            namespace = "ns-1",
-            volumeName = "vol-1",
-            storageClass = "longhorn",
-            size = "1Gi",
-            status = "Bound"
-        )
-        
-        val resource = GenericKubernetesResource()
-        resource.setAdditionalProperties(mapOf(
-            "metadata" to mapOf(
-                "name" to "snap-1",
-                "namespace" to "ns-1",
-                "creationTimestamp" to "2026-03-16T12:00:00Z"
-            ),
-            "spec" to mapOf(
-                "volume" to "vol-1"
-            ),
-            "status" to mapOf(
-                "readyToUse" to true,
-                "restoreSize" to "1Gi",
-                "boundVolumeSnapshotContentName" to "content-1"
+        val pvcInfo =
+            PVCInfo(
+                name = "pvc-1",
+                namespace = "ns-1",
+                volumeName = "vol-1",
+                storageClass = "longhorn",
+                size = "1Gi",
+                status = "Bound",
             )
-        ))
-        
+
+        val resource = GenericKubernetesResource()
+        resource.setAdditionalProperties(
+            mapOf(
+                "metadata" to
+                    mapOf(
+                        "name" to "snap-1",
+                        "namespace" to "ns-1",
+                        "creationTimestamp" to "2026-03-16T12:00:00Z",
+                    ),
+                "spec" to
+                    mapOf(
+                        "volume" to "vol-1",
+                    ),
+                "status" to
+                    mapOf(
+                        "readyToUse" to true,
+                        "restoreSize" to "1Gi",
+                        "boundVolumeSnapshotContentName" to "content-1",
+                    ),
+            ),
+        )
+
         val list = mockk<GenericKubernetesResourceList>()
         every { list.items } returns listOf(resource)
-        
+
         every { k8sClient.genericKubernetesResources(any()).inAnyNamespace().list() } returns list
-        
+
         // When
         val result = listSnapshotsUseCase.execute(pvcInfo, "ns-1")
 

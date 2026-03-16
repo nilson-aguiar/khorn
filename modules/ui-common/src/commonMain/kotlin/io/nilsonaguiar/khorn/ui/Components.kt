@@ -89,7 +89,7 @@ fun khornListItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isFocused: Boolean = false,
-    state: GlobalUIState
+    state: GlobalUIState,
 ) {
     val backgroundColor =
         when {
@@ -133,7 +133,7 @@ fun khornListItem(
 data class TableColumn<T>(
     val header: String,
     val widthWeight: Float,
-    val getValue: (T) -> String
+    val getValue: (T) -> String,
 )
 
 @Composable
@@ -143,7 +143,7 @@ fun <T> khornResourceTable(
     selectedIndex: Int,
     onItemSelected: (Int, T) -> Unit,
     state: GlobalUIState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     DisposableEffect(columns) {
         state.stickyHeaderColumns = columns
@@ -160,17 +160,18 @@ fun <T> khornResourceTable(
             val textColor = if (isFocused) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onBackground
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(backgroundColor)
-                    .clickable { onItemSelected(index, item) }
-                    .padding(vertical = 2.dp, horizontal = 8.dp)
-                    .onGloballyPositioned {
-                        if (isFocused) {
-                            state.focusYInRoot = it.positionInRoot().y
-                            state.focusHeight = it.size.height.toFloat()
-                        }
-                    }
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .background(backgroundColor)
+                        .clickable { onItemSelected(index, item) }
+                        .padding(vertical = 2.dp, horizontal = 8.dp)
+                        .onGloballyPositioned {
+                            if (isFocused) {
+                                state.focusYInRoot = it.positionInRoot().y
+                                state.focusHeight = it.size.height.toFloat()
+                            }
+                        },
             ) {
                 columns.forEach { col ->
                     Text(
@@ -178,7 +179,7 @@ fun <T> khornResourceTable(
                         modifier = Modifier.weight(col.widthWeight),
                         style = MaterialTheme.typography.bodyMedium,
                         color = textColor,
-                        maxLines = 1
+                        maxLines = 1,
                     )
                 }
             }

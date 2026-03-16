@@ -10,7 +10,7 @@ class ScrollableMainAreaTest {
         val state = GlobalUIState()
         val content: @Composable () -> Unit = @Composable { }
         val area = ScrollableMainArea(state, content)
-        
+
         assertThat(area.mainContent).isEqualTo(content)
     }
 }
