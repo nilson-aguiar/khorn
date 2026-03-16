@@ -7,7 +7,7 @@ plugins {
 
 dependencies {
     api(project(":modules:common"))
-    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter")
     api("io.fabric8:kubernetes-client:6.9.2")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.77")
     testImplementation("org.springframework.boot:spring-boot-starter-test") {

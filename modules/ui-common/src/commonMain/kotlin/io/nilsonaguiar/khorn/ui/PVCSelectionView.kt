@@ -7,13 +7,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.nilsonaguiar.khorn.core.LonghornService
 
 class PVCSelectionView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
+    private val longhornService: LonghornService,
 ) : ComposeView {
     @Composable
     override fun content() {
+        LaunchedEffect(state.selectedNamespace) {
+            state.pvcs = longhornService.listPVCs(state.selectedNamespace).map { it.name }
+        }
+
         val focusCount = state.pvcs.size + 1
         LaunchedEffect(state.pvcs) {
             state.focusCount = focusCount

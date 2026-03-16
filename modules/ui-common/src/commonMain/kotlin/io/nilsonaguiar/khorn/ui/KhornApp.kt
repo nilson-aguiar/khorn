@@ -13,11 +13,13 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
+import io.nilsonaguiar.khorn.core.LonghornService
 
 @Composable
 fun khornApp(
     navController: NavigationController,
     state: GlobalUIState,
+    longhornService: LonghornService,
     onExitRequest: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -71,9 +73,9 @@ fun khornApp(
         ) {
             when (navController.currentScreen) {
                 is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()
-                is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state).content()
-                is Screen.PVCSelection -> PVCSelectionView(navController, state).content()
-                is Screen.SnapshotBackup -> SnapshotBackupView(navController, state).content()
+                is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, longhornService).content()
+                is Screen.PVCSelection -> PVCSelectionView(navController, state, longhornService).content()
+                is Screen.SnapshotBackup -> SnapshotBackupView(navController, state, longhornService).content()
                 is Screen.RestoreSnapshot -> RestoreSnapshotView(navController, state).content()
             }
         }

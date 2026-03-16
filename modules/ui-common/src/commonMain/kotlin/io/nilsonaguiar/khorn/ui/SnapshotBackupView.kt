@@ -7,13 +7,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import io.nilsonaguiar.khorn.core.LonghornService
+import io.nilsonaguiar.khorn.PVCInfo
 
 class SnapshotBackupView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
+    private val longhornService: LonghornService,
 ) : ComposeView {
     @Composable
     override fun content() {
+        LaunchedEffect(state.selectedPVC, state.selectedNamespace) {
+            val pvcName = state.selectedPVC
+            val ns = state.selectedNamespace
+            if (pvcName != null && ns != null) {
+                // We need more info about the PVC to list snapshots
+                val pvcs = longhornService.listPVCs(ns)
+                val pvcInfo = pvcs.find { it.name == pvcName }
+                if (pvcInfo != null) {
+                    state.snapshots = longhornService.listSnapshotsForPVC(pvcInfo, ns).map { it.name }
+                    state.backups = longhornService.listBackupsForPVC(pvcInfo, ns).map { it.name }
+                }
+            }
+        }
+
         val focusCount = state.snapshots.size + state.backups.size + 1
         LaunchedEffect(state.snapshots, state.backups) {
             state.focusCount = focusCount

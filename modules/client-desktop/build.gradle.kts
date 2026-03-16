@@ -2,12 +2,15 @@ plugins {
     kotlin("jvm")
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.springframework.boot")
+    id("io.spring.dependency-management")
 }
 
 dependencies {
     implementation(project(":modules:common"))
     implementation(project(":modules:server"))
     implementation(project(":modules:ui-common"))
+    implementation("org.springframework.boot:spring-boot-starter")
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)
 }

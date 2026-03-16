@@ -2,6 +2,8 @@ plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.springframework.boot")
+    id("io.spring.dependency-management")
 }
 
 kotlin {
@@ -10,6 +12,8 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             dependencies {
+                implementation(project(":modules:common"))
+                implementation(project(":modules:server"))
                 implementation(compose.runtime)
                 implementation(compose.foundation)
                 implementation(compose.material3)
