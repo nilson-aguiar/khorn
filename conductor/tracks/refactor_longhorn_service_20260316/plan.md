@@ -3,12 +3,12 @@
 ## Phase 1: Infrastructure & Core Services (TDD)
 This phase focuses on extracting low-level Kubernetes/Longhorn API logic and CRD management from `LonghornService`.
 
-- [ ] Task: Create `LonghornInfrastructureService` for CRD context management.
-    - [ ] Create tests for `LonghornInfrastructureService`.
-    - [ ] Implement `LonghornInfrastructureService` with the CRD context logic from `LonghornService`.
-- [ ] Task: Create `LonghornResourceRepository` (or Service) for low-level PVC/Namespace listing.
-    - [ ] Create tests for `LonghornResourceRepository`.
-    - [ ] Implement `LonghornResourceRepository` using `KubernetesClient`.
+- [x] Task: Create `LonghornInfrastructureService` for CRD context management.
+    - [x] Create tests for `LonghornInfrastructureService`.
+    - [x] Implement `LonghornInfrastructureService` with the CRD context logic from `LonghornService`.
+- [x] Task: Create `LonghornResourceRepository` (or Service) for low-level PVC/Namespace listing.
+    - [x] Create tests for `LonghornResourceRepository`.
+    - [x] Implement `LonghornResourceRepository` using `KubernetesClient`.
 - [ ] Task: Conductor - User Manual Verification 'Infrastructure & Core Services' (Protocol in workflow.md)
 
 ## Phase 2: Domain Layer - UseCases (TDD)

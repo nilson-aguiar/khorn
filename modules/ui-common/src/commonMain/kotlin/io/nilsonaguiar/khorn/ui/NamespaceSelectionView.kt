@@ -1,13 +1,9 @@
 package io.nilsonaguiar.khorn.ui
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import io.nilsonaguiar.khorn.NamespaceInfo
 import io.nilsonaguiar.khorn.core.LonghornService
 
@@ -64,11 +60,6 @@ class NamespaceSelectionView(
             }
         }
 
-        LaunchedEffect(Unit) {
-            // No simple DisposableEffect in some kmp setups, 
-            // but we can use this to clear when screen changes if we pass currentScreen
-        }
-
         val columns = remember {
             listOf(
                 TableColumn<NamespaceInfo>("Namespace", 0.7f) { it.name },
@@ -85,9 +76,6 @@ class NamespaceSelectionView(
         }
 
         Column {
-            khornText("Namespaces", style = MonospaceTypography.titleLarge)
-            Spacer(modifier = Modifier.height(16.dp))
-            
             if (filteredItems.isEmpty()) {
                 if (state.namespacesInfo.isEmpty()) {
                     khornText("Loading namespaces...", style = MonospaceTypography.bodyMedium)
