@@ -31,7 +31,7 @@ This phase implements the business logic as single-responsibility UseCase classe
     - [x] Implement `RestoreSnapshotUseCase` with the restoration logic.
 - [x] Task: Conductor - User Manual Verification 'Domain Layer - UseCases' (Protocol in workflow.md)
 
-## Phase 3: Call-Site Refactoring & Integration
+## Phase 3: Call-Site Refactoring & Integration [checkpoint: 76b94ab]
 Update the UI and Main application to use the new UseCases instead of the monolithic `LonghornService`.
 
 - [x] Task: Refactor `Main.kt` (Desktop) to inject and use UseCases.
