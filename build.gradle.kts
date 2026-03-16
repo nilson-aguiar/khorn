@@ -5,6 +5,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.3.10" apply false
     id("com.gradleup.shadow") version "9.3.2" apply false
     id("org.beryx.runtime") version "1.13.1" apply false
+    id("org.springframework.boot") version "4.0.3" apply false
+    id("io.spring.dependency-management") version "1.1.7" apply false
 }
 
 allprojects {

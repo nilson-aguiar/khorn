@@ -1,12 +1,18 @@
 plugins {
     kotlin("jvm")
-    `java-library`
+    id("org.springframework.boot")
+    id("io.spring.dependency-management")
+    kotlin("plugin.spring") version "2.3.10"
 }
 
 dependencies {
     api(project(":modules:common"))
+    implementation("org.springframework.boot:spring-boot-starter-web")
     api("io.fabric8:kubernetes-client:6.9.2")
-    api("org.slf4j:slf4j-api:2.0.9")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.77")
-    implementation("org.slf4j:slf4j-simple:2.0.9")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+}
+
+springBoot {
+    mainClass.set("io.nilsonaguiar.khorn.ApplicationKt")
 }

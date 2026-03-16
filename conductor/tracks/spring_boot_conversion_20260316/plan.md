@@ -1,14 +1,14 @@
 # Implementation Plan: convert_backend_to_spring_boot
 
 ## Phase 1: Spring Boot Dependency Management and Configuration
-- [ ] Task: Update `build.gradle.kts` in `modules/server` to include Spring Boot 4.0.3 and related dependencies.
-    - [ ] Add the Spring Boot Gradle plugin and dependency management plugin.
-    - [ ] Include `spring-boot-starter-web` for RESTful support.
-    - [ ] Ensure Kotlin integration with Spring Boot is configured.
-- [ ] Task: Create the main Spring Boot application class (`Application.kt`).
-    - [ ] Annotate with `@SpringBootApplication`.
-    - [ ] Implement a simple smoke test controller.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Spring Boot Dependency Management and Configuration' (Protocol in workflow.md)
+- [x] Task: Update `build.gradle.kts` in `modules/server` to include Spring Boot 4.0.3 and related dependencies.
+    - [x] Add the Spring Boot Gradle plugin and dependency management plugin.
+    - [x] Include `spring-boot-starter-web` for RESTful support.
+    - [x] Ensure Kotlin integration with Spring Boot is configured.
+- [x] Task: Create the main Spring Boot application class (`Application.kt`).
+    - [x] Annotate with `@SpringBootApplication`.
+    - [x] Implement a simple smoke test controller.
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Spring Boot Dependency Management and Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Dependency Injection and Core Services
 - [ ] Task: Migrate `LonghornService.kt` logic to a Spring-managed service.
