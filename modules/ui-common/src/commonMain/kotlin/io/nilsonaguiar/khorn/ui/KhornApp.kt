@@ -104,4 +104,8 @@ fun khornApp(
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
     }
+
+    LaunchedEffect(navController.currentScreen) {
+        state.scrollState.scrollTo(0)
+    }
 }
