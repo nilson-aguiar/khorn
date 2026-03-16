@@ -5,20 +5,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import io.nilsonaguiar.khorn.PVCInfo
-import io.nilsonaguiar.khorn.core.LonghornService
+import io.nilsonaguiar.khorn.core.ListPVCsUseCase
 import java.time.Duration
 import java.time.Instant
 
 class PVCSelectionView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
-    private val longhornService: LonghornService,
+    private val listPVCsUseCase: ListPVCsUseCase,
 ) : ComposeView {
     @Composable
     override fun content() {
         LaunchedEffect(state.selectedNamespace) {
             state.viewShortcuts = listOf("Enter Select", "Esc Back", "/ Search", "0 All NS")
-            val info = longhornService.listPVCs(state.selectedNamespace)
+            val info = listPVCsUseCase.execute(state.selectedNamespace)
             state.pvcsInfo = info
             state.pvcs = info.map { it.name }
             state.focusIndex = 0 // Reset focus on namespace change

@@ -7,13 +7,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.nilsonaguiar.khorn.core.LonghornService
+import io.nilsonaguiar.khorn.core.ListSnapshotsUseCase
+import io.nilsonaguiar.khorn.core.ListBackupsUseCase
+import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
+import io.nilsonaguiar.khorn.core.ListPVCsUseCase
 import io.nilsonaguiar.khorn.PVCInfo
 
 class SnapshotBackupView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
-    private val longhornService: LonghornService,
+    private val listSnapshotsUseCase: ListSnapshotsUseCase,
+    private val listBackupsUseCase: ListBackupsUseCase,
+    private val restoreSnapshotUseCase: RestoreSnapshotUseCase,
+    private val listPVCsUseCase: ListPVCsUseCase,
 ) : ComposeView {
     @Composable
     override fun content() {
@@ -23,11 +29,11 @@ class SnapshotBackupView(
             val ns = state.selectedNamespace
             if (pvcName != null && ns != null) {
                 // We need more info about the PVC to list snapshots
-                val pvcs = longhornService.listPVCs(ns)
+                val pvcs = listPVCsUseCase.execute(ns)
                 val pvcInfo = pvcs.find { it.name == pvcName }
                 if (pvcInfo != null) {
-                    state.snapshots = longhornService.listSnapshotsForPVC(pvcInfo, ns).map { it.name }
-                    state.backups = longhornService.listBackupsForPVC(pvcInfo, ns).map { it.name }
+                    state.snapshots = listSnapshotsUseCase.execute(pvcInfo, ns).map { it.name }
+                    state.backups = listBackupsUseCase.execute(pvcInfo, ns).map { it.name }
                 }
             }
         }

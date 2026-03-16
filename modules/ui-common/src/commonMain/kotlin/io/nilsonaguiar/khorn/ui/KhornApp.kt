@@ -20,8 +20,12 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.unit.dp
-import io.nilsonaguiar.khorn.core.LonghornService
 import io.nilsonaguiar.khorn.core.KubernetesContextService
+import io.nilsonaguiar.khorn.core.ListNamespacesUseCase
+import io.nilsonaguiar.khorn.core.ListPVCsUseCase
+import io.nilsonaguiar.khorn.core.ListSnapshotsUseCase
+import io.nilsonaguiar.khorn.core.ListBackupsUseCase
+import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
 
 private fun Char.isPrintable(): Boolean {
     return !this.isISOControl() && this != '\uFFFF'
@@ -31,7 +35,11 @@ private fun Char.isPrintable(): Boolean {
 fun khornApp(
     navController: NavigationController,
     state: GlobalUIState,
-    longhornService: LonghornService,
+    listNamespacesUseCase: ListNamespacesUseCase,
+    listPVCsUseCase: ListPVCsUseCase,
+    listSnapshotsUseCase: ListSnapshotsUseCase,
+    listBackupsUseCase: ListBackupsUseCase,
+    restoreSnapshotUseCase: RestoreSnapshotUseCase,
     contextService: KubernetesContextService,
     onExitRequest: () -> Unit,
 ) {
@@ -204,10 +212,10 @@ fun khornApp(
                         when (navController.currentScreen) {
                             is Screen.ClusterSelection -> ClusterSelectionView(navController, state, contextService).content()
                             is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()
-                            is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, longhornService).content()
-                            is Screen.PVCSelection -> PVCSelectionView(navController, state, longhornService).content()
-                            is Screen.SnapshotBackup -> SnapshotBackupView(navController, state, longhornService).content()
-                            is Screen.RestoreSnapshot -> RestoreSnapshotView(navController, state).content()
+                            is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, listNamespacesUseCase).content()
+                            is Screen.PVCSelection -> PVCSelectionView(navController, state, listPVCsUseCase).content()
+                            is Screen.SnapshotBackup -> SnapshotBackupView(navController, state, listSnapshotsUseCase, listBackupsUseCase, restoreSnapshotUseCase, listPVCsUseCase).content()
+                            is Screen.RestoreSnapshot -> RestoreSnapshotView(navController, state, restoreSnapshotUseCase).content()
                         }
                     }.content()
                 },

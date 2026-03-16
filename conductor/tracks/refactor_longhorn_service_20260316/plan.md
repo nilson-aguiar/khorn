@@ -34,12 +34,12 @@ This phase implements the business logic as single-responsibility UseCase classe
 ## Phase 3: Call-Site Refactoring & Integration
 Update the UI and Main application to use the new UseCases instead of the monolithic `LonghornService`.
 
-- [ ] Task: Refactor `Main.kt` (Desktop) to inject and use UseCases.
-- [ ] Task: Refactor `KhornApp.kt` to inject and use UseCases.
-- [ ] Task: Refactor `NamespaceSelectionView.kt` to use `ListNamespacesUseCase`.
-- [ ] Task: Refactor `PVCSelectionView.kt` to use `ListPVCsUseCase`.
-- [ ] Task: Refactor `SnapshotBackupView.kt` to use `ListSnapshotsUseCase`, `ListBackupsUseCase`, and `RestoreSnapshotUseCase`.
-- [ ] Task: Conductor - User Manual Verification 'Call-Site Refactoring & Integration' (Protocol in workflow.md)
+- [x] Task: Refactor `Main.kt` (Desktop) to inject and use UseCases.
+- [x] Task: Refactor `KhornApp.kt` to inject and use UseCases.
+- [x] Task: Refactor `NamespaceSelectionView.kt` to use `ListNamespacesUseCase`.
+- [x] Task: Refactor `PVCSelectionView.kt` to use `ListPVCsUseCase`.
+- [x] Task: Refactor `SnapshotBackupView.kt` to use ListSnapshotsUseCase, ListBackupsUseCase, and RestoreSnapshotUseCase.
+- [x] Task: Conductor - User Manual Verification 'Call-Site Refactoring & Integration' (Protocol in workflow.md)
 
 ## Phase 4: Cleanup & Final Verification
 - [ ] Task: Remove legacy `LonghornService.kt` and `LonghornServiceTest.kt`.

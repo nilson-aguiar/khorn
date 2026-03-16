@@ -10,9 +10,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+import io.nilsonaguiar.khorn.core.RestoreSnapshotUseCase
+
 class RestoreSnapshotView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
+    private val restoreSnapshotUseCase: RestoreSnapshotUseCase,
 ) : ComposeView {
     @Composable
     override fun content() {
@@ -24,7 +27,13 @@ class RestoreSnapshotView(
         LaunchedEffect(state.focusIndex) {
             state.onEnter = {
                 if (state.focusIndex == 0) {
-                    // Restore
+                    val snap = state.snapshots.firstOrNull()
+                    val pvc = state.selectedPVC
+                    val ns = state.selectedNamespace
+                    if (snap != null && ns != null && pvc != null) {
+                        val newName = "${pvc}-restored-${snap.take(5)}"
+                        restoreSnapshotUseCase.execute(snap, ns, newName)
+                    }
                     navController.navigateTo(Screen.MainMenu)
                 } else {
                     // Cancel

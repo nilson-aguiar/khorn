@@ -5,18 +5,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import io.nilsonaguiar.khorn.NamespaceInfo
-import io.nilsonaguiar.khorn.core.LonghornService
+import io.nilsonaguiar.khorn.core.ListNamespacesUseCase
 
 class NamespaceSelectionView(
     private val navController: NavigationController,
     private val state: GlobalUIState,
-    private val longhornService: LonghornService,
+    private val listNamespacesUseCase: ListNamespacesUseCase,
 ) : ComposeView {
     @Composable
     override fun content() {
         LaunchedEffect(Unit) {
             state.viewShortcuts = listOf("Enter Select", "Esc Back", "/ Search")
-            val info = longhornService.listNamespacesInfo()
+            val info = listNamespacesUseCase.execute()
             state.namespacesInfo = info
             state.namespaces = info.map { it.name }
         }
