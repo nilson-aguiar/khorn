@@ -14,21 +14,21 @@ This phase focuses on extracting low-level Kubernetes/Longhorn API logic and CRD
 ## Phase 2: Domain Layer - UseCases (TDD)
 This phase implements the business logic as single-responsibility UseCase classes.
 
-- [ ] Task: Implement `ListNamespacesUseCase`.
-    - [ ] Create tests for `ListNamespacesUseCase`.
-    - [ ] Implement `ListNamespacesUseCase` using `LonghornResourceRepository`.
-- [ ] Task: Implement `ListPVCsUseCase`.
-    - [ ] Create tests for `ListPVCsUseCase`.
-    - [ ] Implement `ListPVCsUseCase` using `LonghornResourceRepository` and `LonghornSnapshotService`.
-- [ ] Task: Implement `ListSnapshotsUseCase`.
-    - [ ] Create tests for `ListSnapshotsUseCase`.
-    - [ ] Implement `ListSnapshotsUseCase` using `LonghornInfrastructureService`.
-- [ ] Task: Implement `ListBackupsUseCase`.
-    - [ ] Create tests for `ListBackupsUseCase`.
-    - [ ] Implement `ListBackupsUseCase` (currently a wrapper for snapshots).
-- [ ] Task: Implement `RestoreSnapshotUseCase`.
-    - [ ] Create tests for `RestoreSnapshotUseCase`.
-    - [ ] Implement `RestoreSnapshotUseCase` with the restoration logic.
+- [x] Task: Implement `ListNamespacesUseCase`.
+    - [x] Create tests for `ListNamespacesUseCase`.
+    - [x] Implement `ListNamespacesUseCase` using `LonghornResourceRepository`.
+- [x] Task: Implement `ListPVCsUseCase`.
+    - [x] Create tests for `ListPVCsUseCase`.
+    - [x] Implement `ListPVCsUseCase` using `LonghornResourceRepository` and `ListSnapshotsUseCase`.
+- [x] Task: Implement `ListSnapshotsUseCase`.
+    - [x] Create tests for `ListSnapshotsUseCase`.
+    - [x] Implement `ListSnapshotsUseCase` using `LonghornInfrastructureService`.
+- [x] Task: Implement `ListBackupsUseCase`.
+    - [x] Create tests for `ListBackupsUseCase`.
+    - [x] Implement `ListBackupsUseCase` (currently a wrapper for snapshots).
+- [x] Task: Implement `RestoreSnapshotUseCase`.
+    - [x] Create tests for `RestoreSnapshotUseCase`.
+    - [x] Implement `RestoreSnapshotUseCase` with the restoration logic.
 - [ ] Task: Conductor - User Manual Verification 'Domain Layer - UseCases' (Protocol in workflow.md)
 
 ## Phase 3: Call-Site Refactoring & Integration
