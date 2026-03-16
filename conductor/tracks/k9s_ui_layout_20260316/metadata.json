@@ -1,8 +1,0 @@
-{
-  "track_id": "k9s_ui_layout_20260316",
-  "type": "feature",
-  "status": "new",
-  "created_at": "2026-03-16T10:00:00Z",
-  "updated_at": "2026-03-16T10:00:00Z",
-  "description": "the main content on the ui should become a table as a k9s inspired application, the first screen should be to choose which cluster the app will use"
-}
