@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
 sealed class Screen {
+    object ClusterSelection : Screen()
+
     object MainMenu : Screen()
 
     object NamespaceSelection : Screen()
@@ -42,6 +44,7 @@ class NavigationController(
         val crumbs = mutableListOf("Home")
         stack.forEach { screen ->
             when (screen) {
+                is Screen.ClusterSelection -> crumbs.add("Clusters")
                 is Screen.NamespaceSelection -> crumbs.add("Namespaces")
                 is Screen.PVCSelection -> {
                     state.selectedNamespace?.let { crumbs.add(it) }

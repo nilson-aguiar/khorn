@@ -5,6 +5,20 @@ import kotlin.test.assertEquals
 
 class ViewLogicTest {
     @Test
+    fun `navigation from cluster selection to main menu`() {
+        val state = GlobalUIState()
+        val navController = NavigationController(Screen.ClusterSelection, state)
+        val testCluster = "minikube"
+
+        // Simulate selecting a cluster
+        state.selectedCluster = testCluster
+        navController.navigateTo(Screen.MainMenu)
+
+        assertEquals(testCluster, state.selectedCluster)
+        assertEquals(Screen.MainMenu, navController.currentScreen)
+    }
+
+    @Test
     fun `navigation from main menu to namespace selection`() {
         val state = GlobalUIState()
         val navController = NavigationController(Screen.MainMenu, state)

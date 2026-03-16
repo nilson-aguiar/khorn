@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -116,5 +118,65 @@ fun khornListItem(
                     else -> MaterialTheme.colorScheme.onBackground
                 },
         )
+    }
+}
+
+data class TableColumn<T>(
+    val header: String,
+    val widthWeight: Float,
+    val getValue: (T) -> String
+)
+
+@Composable
+fun <T> khornResourceTable(
+    columns: List<TableColumn<T>>,
+    items: List<T>,
+    selectedIndex: Int,
+    onItemSelected: (Int, T) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier.fillMaxWidth()) {
+        // Header
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surface)
+                .padding(vertical = 4.dp, horizontal = 8.dp)
+        ) {
+            columns.forEach { col ->
+                Text(
+                    text = col.header.uppercase(),
+                    modifier = Modifier.weight(col.widthWeight),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
+        // Rows
+        items.forEachIndexed { index, item ->
+            val isFocused = index == selectedIndex
+            val backgroundColor = if (isFocused) MaterialTheme.colorScheme.tertiary else Color.Transparent
+            val textColor = if (isFocused) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onBackground
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(backgroundColor)
+                    .clickable { onItemSelected(index, item) }
+                    .padding(vertical = 2.dp, horizontal = 8.dp)
+            ) {
+                columns.forEach { col ->
+                    Text(
+                        text = col.getValue(item),
+                        modifier = Modifier.weight(col.widthWeight),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = textColor,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
     }
 }

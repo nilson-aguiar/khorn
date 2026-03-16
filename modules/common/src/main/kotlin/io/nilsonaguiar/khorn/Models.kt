@@ -24,6 +24,11 @@ data class BackupInfo(
     val volumeSnapshotContentName: String?,
 ) : Restoreable
 
+data class NamespaceInfo(
+    val name: String,
+    val pvcCount: Int,
+)
+
 data class PVCInfo(
     val name: String,
     val namespace: String,
@@ -31,4 +36,6 @@ data class PVCInfo(
     val storageClass: String?,
     val size: String?,
     val status: String?,
+    val creationTimestamp: Instant? = null,
+    val snapshots: Int = 0,
 )

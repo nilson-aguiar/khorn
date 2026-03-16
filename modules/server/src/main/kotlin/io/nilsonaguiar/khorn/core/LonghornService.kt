@@ -7,6 +7,7 @@ import io.fabric8.kubernetes.api.model.Quantity
 import io.fabric8.kubernetes.client.KubernetesClient
 import io.fabric8.kubernetes.client.dsl.base.CustomResourceDefinitionContext
 import io.nilsonaguiar.khorn.BackupInfo
+import io.nilsonaguiar.khorn.NamespaceInfo
 import io.nilsonaguiar.khorn.PVCInfo
 import io.nilsonaguiar.khorn.SnapshotInfo
 import org.slf4j.LoggerFactory
@@ -75,6 +76,11 @@ class LonghornService(
                         .items
                 }
 
+            val snapshotsByVolume = listSnapshots().groupBy { snapshot ->
+                val spec = getFromSnapshotMap(snapshot, "spec") as? Map<*, *>
+                spec?.get("volume") as? String
+            }.mapValues { it.value.size }
+
             pvcs.map { pvc ->
                 PVCInfo(
                     name = pvc.metadata.name,
@@ -85,6 +91,10 @@ class LonghornService(
                         pvc.spec.resources.requests["storage"]
                             ?.toString(),
                     status = pvc.status.phase,
+                    creationTimestamp = (pvc.metadata.creationTimestamp)?.let { 
+                        try { Instant.parse(it) } catch (_: Exception) { null }
+                    },
+                    snapshots = snapshotsByVolume[pvc.spec.volumeName] ?: 0
                 )
             }
         } catch (e: Exception) {
@@ -296,6 +306,25 @@ class LonghornService(
             logger.error("Failed to restore snapshot $snapshotName", e)
             false
         }
+
+    /**
+     * Get namespaces with PVC counts
+     */
+    fun listNamespacesInfo(): List<NamespaceInfo> {
+        return try {
+            val namespaces = k8sClient.namespaces().list().items.map { it.metadata.name }
+            val pvcsByNamespace = k8sClient.persistentVolumeClaims().inAnyNamespace().list().items
+                .groupBy { it.metadata.namespace }
+                .mapValues { it.value.size }
+            
+            namespaces.map { ns ->
+                NamespaceInfo(name = ns, pvcCount = pvcsByNamespace[ns] ?: 0)
+            }
+        } catch (e: Exception) {
+            logger.error("Failed to list namespaces info", e)
+            emptyList()
+        }
+    }
 
     /**
      * Get namespaces in the cluster
