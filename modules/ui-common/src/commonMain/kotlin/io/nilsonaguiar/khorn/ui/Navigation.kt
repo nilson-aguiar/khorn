@@ -37,4 +37,24 @@ class NavigationController(
             state.resetFocus()
         }
     }
+
+    fun getBreadcrumbs(): List<String> {
+        val crumbs = mutableListOf("Home")
+        stack.forEach { screen ->
+            when (screen) {
+                is Screen.NamespaceSelection -> crumbs.add("Namespaces")
+                is Screen.PVCSelection -> {
+                    state.selectedNamespace?.let { crumbs.add(it) }
+                    crumbs.add("PVCs")
+                }
+                is Screen.SnapshotBackup -> {
+                    state.selectedPVC?.let { crumbs.add(it) }
+                    crumbs.add("Snapshots")
+                }
+                is Screen.RestoreSnapshot -> crumbs.add("Restore")
+                else -> {}
+            }
+        }
+        return crumbs.distinct()
+    }
 }

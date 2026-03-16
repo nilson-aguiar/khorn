@@ -1,13 +1,13 @@
 # Implementation Plan: K9s-inspired UI Layout
 
 ## Phase 1: Foundation & Header
-- [ ] Task: Create `MainShell` layout structure in `modules/ui-common`
-    - [ ] Create `MainShell.kt` with a basic `Scaffold` or custom layout.
-    - [ ] Define slots for Header, Content, and Footer.
-- [ ] Task: Implement `NavigationHeader` component
-    - [ ] Create `NavigationHeader.kt`.
-    - [ ] Add display for Context/Namespace and Breadcrumbs.
-    - [ ] Write unit tests for `NavigationHeader` in `NavigationHeaderTest.kt`.
+- [x] Task: Create `MainShell` layout structure in `modules/ui-common`
+    - [x] Create `MainShell.kt` with a basic `Scaffold` or custom layout.
+    - [x] Define slots for Header, Content, and Footer.
+- [x] Task: Implement `NavigationHeader` component
+    - [x] Create `NavigationHeader.kt`.
+    - [x] Add display for Context/Namespace and Breadcrumbs.
+    - [x] Write unit tests for `NavigationHeader` in `NavigationHeaderTest.kt`.
 - [ ] Task: Conductor - User Manual Verification 'Foundation & Header' (Protocol in workflow.md)
 
 ## Phase 2: Footer & Main Area
