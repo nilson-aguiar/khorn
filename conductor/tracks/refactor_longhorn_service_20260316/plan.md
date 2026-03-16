@@ -1,6 +1,6 @@
 # Implementation Plan: Refactor LonghornService to Clean Architecture
 
-## Phase 1: Infrastructure & Core Services (TDD)
+## Phase 1: Infrastructure & Core Services (TDD) [checkpoint: 6f480f0]
 This phase focuses on extracting low-level Kubernetes/Longhorn API logic and CRD management from `LonghornService`.
 
 - [x] Task: Create `LonghornInfrastructureService` for CRD context management.
@@ -9,7 +9,7 @@ This phase focuses on extracting low-level Kubernetes/Longhorn API logic and CRD
 - [x] Task: Create `LonghornResourceRepository` (or Service) for low-level PVC/Namespace listing.
     - [x] Create tests for `LonghornResourceRepository`.
     - [x] Implement `LonghornResourceRepository` using `KubernetesClient`.
-- [ ] Task: Conductor - User Manual Verification 'Infrastructure & Core Services' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Infrastructure & Core Services' (Protocol in workflow.md)
 
 ## Phase 2: Domain Layer - UseCases (TDD)
 This phase implements the business logic as single-responsibility UseCase classes.
