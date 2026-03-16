@@ -1,6 +1,6 @@
 # Implementation Plan: convert_backend_to_spring_boot
 
-## Phase 1: Spring Boot Dependency Management and Configuration
+## Phase 1: Spring Boot Dependency Management and Configuration [checkpoint: e9a8822]
 - [x] Task: Update `build.gradle.kts` in `modules/server` to include Spring Boot 4.0.3 and related dependencies.
     - [x] Add the Spring Boot Gradle plugin and dependency management plugin.
     - [x] Include `spring-boot-starter-web` for RESTful support.
