@@ -17,6 +17,7 @@ class RestoreSnapshotView(
     @Composable
     override fun content() {
         LaunchedEffect(Unit) {
+            state.viewShortcuts = listOf("Enter Confirm", "Esc Cancel")
             state.focusCount = 2
         }
 

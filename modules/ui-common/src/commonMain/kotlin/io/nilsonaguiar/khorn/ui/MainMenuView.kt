@@ -17,6 +17,7 @@ class MainMenuView(
     override fun content() {
         LaunchedEffect(Unit) {
             state.focusCount = 2
+            state.viewShortcuts = listOf("1 Select Namespace", "2 Exit")
         }
 
         LaunchedEffect(state.focusIndex) {

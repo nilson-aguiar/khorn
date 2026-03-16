@@ -18,6 +18,7 @@ class SnapshotBackupView(
     @Composable
     override fun content() {
         LaunchedEffect(state.selectedPVC, state.selectedNamespace) {
+            state.viewShortcuts = listOf("Enter Restore", "Esc Back")
             val pvcName = state.selectedPVC
             val ns = state.selectedNamespace
             if (pvcName != null && ns != null) {

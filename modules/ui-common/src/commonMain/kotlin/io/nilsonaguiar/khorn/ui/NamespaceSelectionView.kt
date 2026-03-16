@@ -17,12 +17,12 @@ class NamespaceSelectionView(
     @Composable
     override fun content() {
         LaunchedEffect(Unit) {
+            state.viewShortcuts = listOf("Enter Select", "Esc Back")
             state.namespaces = longhornService.listNamespaces()
         }
-
-        val focusCount = state.namespaces.size + 1
+        
         LaunchedEffect(state.namespaces) {
-            state.focusCount = focusCount
+            state.focusCount = state.namespaces.size + 1
         }
 
         LaunchedEffect(state.focusIndex, state.namespaces) {

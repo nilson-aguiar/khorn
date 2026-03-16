@@ -17,6 +17,7 @@ class PVCSelectionView(
     @Composable
     override fun content() {
         LaunchedEffect(state.selectedNamespace) {
+            state.viewShortcuts = listOf("Enter Select", "Esc Back")
             state.pvcs = longhornService.listPVCs(state.selectedNamespace).map { it.name }
         }
 

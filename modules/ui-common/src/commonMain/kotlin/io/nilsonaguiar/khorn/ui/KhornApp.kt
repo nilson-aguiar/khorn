@@ -71,13 +71,33 @@ fun khornApp(
                         }
                     }.focusRequester(focusRequester),
         ) {
-            when (navController.currentScreen) {
-                is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()
-                is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, longhornService).content()
-                is Screen.PVCSelection -> PVCSelectionView(navController, state, longhornService).content()
-                is Screen.SnapshotBackup -> SnapshotBackupView(navController, state, longhornService).content()
-                is Screen.RestoreSnapshot -> RestoreSnapshotView(navController, state).content()
-            }
+            val breadcrumbs = navController.getBreadcrumbs()
+            val commonShortcuts = listOf("? Help", "/ Search", "Esc Back", "Q Quit")
+            val allShortcuts = state.viewShortcuts + commonShortcuts
+            
+            MainShell(
+                header = {
+                    NavigationHeader(
+                        context = "minikube", // For now hardcoded, can be improved later
+                        namespace = state.selectedNamespace ?: "all",
+                        breadcrumbs = breadcrumbs
+                    ).content()
+                },
+                content = {
+                    ScrollableMainArea {
+                        when (navController.currentScreen) {
+                            is Screen.MainMenu -> MainMenuView(navController, state, onExitRequest).content()
+                            is Screen.NamespaceSelection -> NamespaceSelectionView(navController, state, longhornService).content()
+                            is Screen.PVCSelection -> PVCSelectionView(navController, state, longhornService).content()
+                            is Screen.SnapshotBackup -> SnapshotBackupView(navController, state, longhornService).content()
+                            is Screen.RestoreSnapshot -> RestoreSnapshotView(navController, state).content()
+                        }
+                    }.content()
+                },
+                footer = {
+                    ShortcutsFooter(allShortcuts.distinct()).content()
+                }
+            ).content()
         }
     }
 

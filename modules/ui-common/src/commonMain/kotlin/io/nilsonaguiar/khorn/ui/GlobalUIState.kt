@@ -11,6 +11,7 @@ class GlobalUIState {
     var pvcs by mutableStateOf<List<String>>(emptyList())
     var snapshots by mutableStateOf<List<String>>(emptyList())
     var backups by mutableStateOf<List<String>>(emptyList())
+    var viewShortcuts by mutableStateOf<List<String>>(emptyList())
     var focusIndex by mutableStateOf(0)
     var focusCount by mutableStateOf(0)
     var onEnter: (() -> Unit)? by mutableStateOf(null)
