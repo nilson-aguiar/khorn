@@ -11,7 +11,7 @@ This phase focuses on extracting low-level Kubernetes/Longhorn API logic and CRD
     - [x] Implement `LonghornResourceRepository` using `KubernetesClient`.
 - [x] Task: Conductor - User Manual Verification 'Infrastructure & Core Services' (Protocol in workflow.md)
 
-## Phase 2: Domain Layer - UseCases (TDD)
+## Phase 2: Domain Layer - UseCases (TDD) [checkpoint: d2c7182]
 This phase implements the business logic as single-responsibility UseCase classes.
 
 - [x] Task: Implement `ListNamespacesUseCase`.
@@ -29,7 +29,7 @@ This phase implements the business logic as single-responsibility UseCase classe
 - [x] Task: Implement `RestoreSnapshotUseCase`.
     - [x] Create tests for `RestoreSnapshotUseCase`.
     - [x] Implement `RestoreSnapshotUseCase` with the restoration logic.
-- [ ] Task: Conductor - User Manual Verification 'Domain Layer - UseCases' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Domain Layer - UseCases' (Protocol in workflow.md)
 
 ## Phase 3: Call-Site Refactoring & Integration
 Update the UI and Main application to use the new UseCases instead of the monolithic `LonghornService`.
