@@ -1,8 +1,0 @@
-{
-  "track_id": "scroll_navigation_20260316",
-  "type": "bug",
-  "status": "new",
-  "created_at": "2026-03-16T10:00:00Z",
-  "updated_at": "2026-03-16T10:00:00Z",
-  "description": "The scrollable area is not working properly when using the arrow commands"
-}
