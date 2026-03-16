@@ -1,6 +1,6 @@
 # Implementation Plan: K9s-inspired UI Layout
 
-## Phase 1: Foundation & Header
+## Phase 1: Foundation & Header [checkpoint: 15c06c6]
 - [x] Task: Create `MainShell` layout structure in `modules/ui-common`
     - [x] Create `MainShell.kt` with a basic `Scaffold` or custom layout.
     - [x] Define slots for Header, Content, and Footer.
@@ -11,14 +11,14 @@
 - [ ] Task: Conductor - User Manual Verification 'Foundation & Header' (Protocol in workflow.md)
 
 ## Phase 2: Footer & Main Area
-- [ ] Task: Implement `ShortcutsFooter` component
-    - [ ] Create `ShortcutsFooter.kt`.
-    - [ ] Add a list of shortcuts (label + key).
-    - [ ] Write unit tests for `ShortcutsFooter` in `ShortcutsFooterTest.kt`.
-- [ ] Task: Implement `ScrollableMainArea` component
-    - [ ] Create `ScrollableMainArea.kt`.
-    - [ ] Optimize for Table/Grid scrolling.
-    - [ ] Write unit tests for `ScrollableMainArea` in `ScrollableMainAreaTest.kt`.
+- [x] Task: Implement `ShortcutsFooter` component
+    - [x] Create `ShortcutsFooter.kt`.
+    - [x] Add a list of shortcuts (label + key).
+    - [x] Write unit tests for `ShortcutsFooter` in `ShortcutsFooterTest.kt`.
+- [x] Task: Implement `ScrollableMainArea` component
+    - [x] Create `ScrollableMainArea.kt`.
+    - [x] Optimize for Table/Grid scrolling.
+    - [x] Write unit tests for `ScrollableMainArea` in `ScrollableMainAreaTest.kt`.
 - [ ] Task: Conductor - User Manual Verification 'Footer & Main Area' (Protocol in workflow.md)
 
 ## Phase 3: Global Integration
