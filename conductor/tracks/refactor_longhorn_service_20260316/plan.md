@@ -41,7 +41,7 @@ Update the UI and Main application to use the new UseCases instead of the monoli
 - [x] Task: Refactor `SnapshotBackupView.kt` to use ListSnapshotsUseCase, ListBackupsUseCase, and RestoreSnapshotUseCase.
 - [x] Task: Conductor - User Manual Verification 'Call-Site Refactoring & Integration' (Protocol in workflow.md)
 
-## Phase 4: Cleanup & Final Verification
+## Phase 4: Cleanup & Final Verification [checkpoint: 5e1b8f2]
 - [x] Task: Remove legacy `LonghornService.kt` and `LonghornServiceTest.kt`.
-- [~] Task: Run full suite of unit and integration tests.
-- [ ] Task: Conductor - User Manual Verification 'Cleanup & Final Verification' (Protocol in workflow.md)
+- [x] Task: Run full suite of unit and integration tests.
+- [x] Task: Conductor - User Manual Verification 'Cleanup & Final Verification' (Protocol in workflow.md)
