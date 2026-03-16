@@ -11,15 +11,16 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Spring Boot Dependency Management and Configuration' (Protocol in workflow.md)
 
 ## Phase 2: Dependency Injection and Core Services
-- [ ] Task: Migrate `LonghornService.kt` logic to a Spring-managed service.
-    - [ ] Annotate with `@Service`.
-    - [ ] Refactor to use constructor injection for the Kubernetes client.
-- [ ] Task: Create a configuration bean for the Fabric8 Kubernetes Client.
-    - [ ] Use `@Configuration` and `@Bean`.
-    - [ ] Ensure the existing `kubeconfig` loading logic is maintained.
-- [ ] Task: Implement unit tests for the migrated service.
-    - [ ] Use `@SpringBootTest` or Mockito for mocking the Kubernetes client.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Dependency Injection and Core Services' (Protocol in workflow.md)
+- [x] Task: Migrate `LonghornService.kt` logic to a Spring-managed service.
+    - [x] Annotate with `@Service`.
+    - [x] Refactor to use constructor injection for the Kubernetes client.
+- [x] Task: Create a configuration bean for the Fabric8 Kubernetes Client.
+    - [x] Use `@Configuration` and `@Bean`.
+    - [x] Ensure the existing `kubeconfig` loading logic is maintained.
+- [x] Task: Implement unit tests for the migrated service.
+    - [x] Use `@SpringBootTest` or Mockito for mocking the Kubernetes client.
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Dependency Injection and Core Services' (Protocol in workflow.md)
+
 
 ## Phase 3: REST Controller Implementation and Client Integration
 - [ ] Task: Implement REST controllers for Longhorn operations.

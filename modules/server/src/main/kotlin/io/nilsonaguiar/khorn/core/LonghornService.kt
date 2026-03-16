@@ -10,8 +10,10 @@ import io.nilsonaguiar.khorn.BackupInfo
 import io.nilsonaguiar.khorn.PVCInfo
 import io.nilsonaguiar.khorn.SnapshotInfo
 import org.slf4j.LoggerFactory
+import org.springframework.stereotype.Service
 import java.time.Instant
 
+@Service
 class LonghornService(
     private val k8sClient: KubernetesClient,
 ) {

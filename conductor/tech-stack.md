@@ -12,6 +12,12 @@
 - **Compose Multiplatform (1.7.3):** Framework for building cross-platform UIs.
 - **Jackson (2.15.2):** Used for JSON serialization and deserialization of Kubernetes resources.
 - **Kotlin Coroutines (1.9.0):** Handles asynchronous operations (e.g., API calls, UI updates) efficiently and non-blockingly.
+- **Spring Boot (4.0.3):** Backend framework for dependency injection, RESTful services, and standardized development.
+
+## Testing Libraries
+- **MockK (1.13.13):** Native Kotlin mocking library.
+- **AssertJ (3.27.3):** Fluent assertions for Java and Kotlin.
+- **SpringMockK (4.0.2):** Integration between Spring Boot and MockK.
 
 ## Infrastructure & Connectivity
 - **Kubernetes (Standard Client):** Connects to the cluster using the local `kubeconfig` (defaulting to `~/.kube/config`).
