@@ -51,12 +51,14 @@ class MainMenuView(
                 text = "1. Select Namespace",
                 isSelected = false,
                 isFocused = state.focusIndex == 0,
+                state = state,
                 onClick = { navController.navigateTo(Screen.NamespaceSelection) },
             )
             khornListItem(
                 text = "2. Exit",
                 isSelected = false,
                 isFocused = state.focusIndex == 1,
+                state = state,
                 onClick = { onExitRequest() },
             )
             Spacer(modifier = Modifier.height(16.dp))

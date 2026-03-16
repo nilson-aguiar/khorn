@@ -64,6 +64,11 @@ class NamespaceSelectionView(
             }
         }
 
+        LaunchedEffect(Unit) {
+            // No simple DisposableEffect in some kmp setups, 
+            // but we can use this to clear when screen changes if we pass currentScreen
+        }
+
         val columns = remember {
             listOf(
                 TableColumn<NamespaceInfo>("Namespace", 0.7f) { it.name },
@@ -94,6 +99,7 @@ class NamespaceSelectionView(
                     columns = columns,
                     items = filteredItems,
                     selectedIndex = state.focusIndex,
+                    state = state,
                     onItemSelected = { index, ns ->
                         state.selectedNamespace = ns.name
                         navController.navigateTo(Screen.PVCSelection)

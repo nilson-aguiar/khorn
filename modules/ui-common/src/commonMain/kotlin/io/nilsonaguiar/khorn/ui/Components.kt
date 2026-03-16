@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -87,6 +89,7 @@ fun khornListItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isFocused: Boolean = false,
+    state: GlobalUIState
 ) {
     val backgroundColor =
         when {
@@ -100,7 +103,13 @@ fun khornListItem(
                 .fillMaxWidth()
                 .background(backgroundColor)
                 .clickable(onClick = onClick)
-                .padding(8.dp),
+                .padding(8.dp)
+                .onGloballyPositioned {
+                    if (isFocused) {
+                        state.focusYInRoot = it.positionInRoot().y
+                        state.focusHeight = it.size.height.toFloat()
+                    }
+                },
     ) {
         val prefix =
             when {
@@ -133,27 +142,17 @@ fun <T> khornResourceTable(
     items: List<T>,
     selectedIndex: Int,
     onItemSelected: (Int, T) -> Unit,
+    state: GlobalUIState,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        // Header
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(vertical = 4.dp, horizontal = 8.dp)
-        ) {
-            columns.forEach { col ->
-                Text(
-                    text = col.header.uppercase(),
-                    modifier = Modifier.weight(col.widthWeight),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+    DisposableEffect(columns) {
+        state.stickyHeaderColumns = columns
+        onDispose {
+            state.stickyHeaderColumns = null
         }
+    }
 
+    Column(modifier = modifier.fillMaxWidth()) {
         // Rows
         items.forEachIndexed { index, item ->
             val isFocused = index == selectedIndex
@@ -166,6 +165,12 @@ fun <T> khornResourceTable(
                     .background(backgroundColor)
                     .clickable { onItemSelected(index, item) }
                     .padding(vertical = 2.dp, horizontal = 8.dp)
+                    .onGloballyPositioned {
+                        if (isFocused) {
+                            state.focusYInRoot = it.positionInRoot().y
+                            state.focusHeight = it.size.height.toFloat()
+                        }
+                    }
             ) {
                 columns.forEach { col ->
                     Text(

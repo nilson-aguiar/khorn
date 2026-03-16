@@ -83,6 +83,7 @@ class SnapshotBackupView(
                         text = "${index + 1}. $snapshot",
                         isSelected = false,
                         isFocused = state.focusIndex == index,
+                        state = state,
                         onClick = {
                             navController.navigateTo(Screen.RestoreSnapshot)
                         },
@@ -102,11 +103,13 @@ class SnapshotBackupView(
                         text = backup,
                         isSelected = false,
                         isFocused = state.focusIndex == snapshotSize + index,
+                        state = state,
                         onClick = {
                             navController.navigateTo(Screen.RestoreSnapshot)
                         },
                     )
                 }
+
             }
 
             Spacer(modifier = Modifier.height(16.dp))

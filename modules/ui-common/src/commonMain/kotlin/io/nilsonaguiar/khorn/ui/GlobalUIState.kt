@@ -1,6 +1,7 @@
 package io.nilsonaguiar.khorn.ui
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -29,6 +30,28 @@ class GlobalUIState {
     var onEnter: (() -> Unit)? by mutableStateOf(null)
     var onBack: (() -> Unit)? by mutableStateOf(null)
     var onNumber: ((Int) -> Unit)? by mutableStateOf(null)
+
+    // Properties for scroll adjustment
+    var focusYInRoot by mutableStateOf(0f)
+    var focusHeight by mutableStateOf(0f)
+    var viewportYInRoot by mutableStateOf(0f)
+    var stickyHeaderColumns by mutableStateOf<List<TableColumn<*>>?>(null)
+
+    suspend fun adjustScroll(viewportHeight: Int) {
+        if (viewportHeight <= 0) return
+        val currentScroll = scrollState.value
+        val itemTopInRoot = focusYInRoot
+        val itemBottomInRoot = focusYInRoot + focusHeight
+
+        val viewportTopInRoot = viewportYInRoot
+        val viewportBottomInRoot = viewportYInRoot + viewportHeight
+
+        if (itemTopInRoot < viewportTopInRoot) {
+            scrollState.scrollTo((currentScroll - (viewportTopInRoot - itemTopInRoot)).toInt().coerceAtLeast(0))
+        } else if (itemBottomInRoot > viewportBottomInRoot) {
+            scrollState.scrollTo((currentScroll + (itemBottomInRoot - viewportBottomInRoot)).toInt().coerceAtMost(scrollState.maxValue))
+        }
+    }
 
     fun navigateFocus(forward: Boolean) {
         if (focusCount <= 0) return

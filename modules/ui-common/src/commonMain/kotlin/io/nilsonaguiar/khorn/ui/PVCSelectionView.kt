@@ -113,6 +113,7 @@ class PVCSelectionView(
                     columns = columns,
                     items = filteredItems,
                     selectedIndex = state.focusIndex,
+                    state = state,
                     onItemSelected = { index, pvc ->
                         state.selectedPVC = pvc.name
                         navController.navigateTo(Screen.SnapshotBackup)

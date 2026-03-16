@@ -59,6 +59,7 @@ class ClusterSelectionView(
                         text = "${index + 1}. $name",
                         isSelected = state.selectedCluster == name,
                         isFocused = state.focusIndex == index,
+                        state = state,
                         onClick = {
                             state.selectedCluster = name
                             contextService.switchContext(name)
